@@ -236,6 +236,10 @@
   {
    "t": 1796104590000,
    "level": 54
+  },
+  {
+   "t": 1796155015000,
+   "level": 54
   }
  ],
  "looks": [
@@ -2161,11 +2165,11 @@
   "ruleset": "Normal",
   "race": "Night Elf",
   "className": "Druid",
-  "spec": "Restoration",
+  "spec": "Balance",
   "faction": "Alliance",
   "itemLevel": 47,
-  "lastLoginTs": 1796104590000,
-  "xp": 14729,
+  "lastLoginTs": 1796155015000,
+  "xp": 97524,
   "professions": [
    {
     "name": "Herbalism",
@@ -2200,5 +2204,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-01T19:08:14Z"
+ "checkedAt": "2026-12-01T20:08:12Z"
 }

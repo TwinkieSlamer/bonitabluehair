@@ -4514,6 +4514,116 @@
     "Argent Dawn": 590,
     "Timbermaw Hold": -3270
    }
+  },
+  {
+   "t": 1796155015000,
+   "level": 54,
+   "ilvl": 47,
+   "s": {
+    "932": 37,
+    "933": 3,
+    "63570": 1,
+    "63571": 1,
+    "63572": 3,
+    "63573": 3,
+    "15027": 3,
+    "15028": 1,
+    "15029": 2,
+    "6140": 1,
+    "1092": 1,
+    "6142": 3,
+    "1093": 1,
+    "6786": 1,
+    "1094": 3,
+    "6143": 2,
+    "63575": 1,
+    "6144": 1,
+    "1197": 10405,
+    "1198": 9008,
+    "107": 10346,
+    "1337": 9,
+    "1336": 5138,
+    "108": 55,
+    "588": 4,
+    "381": 4,
+    "1458": 3,
+    "1487": 3426,
+    "1488": 2750,
+    "1489": 1670,
+    "60": 66,
+    "796": 5,
+    "800": 3,
+    "112": 1,
+    "114": 1,
+    "321": 21,
+    "918": 17,
+    "917": 4,
+    "98": 783,
+    "95": 35.6,
+    "94": 170,
+    "1199": 2,
+    "1201": 2,
+    "1200": 3,
+    "1202": 3,
+    "1524": 228,
+    "1745": 78,
+    "281": 470,
+    "1748": 32,
+    "1519": 1,
+    "1527": 197,
+    "1729": 64,
+    "1538": 143,
+    "349": 263,
+    "353": 82,
+    "350": 6,
+    "1339": 4,
+    "64222": 86,
+    "339": 3,
+    "1043": 245,
+    "1044": 33,
+    "344": 40,
+    "1125": 40,
+    "345": 23,
+    "922": 32,
+    "923": 11,
+    "346": 159,
+    "347": 144,
+    "529": 5,
+    "1466": 4,
+    "931": 23,
+    "1501": 4,
+    "318": 4,
+    "1042": 2
+   },
+   "prof": {
+    "Herbalism": 143,
+    "Alchemy": 197,
+    "First Aid": 273,
+    "Cooking": 228,
+    "Fishing": 1
+   },
+   "rep": {
+    "Stormwind": 18806,
+    "Darnassus": 16558,
+    "Ironforge": 15526,
+    "Gnomeregan Exiles": 10736,
+    "Gelkis Clan Centaur": 6990,
+    "Cenarion Circle": 3260,
+    "Azeroth Commerce Authority": 2075,
+    "Kirin Tor": 4625,
+    "Booty Bay": 4480,
+    "Gadgetzan": 5575,
+    "Ratchet": 4097,
+    "Everlook": 4035,
+    "Powderfuse": 5022,
+    "Brotherhood of the Horse": 5406,
+    "Darkmoon Faire": 50,
+    "Bloodsail Buccaneers": -10500,
+    "Magram Clan Centaur": -23050,
+    "Thorium Brotherhood": 600,
+    "Argent Dawn": 590,
+    "Timbermaw Hold": -3270
+   }
   }
  ],
  "record": {
@@ -4629,12 +4739,12 @@
      {
       "id": 1197,
       "name": "Total kills",
-      "value": 10300
+      "value": 10405
      },
      {
       "id": 1198,
       "name": "Total kills that grant experience or honor",
-      "value": 8903
+      "value": 9008
      }
     ],
     "sub": [
@@ -4645,7 +4755,7 @@
        {
         "id": 107,
         "name": "Creatures killed",
-        "value": 10241
+        "value": 10346
        },
        {
         "id": 1337,
@@ -4694,12 +4804,12 @@
        {
         "id": 1487,
         "name": "Total Killing Blows",
-        "value": 3330
+        "value": 3426
        },
        {
         "id": 1488,
         "name": "World Killing Blows",
-        "value": 2654
+        "value": 2750
        },
        {
         "id": 1489,
@@ -4718,7 +4828,7 @@
      {
       "id": 60,
       "name": "Total deaths",
-      "value": 65
+      "value": 66
      }
     ],
     "sub": [
@@ -4784,17 +4894,17 @@
      {
       "id": 98,
       "name": "Quests completed",
-      "value": 772
+      "value": 783
      },
      {
       "id": 95,
       "name": "Average quests completed per day",
-      "value": 36.8
+      "value": 35.6
      },
      {
       "id": 94,
       "name": "Quests abandoned",
-      "value": 169
+      "value": 170
      }
     ],
     "sub": []
@@ -4842,7 +4952,7 @@
        {
         "id": 281,
         "name": "First Aid skill",
-        "value": 469
+        "value": 470
        },
        {
         "id": 1748,
@@ -4863,7 +4973,7 @@
        {
         "id": 1527,
         "name": "Highest Alchemy skill",
-        "value": 196
+        "value": 197
        },
        {
         "id": 1729,
@@ -4886,12 +4996,12 @@
      {
       "id": 349,
       "name": "Flight paths taken",
-      "value": 260
+      "value": 263
      },
      {
       "id": 353,
       "name": "Number of times hearthed",
-      "value": 81
+      "value": 82
      },
      {
       "id": 350,
@@ -4914,7 +5024,7 @@
      {
       "id": 64222,
       "name": "Times camped",
-      "value": 84
+      "value": 86
      }
     ],
     "sub": [
@@ -4957,12 +5067,12 @@
        {
         "id": 345,
         "name": "Health potions consumed",
-        "value": 22
+        "value": 23
        },
        {
         "id": 922,
         "name": "Mana potions consumed",
-        "value": 30
+        "value": 32
        },
        {
         "id": 923,
@@ -4972,12 +5082,12 @@
        {
         "id": 346,
         "name": "Beverages consumed",
-        "value": 154
+        "value": 159
        },
        {
         "id": 347,
         "name": "Food eaten",
-        "value": 139
+        "value": 144
        }
       ]
      },
@@ -5017,6 +5127,18 @@
       "id": 318,
       "name": "Total deaths from opposite faction",
       "value": 4
+     }
+    ],
+    "sub": []
+   },
+   {
+    "id": 131,
+    "name": "Social",
+    "stats": [
+     {
+      "id": 1042,
+      "name": "Number of hugs",
+      "value": 2
      }
     ],
     "sub": []
@@ -5228,5 +5350,5 @@
   }
  ],
  "honorableKills": 4,
- "checkedAt": "2026-12-01T19:08:14Z"
+ "checkedAt": "2026-12-01T20:08:12Z"
 }
