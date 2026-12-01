@@ -227,6 +227,11 @@
   {
    "t": 1796093958000,
    "level": 53
+  },
+  {
+   "t": 1796101685813,
+   "level": 54,
+   "source": "roster"
   }
  ],
  "looks": [
@@ -2192,5 +2197,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-01T04:08:07Z"
+ "checkedAt": "2026-12-01T05:08:06Z"
 }
