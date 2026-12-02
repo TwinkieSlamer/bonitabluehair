@@ -248,6 +248,10 @@
   {
    "t": 1796191453000,
    "level": 55
+  },
+  {
+   "t": 1796238847000,
+   "level": 55
   }
  ],
  "looks": [
@@ -2165,6 +2169,127 @@
    "h": 680,
    "hash": "82feb7b5e3a17946e74b9f850725841d76938bd3226ebf34caebc3ed6f081a8e",
    "picAt": 1796093960000
+  },
+  {
+   "t": 1796238847000,
+   "level": 55,
+   "itemLevel": 48,
+   "gear": [
+    {
+     "slot": "Head",
+     "name": "Soothsayer's Headdress",
+     "quality": "rare",
+     "ilvl": 52
+    },
+    {
+     "slot": "Neck",
+     "name": "Courier's Clasp",
+     "quality": "rare",
+     "ilvl": 55
+    },
+    {
+     "slot": "Shoulder",
+     "name": "Rugwood Mantle",
+     "quality": "uncommon",
+     "ilvl": 48
+    },
+    {
+     "slot": "Back",
+     "name": "Ethereal Mist Cape",
+     "quality": "uncommon",
+     "ilvl": 56
+    },
+    {
+     "slot": "Chest",
+     "name": "Singed Cloth Robe",
+     "quality": "uncommon",
+     "ilvl": 50
+    },
+    {
+     "slot": "Shirt",
+     "name": "Sweat-Stained Shirt",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Tabard",
+     "name": "Farholde Keep Tabard",
+     "quality": "common",
+     "ilvl": 20
+    },
+    {
+     "slot": "Wrist",
+     "name": "Darkwater Bracers of the Eagle",
+     "quality": "rare",
+     "ilvl": 52
+    },
+    {
+     "slot": "Hands",
+     "name": "Gloves of the Atal'ai Prophet",
+     "quality": "rare",
+     "ilvl": 55
+    },
+    {
+     "slot": "Waist",
+     "name": "Big-Belly Belt",
+     "quality": "rare",
+     "ilvl": 45
+    },
+    {
+     "slot": "Legs",
+     "name": "Jinxed Hoodoo Kilt",
+     "quality": "rare",
+     "ilvl": 49
+    },
+    {
+     "slot": "Feet",
+     "name": "Gaea's Slippers of Intellect",
+     "quality": "uncommon",
+     "ilvl": 47
+    },
+    {
+     "slot": "Finger",
+     "name": "Woodseed Hoop",
+     "quality": "uncommon",
+     "ilvl": 49
+    },
+    {
+     "slot": "Finger",
+     "name": "Seal of Wrynn",
+     "quality": "rare",
+     "ilvl": 31
+    },
+    {
+     "slot": "Trinket",
+     "name": "Carrot on a Stick",
+     "quality": "uncommon",
+     "ilvl": 50
+    },
+    {
+     "slot": "Trinket",
+     "name": "Satchel of Potions",
+     "quality": "uncommon",
+     "ilvl": 33
+    },
+    {
+     "slot": "Two-Hand",
+     "name": "Spire of Hakkar",
+     "quality": "rare",
+     "ilvl": 54
+    },
+    {
+     "slot": "Relic",
+     "name": "Idol of Shifting Tides",
+     "quality": "uncommon",
+     "ilvl": 16
+    }
+   ],
+   "img": "renders/20261201-0259-l53.webp",
+   "w": 359,
+   "h": 680,
+   "hash": "82feb7b5e3a17946e74b9f850725841d76938bd3226ebf34caebc3ed6f081a8e",
+   "picAt": 1796093960000,
+   "stalePic": true
   }
  ],
  "character": {
@@ -2175,13 +2300,13 @@
   "className": "Druid",
   "spec": "Balance",
   "faction": "Alliance",
-  "itemLevel": 47,
-  "lastLoginTs": 1796191453000,
-  "xp": 9121,
+  "itemLevel": 48,
+  "lastLoginTs": 1796238847000,
+  "xp": 139197,
   "professions": [
    {
     "name": "Herbalism",
-    "skill": 143,
+    "skill": 146,
     "max": 225,
     "primary": true
    },
@@ -2212,5 +2337,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-02T19:08:08Z"
+ "checkedAt": "2026-12-02T20:08:08Z"
 }
