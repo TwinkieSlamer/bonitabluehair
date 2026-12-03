@@ -252,6 +252,10 @@
   {
    "t": 1796238847000,
    "level": 55
+  },
+  {
+   "t": 1796315085000,
+   "level": 56
   }
  ],
  "looks": [
@@ -2300,8 +2304,8 @@
   "spec": "Balance",
   "faction": "Alliance",
   "itemLevel": 48,
-  "lastLoginTs": 1796238847000,
-  "xp": 139197,
+  "lastLoginTs": 1796315085000,
+  "xp": 5569,
   "professions": [
    {
     "name": "Herbalism",
@@ -2311,8 +2315,8 @@
    },
    {
     "name": "Alchemy",
-    "skill": 197,
-    "max": 225,
+    "skill": 225,
+    "max": 300,
     "primary": true
    },
    {
@@ -2323,7 +2327,7 @@
    },
    {
     "name": "Cooking",
-    "skill": 228,
+    "skill": 240,
     "max": 300,
     "primary": false
    },
@@ -2336,5 +2340,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-03T16:08:20Z"
+ "checkedAt": "2026-12-03T17:08:05Z"
 }
