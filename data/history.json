@@ -256,6 +256,10 @@
   {
    "t": 1796315085000,
    "level": 56
+  },
+  {
+   "t": 1796358743000,
+   "level": 56
   }
  ],
  "looks": [
@@ -2304,8 +2308,8 @@
   "spec": "Balance",
   "faction": "Alliance",
   "itemLevel": 48,
-  "lastLoginTs": 1796315085000,
-  "xp": 5569,
+  "lastLoginTs": 1796358743000,
+  "xp": 22770,
   "professions": [
    {
     "name": "Herbalism",
@@ -2340,5 +2344,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-04T04:08:05Z"
+ "checkedAt": "2026-12-04T05:08:05Z"
 }
