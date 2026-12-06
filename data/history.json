@@ -281,6 +281,10 @@
   {
    "t": 1796488238000,
    "level": 58
+  },
+  {
+   "t": 1796545004000,
+   "level": 59
   }
  ],
  "looks": [
@@ -2438,6 +2442,127 @@
    "h": 680,
    "hash": "9bb05fb1a7c2d920727346af42ce833875c25afa56db5ef8d5cf69232e135dad",
    "picAt": 1796453179000
+  },
+  {
+   "t": 1796545004000,
+   "level": 59,
+   "itemLevel": 52,
+   "gear": [
+    {
+     "slot": "Head",
+     "name": "Ragefury Eyepatch",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Neck",
+     "name": "Courier's Clasp",
+     "quality": "rare",
+     "ilvl": 55
+    },
+    {
+     "slot": "Shoulder",
+     "name": "Wyrmhide Spaulders",
+     "quality": "uncommon",
+     "ilvl": 58
+    },
+    {
+     "slot": "Back",
+     "name": "The Emperor's New Cape",
+     "quality": "rare",
+     "ilvl": 60
+    },
+    {
+     "slot": "Chest",
+     "name": "Mixologist's Tunic",
+     "quality": "rare",
+     "ilvl": 55
+    },
+    {
+     "slot": "Shirt",
+     "name": "Sweat-Stained Shirt",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Tabard",
+     "name": "Farholde Keep Tabard",
+     "quality": "common",
+     "ilvl": 20
+    },
+    {
+     "slot": "Wrist",
+     "name": "Darkwater Bracers of the Eagle",
+     "quality": "rare",
+     "ilvl": 52
+    },
+    {
+     "slot": "Hands",
+     "name": "Blight Leather Gloves",
+     "quality": "uncommon",
+     "ilvl": 58
+    },
+    {
+     "slot": "Waist",
+     "name": "Big-Belly Belt",
+     "quality": "rare",
+     "ilvl": 45
+    },
+    {
+     "slot": "Legs",
+     "name": "Jinxed Hoodoo Kilt",
+     "quality": "rare",
+     "ilvl": 49
+    },
+    {
+     "slot": "Feet",
+     "name": "Serpentskin Boots",
+     "quality": "uncommon",
+     "ilvl": 52
+    },
+    {
+     "slot": "Finger",
+     "name": "Woodseed Hoop",
+     "quality": "uncommon",
+     "ilvl": 49
+    },
+    {
+     "slot": "Finger",
+     "name": "Seal of Wrynn",
+     "quality": "rare",
+     "ilvl": 31
+    },
+    {
+     "slot": "Trinket",
+     "name": "Carrot on a Stick",
+     "quality": "uncommon",
+     "ilvl": 50
+    },
+    {
+     "slot": "Trinket",
+     "name": "Ward of the Elements",
+     "quality": "uncommon",
+     "ilvl": 60
+    },
+    {
+     "slot": "Two-Hand",
+     "name": "Spire of Hakkar",
+     "quality": "rare",
+     "ilvl": 54
+    },
+    {
+     "slot": "Relic",
+     "name": "Idol of Ferocity",
+     "quality": "rare",
+     "ilvl": 57
+    }
+   ],
+   "img": "renders/20261205-0646-l57.webp",
+   "w": 370,
+   "h": 680,
+   "hash": "9bb05fb1a7c2d920727346af42ce833875c25afa56db5ef8d5cf69232e135dad",
+   "picAt": 1796453179000,
+   "stalePic": true
   }
  ],
  "character": {
@@ -2448,9 +2573,9 @@
   "className": "Druid",
   "spec": "Feral Combat",
   "faction": "Alliance",
-  "itemLevel": 50,
-  "lastLoginTs": 1796488238000,
-  "xp": 474,
+  "itemLevel": 52,
+  "lastLoginTs": 1796545004000,
+  "xp": 13603,
   "professions": [
    {
     "name": "Herbalism",
@@ -2485,5 +2610,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-06T08:08:03Z"
+ "checkedAt": "2026-12-06T09:08:04Z"
 }
