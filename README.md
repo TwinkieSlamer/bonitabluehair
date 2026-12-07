@@ -6,6 +6,8 @@ Three pages, one tab each: the race (`index.html`), the record (`stats.html`) an
 
 His own goal (announced Nov 26, 2026): level 60 by Dec 9, read as the end of Dec 9 Eastern (`2026-12-10T05:00:00Z`; a `"goal"` timestamp in `data/history.json` would override it on the race page). The bet stays Christmas: the goal is only marked, in gold and dashed. On the race page that is a line under the verdict ("At this pace he makes it with N days to spare", or how much he beat or missed it by), its door in the advent ledger with a legend entry, and a dashed line with a ring on the 60 line in the race chart. On the hourglass it is a dashed line across the top bulb at the height the sand will have then, and a countdown line.
 
+He hit 60 on Dec 7, 2026 (Blizzard showed it at his 3:32 PM Eastern logout): 17 days before Christmas and 2 days before his own goal. The race page's settled state takes over (gold 60, the "He hit 60" stamp, doors shut after that day, the vote book closed), and a celebration screen opens over the page: gold rays behind his picture, a big 60, "He actually did it.", days to spare, his own goal, days taken with kills, quests and deaths from the record, who called it on the vote board, and confetti. It opens by itself once per browser (remembered in `localStorage` under `bbh-ding-<time he hit 60>`), from "Replay the celebration" under the verdict, or with `?ding` on the address. Under "reduce motion" the confetti is one still frame kept to the edges and nothing spins or pops. It only exists for the "he made it" outcome.
+
 ## Open items (as of Nov 15, 2026)
 
 Delete each one once it's done.
