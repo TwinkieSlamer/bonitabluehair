@@ -289,6 +289,10 @@
   {
    "t": 1796581367000,
    "level": 59
+  },
+  {
+   "t": 1796675554000,
+   "level": 60
   }
  ],
  "looks": [
@@ -2686,6 +2690,133 @@
    "h": 680,
    "hash": "a2e955e37331b42ab94ecb3788575050ea9173bc7f7f4370c26bb313a7109388",
    "picAt": 1796581369000
+  },
+  {
+   "t": 1796675554000,
+   "level": 60,
+   "itemLevel": 55,
+   "gear": [
+    {
+     "slot": "Head",
+     "name": "Soothsayer's Headdress",
+     "quality": "rare",
+     "ilvl": 52
+    },
+    {
+     "slot": "Neck",
+     "name": "Courier's Clasp",
+     "quality": "rare",
+     "ilvl": 55
+    },
+    {
+     "slot": "Shoulder",
+     "name": "Rugwood Mantle",
+     "quality": "uncommon",
+     "ilvl": 48
+    },
+    {
+     "slot": "Back",
+     "name": "Heliotrope Cloak",
+     "quality": "rare",
+     "ilvl": 60
+    },
+    {
+     "slot": "Chest",
+     "name": "Singed Cloth Robe",
+     "quality": "uncommon",
+     "ilvl": 50
+    },
+    {
+     "slot": "Shirt",
+     "name": "Sweat-Stained Shirt",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Tabard",
+     "name": "Farholde Keep Tabard",
+     "quality": "common",
+     "ilvl": 20
+    },
+    {
+     "slot": "Wrist",
+     "name": "Magister's Bindings",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Hands",
+     "name": "Gloves of the Atal'ai Prophet",
+     "quality": "rare",
+     "ilvl": 55
+    },
+    {
+     "slot": "Waist",
+     "name": "Big-Belly Belt",
+     "quality": "rare",
+     "ilvl": 45
+    },
+    {
+     "slot": "Legs",
+     "name": "Ghostloom Leggings",
+     "quality": "rare",
+     "ilvl": 62
+    },
+    {
+     "slot": "Feet",
+     "name": "Boots of the Full Moon",
+     "quality": "rare",
+     "ilvl": 62
+    },
+    {
+     "slot": "Finger",
+     "name": "Woodseed Hoop",
+     "quality": "uncommon",
+     "ilvl": 49
+    },
+    {
+     "slot": "Finger",
+     "name": "Don Mauricio's Band of Domination",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Trinket",
+     "name": "Carrot on a Stick",
+     "quality": "uncommon",
+     "ilvl": 50
+    },
+    {
+     "slot": "Trinket",
+     "name": "Ward of the Elements",
+     "quality": "uncommon",
+     "ilvl": 60
+    },
+    {
+     "slot": "Main Hand",
+     "name": "Lorespinner",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Held In Off-hand",
+     "name": "Milli's Lexicon",
+     "quality": "rare",
+     "ilvl": 59
+    },
+    {
+     "slot": "Relic",
+     "name": "Idol of Ferocity",
+     "quality": "rare",
+     "ilvl": 57
+    }
+   ],
+   "img": "renders/20261206-1822-l59.webp",
+   "w": 359,
+   "h": 680,
+   "hash": "a2e955e37331b42ab94ecb3788575050ea9173bc7f7f4370c26bb313a7109388",
+   "picAt": 1796581369000,
+   "stalePic": true
   }
  ],
  "character": {
@@ -2696,9 +2827,9 @@
   "className": "Druid",
   "spec": "Restoration",
   "faction": "Alliance",
-  "itemLevel": 52,
-  "lastLoginTs": 1796581367000,
-  "xp": 70438,
+  "itemLevel": 55,
+  "lastLoginTs": 1796675554000,
+  "xp": 0,
   "professions": [
    {
     "name": "Herbalism",
@@ -2733,5 +2864,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-07T20:08:04Z"
+ "checkedAt": "2026-12-07T21:04:21Z"
 }
