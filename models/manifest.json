@@ -7,7 +7,7 @@
   "orientation": "0deg 0deg 0deg",
   "cameraOrbit": "0deg 84deg 4.25m",
   "cameraTarget": "0m 1.0m 0m",
-  "fieldOfView": "24deg",
+  "fieldOfView": "28.5deg",
   "autoload": true,
   "gear": [
     "Soothsayer's Headdress",
@@ -24,5 +24,5 @@
     "Lorespinner",
     "Milli's Lexicon"
   ],
-  "source": "wow.export 0.2.21 from the local WoW: Forever 1.60.1.70862 install. Night Elf female, appearance matched to the Armory render (Loose Tail hair, teal 863, Crane markings), with the default circlet, facial jewelry and necklace geosets (3701, 1601, 3601) switched off because the render doesn't show them. Gear from Blizzard's API item IDs at level 60 (his Dec 7 15:32 Eastern logout, the one that showed 60): the drawn items in the \"gear\" list. New since the Nov 26 model: cape, robe, bracers, gloves, legs, boots, and a dagger with a held book in place of the staff. This helm shows his hair, as in game. Idle clip only; helm on its head bone, main-hand weapon on the right-hand bone, off-hand book on the left-hand bone, shoulder pads on the collarbone bones; effect pieces wow.export can't export (here the book's glow) are dropped; cape texture (cape_cloth_a_02purple, file 137271) looked up with export-kit/step-cape-texture.js and added by fix-attach.mjs because wow.export doesn't load cape textures; meshopt + WebP 1024. Extracted game art: see README."
+  "source": "wow.export 0.2.21 from the local WoW: Forever 1.60.1.70862 install. Night Elf female, appearance matched to the Armory render (Loose Tail hair, teal 863, Crane markings), with the default circlet, facial jewelry and necklace geosets (3701, 1601, 3601) switched off because the render doesn't show them. Gear from Blizzard's API item IDs at level 60 (his Dec 7 15:32 Eastern logout, the one that showed 60): the drawn items in the \"gear\" list. New since the Nov 26 model: cape, robe, bracers, gloves, legs, boots, and a dagger with a held book in place of the staff. This helm shows his hair, as in game. Idle clip only; helm on its head bone, main-hand weapon on the right-hand bone, off-hand book on the left-hand bone, shoulder pads on the collarbone bones; effect pieces wow.export can't export (here the book's glow) are dropped; cape texture (cape_cloth_a_02purple, file 137271) looked up with export-kit/step-cape-texture.js and added by fix-attach.mjs because wow.export doesn't load cape textures; meshopt + WebP 1024. Field of view is 28.5deg for this model (24deg before): the off-hand book sits near the floor in the rest pose, which makes the model's box taller, and the viewer then frames him closer and cut his head off at the eyes. Extracted game art: see README."
 }
