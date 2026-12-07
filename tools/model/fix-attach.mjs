@@ -10,10 +10,11 @@ import { MeshoptDecoder, MeshoptEncoder } from "meshoptimizer";
 
 // From the Night Elf female HD model (file 921844): attachment bone index and position (game space) per slot.
 // wow.export names each loose piece "<slot>_Item<item id>_<n>", so these match by slot, whatever the item.
-// (List them all with export-kit/step-attachments.js: the ids are 1 right hand, 5 and 6 shoulders, 11 helm.)
+// (List them all with export-kit/step-attachments.js: the ids are 1 right hand, 2 left hand, 5 and 6 shoulders, 11 helm.)
 const ATTACH = [
   [/^Head_Item/, { bone: 210, pos: [-0.053803522139787674, 0, 2.041548490524292] }],
   [/^Main-hand_Item/, { bone: 225, pos: [0, 0, 0] }],
+  [/^Off-hand_Item/, { bone: 226, pos: [0, 0, 0] }],   // attachment 2, the left hand: a held book or orb (a shield would be 0, bone 219)
   [/^Shoulder \(R\)_Item/, { bone: 204, pos: [-0.09428267925977707, -0.1509692221879959, 1.9462634325027466] }],
   [/^Shoulder \(L\)_Item/, { bone: 205, pos: [-0.09427326172590256, 0.1509847193956375, 1.94625985622406] }]
 ];

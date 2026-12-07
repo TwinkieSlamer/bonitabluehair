@@ -1,8 +1,8 @@
 {
-  "model": "models/bonita-2026-11-26.glb",
-  "bytes": 476524,
-  "exportedAt": "2026-11-26T03:05:00-05:00",
-  "gearAsOf": "2026-11-26",
+  "model": "models/bonita-2026-12-07.glb",
+  "bytes": 472092,
+  "exportedAt": "2026-12-07T16:20:00-05:00",
+  "gearAsOf": "2026-12-07",
   "idleClip": "Idle",
   "orientation": "0deg 0deg 0deg",
   "cameraOrbit": "0deg 84deg 4.25m",
@@ -12,16 +12,17 @@
   "gear": [
     "Soothsayer's Headdress",
     "Rugwood Mantle",
-    "Royal Cape of the Beast",
-    "Twilight Robe of the Elder",
+    "Heliotrope Cloak",
+    "Singed Cloth Robe",
     "Sweat-Stained Shirt",
     "Farholde Keep Tabard",
-    "Overgrown Cuffs",
-    "Tiger Hunter Gloves",
+    "Magister's Bindings",
+    "Gloves of the Atal'ai Prophet",
     "Big-Belly Belt",
-    "Jinxed Hoodoo Kilt",
-    "Imperial Leather Boots",
-    "Resurgence Rod"
+    "Ghostloom Leggings",
+    "Boots of the Full Moon",
+    "Lorespinner",
+    "Milli's Lexicon"
   ],
-  "source": "wow.export 0.2.21 from the local WoW: Forever 1.60.1.70862 install. Night Elf female, appearance matched to the Armory render (Loose Tail hair, teal 863, Crane markings), with the default circlet, facial jewelry and necklace geosets (3701, 1601, 3601) switched off because the render doesn't show them. Gear from Blizzard's API item IDs at level 49 (his Nov 25 14:41 Eastern logout): the twelve drawn items in the \"gear\" list. New since the Nov 22 model: helm, shoulders, chest, bracers, legs and staff. This helm shows his hair, as in game. Idle clip only; helm on its head bone, staff on its hand bone, shoulder pads on the collarbone bones; the helm lamp's glow effect is dropped; cape texture (cape_mage_a_01blue, file 137347) looked up with export-kit/step-cape-texture.js and added by fix-attach.mjs because wow.export doesn't load cape textures; meshopt + WebP 1024. Extracted game art: see README."
+  "source": "wow.export 0.2.21 from the local WoW: Forever 1.60.1.70862 install. Night Elf female, appearance matched to the Armory render (Loose Tail hair, teal 863, Crane markings), with the default circlet, facial jewelry and necklace geosets (3701, 1601, 3601) switched off because the render doesn't show them. Gear from Blizzard's API item IDs at level 60 (his Dec 7 15:32 Eastern logout, the one that showed 60): the drawn items in the \"gear\" list. New since the Nov 26 model: cape, robe, bracers, gloves, legs, boots, and a dagger with a held book in place of the staff. This helm shows his hair, as in game. Idle clip only; helm on its head bone, main-hand weapon on the right-hand bone, off-hand book on the left-hand bone, shoulder pads on the collarbone bones; the helm lamp's glow effect is dropped; cape texture (cape_cloth_a_02purple, file 137271) looked up with export-kit/step-cape-texture.js and added by fix-attach.mjs because wow.export doesn't load cape textures; meshopt + WebP 1024. Extracted game art: see README."
 }
