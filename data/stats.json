@@ -6077,6 +6077,122 @@
     "Argent Dawn": 2793,
     "Timbermaw Hold": -2750
    }
+  },
+  {
+   "t": 1796751744000,
+   "level": 60,
+   "ilvl": 56,
+   "s": {
+    "932": 44,
+    "933": 5,
+    "63570": 1,
+    "63571": 1,
+    "63572": 3,
+    "63573": 3,
+    "15027": 3,
+    "15028": 1,
+    "15029": 2,
+    "6140": 1,
+    "1092": 1,
+    "6142": 3,
+    "1093": 1,
+    "6786": 1,
+    "1094": 3,
+    "6143": 2,
+    "63575": 1,
+    "6144": 1,
+    "1095": 2,
+    "6145": 1,
+    "15030": 1,
+    "6146": 1,
+    "1197": 13634,
+    "1198": 11329,
+    "107": 13453,
+    "1337": 9,
+    "1336": 7094,
+    "108": 176,
+    "588": 5,
+    "381": 5,
+    "1458": 3,
+    "1487": 3898,
+    "1488": 2998,
+    "1489": 1798,
+    "60": 89,
+    "796": 5,
+    "800": 4,
+    "799": 3,
+    "112": 1,
+    "114": 1,
+    "321": 36,
+    "918": 30,
+    "917": 6,
+    "98": 905,
+    "95": 31.2,
+    "94": 182,
+    "1199": 2,
+    "1201": 2,
+    "1200": 3,
+    "1202": 6,
+    "1524": 266,
+    "1745": 80,
+    "281": 498,
+    "1748": 32,
+    "1519": 1,
+    "1527": 225,
+    "1729": 82,
+    "1538": 172,
+    "349": 320,
+    "353": 98,
+    "350": 12,
+    "1339": 5,
+    "2277": 2,
+    "64222": 98,
+    "339": 3,
+    "1043": 245,
+    "1044": 33,
+    "344": 40,
+    "1125": 40,
+    "345": 24,
+    "922": 37,
+    "923": 11,
+    "346": 283,
+    "347": 201,
+    "529": 5,
+    "1466": 4,
+    "931": 23,
+    "1501": 4,
+    "318": 4,
+    "1042": 2
+   },
+   "prof": {
+    "Herbalism": 204,
+    "Alchemy": 225,
+    "First Aid": 273,
+    "Cooking": 266,
+    "Fishing": 1
+   },
+   "rep": {
+    "Stormwind": 20760,
+    "Darnassus": 17927,
+    "Ironforge": 17401,
+    "Gnomeregan Exiles": 11996,
+    "Gelkis Clan Centaur": 6990,
+    "Cenarion Circle": 3545,
+    "Azeroth Commerce Authority": 2275,
+    "Kirin Tor": 4625,
+    "Booty Bay": 5005,
+    "Gadgetzan": 6150,
+    "Ratchet": 4672,
+    "Everlook": 4885,
+    "Powderfuse": 5547,
+    "Brotherhood of the Horse": 5406,
+    "Darkmoon Faire": 50,
+    "Bloodsail Buccaneers": -10500,
+    "Magram Clan Centaur": -23050,
+    "Thorium Brotherhood": 700,
+    "Argent Dawn": 2793,
+    "Timbermaw Hold": -2750
+   }
   }
  ],
  "record": {
@@ -6277,17 +6393,17 @@
        {
         "id": 1487,
         "name": "Total Killing Blows",
-        "value": 3896
+        "value": 3898
        },
        {
         "id": 1488,
         "name": "World Killing Blows",
-        "value": 2996
+        "value": 2998
        },
        {
         "id": 1489,
         "name": "Continent with the most Killing Blows",
-        "value": 1796,
+        "value": 1798,
         "detail": "Eastern Kingdoms"
        }
       ]
@@ -6461,7 +6577,7 @@
        {
         "id": 1538,
         "name": "Highest Herbalism skill",
-        "value": 146
+        "value": 172
        }
       ]
      }
@@ -6474,12 +6590,12 @@
      {
       "id": 349,
       "name": "Flight paths taken",
-      "value": 319
+      "value": 320
      },
      {
       "id": 353,
       "name": "Number of times hearthed",
-      "value": 97
+      "value": 98
      },
      {
       "id": 350,
@@ -6565,7 +6681,7 @@
        {
         "id": 346,
         "name": "Beverages consumed",
-        "value": 282
+        "value": 283
        },
        {
         "id": 347,
@@ -6633,7 +6749,7 @@
    "id": 182,
    "name": "Herbalism",
    "primary": true,
-   "skill": 172,
+   "skill": 204,
    "max": 225,
    "recipes": 4
   },
@@ -6833,5 +6949,5 @@
   }
  ],
  "honorableKills": 5,
- "checkedAt": "2026-12-08T17:08:06Z"
+ "checkedAt": "2026-12-08T18:08:07Z"
 }
