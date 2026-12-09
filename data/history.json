@@ -301,6 +301,10 @@
   {
    "t": 1796751744000,
    "level": 60
+  },
+  {
+   "t": 1796798585000,
+   "level": 60
   }
  ],
  "looks": [
@@ -2950,6 +2954,133 @@
    "h": 678,
    "hash": "1ec3b1cef0012c5f8593fbd4d240eb95b5ca96a98fa81baf9d74d38192a0acd8",
    "picAt": 1796717539000
+  },
+  {
+   "t": 1796798585000,
+   "level": 60,
+   "itemLevel": 54,
+   "gear": [
+    {
+     "slot": "Head",
+     "name": "Soothsayer's Headdress",
+     "quality": "rare",
+     "ilvl": 52
+    },
+    {
+     "slot": "Neck",
+     "name": "Tooth of Gnarr",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Shoulder",
+     "name": "Rugwood Mantle",
+     "quality": "uncommon",
+     "ilvl": 48
+    },
+    {
+     "slot": "Back",
+     "name": "Spritecaster Cape",
+     "quality": "rare",
+     "ilvl": 52
+    },
+    {
+     "slot": "Chest",
+     "name": "Tunic of the Crescent Moon",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Shirt",
+     "name": "Sweat-Stained Shirt",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Tabard",
+     "name": "Farholde Keep Tabard",
+     "quality": "common",
+     "ilvl": 20
+    },
+    {
+     "slot": "Wrist",
+     "name": "Magister's Bindings",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Hands",
+     "name": "Ogreseer Fists",
+     "quality": "rare",
+     "ilvl": 54
+    },
+    {
+     "slot": "Waist",
+     "name": "Wildheart Belt",
+     "quality": "rare",
+     "ilvl": 58
+    },
+    {
+     "slot": "Legs",
+     "name": "Ghostloom Leggings",
+     "quality": "rare",
+     "ilvl": 62
+    },
+    {
+     "slot": "Feet",
+     "name": "Boots of the Full Moon",
+     "quality": "rare",
+     "ilvl": 62
+    },
+    {
+     "slot": "Finger",
+     "name": "Songstone of Ironforge",
+     "quality": "rare",
+     "ilvl": 60
+    },
+    {
+     "slot": "Finger",
+     "name": "Don Mauricio's Band of Domination",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Trinket",
+     "name": "Argent Dawn Commission",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Trinket",
+     "name": "Ward of the Elements",
+     "quality": "uncommon",
+     "ilvl": 60
+    },
+    {
+     "slot": "Main Hand",
+     "name": "Lorespinner",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Held In Off-hand",
+     "name": "Milli's Lexicon",
+     "quality": "rare",
+     "ilvl": 59
+    },
+    {
+     "slot": "Relic",
+     "name": "Idol of Ferocity",
+     "quality": "rare",
+     "ilvl": 57
+    }
+   ],
+   "img": "renders/20261208-0812-l60.webp",
+   "w": 293,
+   "h": 678,
+   "hash": "1ec3b1cef0012c5f8593fbd4d240eb95b5ca96a98fa81baf9d74d38192a0acd8",
+   "picAt": 1796717539000,
+   "stalePic": true
   }
  ],
  "character": {
@@ -2958,21 +3089,21 @@
   "ruleset": "Normal",
   "race": "Night Elf",
   "className": "Druid",
-  "spec": "Feral Combat",
+  "spec": "Restoration",
   "faction": "Alliance",
-  "itemLevel": 56,
-  "lastLoginTs": 1796751744000,
+  "itemLevel": 54,
+  "lastLoginTs": 1796798585000,
   "xp": 0,
   "professions": [
    {
     "name": "Herbalism",
-    "skill": 204,
+    "skill": 215,
     "max": 225,
     "primary": true
    },
    {
     "name": "Alchemy",
-    "skill": 225,
+    "skill": 275,
     "max": 300,
     "primary": true
    },
@@ -2997,5 +3128,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-09T06:08:03Z"
+ "checkedAt": "2026-12-09T07:08:07Z"
 }
