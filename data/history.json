@@ -309,6 +309,10 @@
   {
    "t": 1796834502000,
    "level": 60
+  },
+  {
+   "t": 1796858909000,
+   "level": 60
   }
  ],
  "looks": [
@@ -3221,18 +3225,18 @@
   "spec": "Feral Combat",
   "faction": "Alliance",
   "itemLevel": 59,
-  "lastLoginTs": 1796834502000,
+  "lastLoginTs": 1796858909000,
   "xp": 0,
   "professions": [
    {
     "name": "Herbalism",
-    "skill": 215,
-    "max": 225,
+    "skill": 252,
+    "max": 300,
     "primary": true
    },
    {
     "name": "Alchemy",
-    "skill": 275,
+    "skill": 280,
     "max": 300,
     "primary": true
    },
@@ -3244,7 +3248,7 @@
    },
    {
     "name": "Cooking",
-    "skill": 266,
+    "skill": 277,
     "max": 300,
     "primary": false
    },
@@ -3257,5 +3261,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-09T23:08:05Z"
+ "checkedAt": "2026-12-10T00:08:04Z"
 }
