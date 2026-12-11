@@ -6669,6 +6669,128 @@
     "Argent Dawn": 6783,
     "Timbermaw Hold": -2750
    }
+  },
+  {
+   "t": 1796977136000,
+   "level": 60,
+   "ilvl": 59,
+   "s": {
+    "932": 52,
+    "933": 7,
+    "63570": 1,
+    "63571": 1,
+    "63572": 3,
+    "63573": 3,
+    "15027": 3,
+    "15028": 1,
+    "15029": 2,
+    "6140": 1,
+    "1092": 1,
+    "6142": 3,
+    "1093": 1,
+    "6786": 1,
+    "1094": 3,
+    "6143": 2,
+    "63575": 1,
+    "6144": 2,
+    "1095": 3,
+    "6145": 2,
+    "15030": 1,
+    "6146": 1,
+    "1096": 1,
+    "15031": 2,
+    "1197": 16222,
+    "1198": 13265,
+    "107": 15934,
+    "1337": 9,
+    "1336": 8007,
+    "108": 282,
+    "588": 6,
+    "381": 6,
+    "1458": 4,
+    "1487": 4012,
+    "1488": 3073,
+    "1489": 1826,
+    "60": 96,
+    "796": 6,
+    "800": 5,
+    "799": 4,
+    "112": 1,
+    "114": 1,
+    "321": 40,
+    "918": 31,
+    "917": 9,
+    "98": 925,
+    "95": 28.9,
+    "94": 190,
+    "1199": 2,
+    "1201": 2,
+    "1200": 3,
+    "1202": 6,
+    "1524": 277,
+    "1745": 90,
+    "281": 555,
+    "1748": 32,
+    "1519": 1,
+    "1527": 282,
+    "1729": 116,
+    "1538": 273,
+    "349": 364,
+    "353": 110,
+    "350": 19,
+    "1339": 10,
+    "2277": 3,
+    "64222": 98,
+    "339": 3,
+    "1043": 245,
+    "1044": 33,
+    "927": 1,
+    "342": 1,
+    "341": 1,
+    "344": 40,
+    "1125": 40,
+    "345": 24,
+    "922": 44,
+    "923": 11,
+    "346": 355,
+    "347": 202,
+    "529": 6,
+    "1466": 4,
+    "931": 23,
+    "378": 1,
+    "1501": 7,
+    "318": 6,
+    "1042": 2
+   },
+   "prof": {
+    "Herbalism": 280,
+    "Alchemy": 282,
+    "First Aid": 273,
+    "Cooking": 277,
+    "Fishing": 1
+   },
+   "rep": {
+    "Stormwind": 21320,
+    "Darnassus": 18217,
+    "Ironforge": 17691,
+    "Gnomeregan Exiles": 12286,
+    "Gelkis Clan Centaur": 6990,
+    "Cenarion Circle": 3545,
+    "Azeroth Commerce Authority": 10375,
+    "Kirin Tor": 4625,
+    "Booty Bay": 5005,
+    "Gadgetzan": 6151,
+    "Ratchet": 4673,
+    "Everlook": 4885,
+    "Powderfuse": 5548,
+    "Brotherhood of the Horse": 5406,
+    "Darkmoon Faire": 50,
+    "Bloodsail Buccaneers": -10500,
+    "Magram Clan Centaur": -23050,
+    "Thorium Brotherhood": 700,
+    "Argent Dawn": 6783,
+    "Timbermaw Hold": -2750
+   }
   }
  ],
  "record": {
@@ -6680,7 +6802,7 @@
      {
       "id": 932,
       "name": "Total 5-player dungeons entered",
-      "value": 50
+      "value": 52
      },
      {
       "id": 933,
@@ -6771,7 +6893,7 @@
        {
         "id": 6144,
         "name": "Shade of Eranikus kills (Sunken Temple)",
-        "value": 1
+        "value": 2
        },
        {
         "id": 1095,
@@ -6814,12 +6936,12 @@
      {
       "id": 1197,
       "name": "Total kills",
-      "value": 15835
+      "value": 16222
      },
      {
       "id": 1198,
       "name": "Total kills that grant experience or honor",
-      "value": 13068
+      "value": 13265
      }
     ],
     "sub": [
@@ -6830,7 +6952,7 @@
        {
         "id": 107,
         "name": "Creatures killed",
-        "value": 15555
+        "value": 15934
        },
        {
         "id": 1337,
@@ -6840,13 +6962,13 @@
        {
         "id": 1336,
         "name": "Creature type killed the most",
-        "value": 7963,
+        "value": 8007,
         "detail": "Humanoid"
        },
        {
         "id": 108,
         "name": "Critters killed",
-        "value": 274
+        "value": 282
        }
       ]
      },
@@ -6879,7 +7001,7 @@
        {
         "id": 1487,
         "name": "Total Killing Blows",
-        "value": 3992
+        "value": 4012
        },
        {
         "id": 1488,
@@ -6974,12 +7096,12 @@
      {
       "id": 98,
       "name": "Quests completed",
-      "value": 924
+      "value": 925
      },
      {
       "id": 95,
       "name": "Average quests completed per day",
-      "value": 29.8
+      "value": 28.9
      },
      {
       "id": 94,
@@ -7063,7 +7185,7 @@
        {
         "id": 1538,
         "name": "Highest Herbalism skill",
-        "value": 260
+        "value": 273
        }
       ]
      }
@@ -7076,12 +7198,12 @@
      {
       "id": 349,
       "name": "Flight paths taken",
-      "value": 362
+      "value": 364
      },
      {
       "id": 353,
       "name": "Number of times hearthed",
-      "value": 109
+      "value": 110
      },
      {
       "id": 350,
@@ -7182,7 +7304,7 @@
        {
         "id": 346,
         "name": "Beverages consumed",
-        "value": 352
+        "value": 355
        },
        {
         "id": 347,
@@ -7255,7 +7377,7 @@
    "id": 182,
    "name": "Herbalism",
    "primary": true,
-   "skill": 273,
+   "skill": 280,
    "max": 300,
    "recipes": 4
   },
@@ -7455,5 +7577,5 @@
   }
  ],
  "honorableKills": 6,
- "checkedAt": "2026-12-11T08:08:04Z"
+ "checkedAt": "2026-12-11T09:08:12Z"
 }
