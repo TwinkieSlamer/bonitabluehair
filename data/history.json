@@ -325,6 +325,10 @@
   {
    "t": 1797019106000,
    "level": 60
+  },
+  {
+   "t": 1797020256000,
+   "level": 60
   }
  ],
  "looks": [
@@ -3593,6 +3597,132 @@
    "hash": "795138cb68539a197628cda4584b75d14b758a19fe855798f47e9039abc940ed",
    "picAt": 1796977137000,
    "stalePic": true
+  },
+  {
+   "t": 1797020256000,
+   "level": 60,
+   "itemLevel": 59,
+   "gear": [
+    {
+     "slot": "Head",
+     "name": "Ragefury Eyepatch",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Neck",
+     "name": "Heart of the Fiend",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Shoulder",
+     "name": "Wyrmtongue Shoulders",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Back",
+     "name": "The Emperor's New Cape",
+     "quality": "rare",
+     "ilvl": 60
+    },
+    {
+     "slot": "Chest",
+     "name": "Mixologist's Tunic",
+     "quality": "rare",
+     "ilvl": 55
+    },
+    {
+     "slot": "Shirt",
+     "name": "Sweat-Stained Shirt",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Tabard",
+     "name": "Farholde Keep Tabard",
+     "quality": "common",
+     "ilvl": 20
+    },
+    {
+     "slot": "Wrist",
+     "name": "Shadowcraft Bracers",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Hands",
+     "name": "Gargoyle Slashers",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Waist",
+     "name": "Wanderer's Belt of the Tiger",
+     "quality": "uncommon",
+     "ilvl": 54
+    },
+    {
+     "slot": "Legs",
+     "name": "Praetorian Leggings of the Monkey",
+     "quality": "uncommon",
+     "ilvl": 55
+    },
+    {
+     "slot": "Feet",
+     "name": "Ash Covered Boots",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Finger",
+     "name": "The Postmaster's Seal",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Finger",
+     "name": "Songstone of Ironforge",
+     "quality": "rare",
+     "ilvl": 60
+    },
+    {
+     "slot": "Trinket",
+     "name": "Blackhand's Breadth",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Trinket",
+     "name": "Ward of the Elements",
+     "quality": "uncommon",
+     "ilvl": 60
+    },
+    {
+     "slot": "Main Hand",
+     "name": "Lorespinner",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Held In Off-hand",
+     "name": "Milli's Lexicon",
+     "quality": "rare",
+     "ilvl": 59
+    },
+    {
+     "slot": "Relic",
+     "name": "Idol of Ferocity",
+     "quality": "rare",
+     "ilvl": 57
+    }
+   ],
+   "img": "renders/20261211-2017-l60.webp",
+   "w": 306,
+   "h": 678,
+   "hash": "a3a228f7edcfbfc04511ce69088b64cc3abb40c3203a04bbfdb53384da0a2e26",
+   "picAt": 1797020275000
   }
  ],
  "character": {
@@ -3603,13 +3733,13 @@
   "className": "Druid",
   "spec": "Feral Combat",
   "faction": "Alliance",
-  "itemLevel": 55,
-  "lastLoginTs": 1797019106000,
+  "itemLevel": 59,
+  "lastLoginTs": 1797020256000,
   "xp": 0,
   "professions": [
    {
     "name": "Herbalism",
-    "skill": 281,
+    "skill": 283,
     "max": 300,
     "primary": true
    },
@@ -3640,5 +3770,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-11T20:08:06Z"
+ "checkedAt": "2026-12-11T21:08:07Z"
 }
