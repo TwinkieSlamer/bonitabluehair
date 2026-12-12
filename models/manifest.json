@@ -1,8 +1,8 @@
 {
-  "model": "models/bonita-2026-12-07.glb",
-  "bytes": 472092,
-  "exportedAt": "2026-12-07T16:20:00-05:00",
-  "gearAsOf": "2026-12-07",
+  "model": "models/bonita-2026-12-12.glb",
+  "bytes": 437244,
+  "exportedAt": "2026-12-12T01:35:00-05:00",
+  "gearAsOf": "2026-12-12",
   "idleClip": "Idle",
   "orientation": "0deg 0deg 0deg",
   "cameraOrbit": "0deg 84deg 4.25m",
@@ -10,19 +10,19 @@
   "fieldOfView": "28.5deg",
   "autoload": true,
   "gear": [
-    "Soothsayer's Headdress",
-    "Rugwood Mantle",
-    "Heliotrope Cloak",
-    "Singed Cloth Robe",
+    "Ragefury Eyepatch",
+    "Wyrmtongue Shoulders",
+    "The Emperor's New Cape",
+    "Mixologist's Tunic",
     "Sweat-Stained Shirt",
     "Farholde Keep Tabard",
-    "Magister's Bindings",
-    "Gloves of the Atal'ai Prophet",
-    "Big-Belly Belt",
-    "Ghostloom Leggings",
-    "Boots of the Full Moon",
+    "Shadowcraft Bracers",
+    "Gargoyle Slashers",
+    "Wanderer's Belt of the Tiger",
+    "Praetorian Leggings of the Monkey",
+    "Ash Covered Boots",
     "Lorespinner",
     "Milli's Lexicon"
   ],
-  "source": "wow.export 0.2.21 from the local WoW: Forever 1.60.1.70862 install. Night Elf female, appearance matched to the Armory render (Loose Tail hair, teal 863, Crane markings), with the default circlet, facial jewelry and necklace geosets (3701, 1601, 3601) switched off because the render doesn't show them. Gear from Blizzard's API item IDs at level 60 (his Dec 7 15:32 Eastern logout, the one that showed 60): the drawn items in the \"gear\" list. New since the Nov 26 model: cape, robe, bracers, gloves, legs, boots, and a dagger with a held book in place of the staff. This helm shows his hair, as in game. Idle clip only; helm on its head bone, main-hand weapon on the right-hand bone, off-hand book on the left-hand bone, shoulder pads on the collarbone bones; effect pieces wow.export can't export (here the book's glow) are dropped; cape texture (cape_cloth_a_02purple, file 137271) looked up with export-kit/step-cape-texture.js and added by fix-attach.mjs because wow.export doesn't load cape textures; meshopt + WebP 1024. Field of view is 28.5deg for this model (24deg before): the off-hand book sits near the floor in the rest pose, which makes the model's box taller, and the viewer then frames him closer and cut his head off at the eyes. Extracted game art: see README."
+  "source": "wow.export 0.2.21 from the local WoW: Forever 1.60.1.70862 install. Night Elf female, appearance matched to the Armory render (Loose Tail hair, teal 863, Crane markings), with the default circlet, facial jewelry and necklace geosets (3701, 1601, 3601) switched off because the render doesn't show them. Gear from Blizzard's API item IDs at level 60 (his Dec 11 15:17 Eastern logout): the drawn items in the \"gear\" list. New since the Dec 7 model: eyepatch, shoulders, tunic, bracers, gloves, belt, leggings, boots and cape. The cape is The Emperor's New Cape, which the game draws as nothing, so the model has no cape. The eyepatch shows his hair. Idle clip only; helm on its head bone, main-hand weapon on the right-hand bone, off-hand book on the left-hand bone, shoulder pads on the collarbone bones; effect pieces wow.export can't export (here the book's glow) are dropped; no cape texture this time (no cape is drawn); meshopt + WebP 1024. Field of view is 28.5deg for this model (24deg before): the off-hand book sits near the floor in the rest pose, which makes the model's box taller, and the viewer then frames him closer and cut his head off at the eyes. Extracted game art: see README."
 }
