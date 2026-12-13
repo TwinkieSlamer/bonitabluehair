@@ -69,13 +69,17 @@ jobs:
         with:
           path: .
 
-      # Now and then GitHub can't find the files the step above uploaded a second earlier ("No artifacts named
-      # github-pages were found": Nov 13 and Nov 17, 2026, each time fine an hour later). So a failed deploy is tried
-      # once more after a short wait, and the run only fails, and only emails the owner, if that fails too.
+      # Now and then the deploy fails on GitHub's side and is fine an hour later: it can't find the files the step
+      # above uploaded a second earlier ("No artifacts named github-pages were found": Nov 13 and Nov 17, 2026), or
+      # the deployment sits in GitHub's queue until it gives up ("Deployment failed, try again later": Dec 13, 2026,
+      # both tries). The new data is already saved by then, and the next hourly run publishes it. So a failed deploy
+      # is tried once more after a short wait, and if that fails too the last step decides whether it matters.
       - id: deployment
         if: github.event_name == 'push' || steps.save.outputs.changed == 'true'
         uses: actions/deploy-pages@v5
         continue-on-error: true
+        with:
+          timeout: 300000        # five minutes (the default ten was spent waiting in the queue on Dec 13)
 
       - name: Wait before trying the deploy again
         if: steps.deployment.outcome == 'failure'
@@ -84,3 +88,26 @@ jobs:
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
+        continue-on-error: true
+        with:
+          timeout: 300000
+
+      # Both tries failed. For one of your own pushes the run fails, so you know the change isn't live. For an hourly
+      # check it only fails (and emails you) when the live site has fallen more than three hours behind: one missed
+      # hour is caught up by the next run.
+      - name: Decide whether a failed deploy matters
+        if: steps.deployment_retry.outcome == 'failure'
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "::error::The deploy failed twice, so this push is not live yet. Re-run this workflow."; exit 1
+          fi
+          checked=$(curl -fsS --max-time 30 "https://bonitabluehair.com/data/history.json?ts=$(date +%s)" | python3 -c "import sys, json; print(json.load(sys.stdin)['checkedAt'])" || true)
+          if [ -z "$checked" ]; then
+            echo "::error::The deploy failed twice and the live site's data could not be read."; exit 1
+          fi
+          behind=$(( ( $(date -u +%s) - $(date -u -d "$checked" +%s) ) / 60 ))
+          echo "The live site's data is from $checked, $behind minutes ago."
+          if [ "$behind" -gt 180 ]; then
+            echo "::error::The deploy failed twice and the live site is $behind minutes behind."; exit 1
+          fi
+          echo "::warning::The deploy failed twice this hour (GitHub's side). The data is saved and the live site is only $behind minutes behind, so the next hourly run will publish it."
