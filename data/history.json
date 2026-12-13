@@ -333,6 +333,10 @@
   {
    "t": 1797060496000,
    "level": 60
+  },
+  {
+   "t": 1797141060000,
+   "level": 60
   }
  ],
  "looks": [
@@ -3727,6 +3731,133 @@
    "h": 678,
    "hash": "a3a228f7edcfbfc04511ce69088b64cc3abb40c3203a04bbfdb53384da0a2e26",
    "picAt": 1797020275000
+  },
+  {
+   "t": 1797141060000,
+   "level": 60,
+   "itemLevel": 56,
+   "gear": [
+    {
+     "slot": "Head",
+     "name": "Wildheart Cowl",
+     "quality": "rare",
+     "ilvl": 62
+    },
+    {
+     "slot": "Neck",
+     "name": "Heart of the Fiend",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Shoulder",
+     "name": "Burial Shawl",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Back",
+     "name": "Spritecaster Cape",
+     "quality": "rare",
+     "ilvl": 52
+    },
+    {
+     "slot": "Chest",
+     "name": "Tunic of the Crescent Moon",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Shirt",
+     "name": "Sweat-Stained Shirt",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Tabard",
+     "name": "Farholde Keep Tabard",
+     "quality": "common",
+     "ilvl": 20
+    },
+    {
+     "slot": "Wrist",
+     "name": "Feralheart Bindings",
+     "quality": "rare",
+     "ilvl": 65
+    },
+    {
+     "slot": "Hands",
+     "name": "Feralheart Gauntlets",
+     "quality": "epic",
+     "ilvl": 55
+    },
+    {
+     "slot": "Waist",
+     "name": "Feralheart Cord",
+     "quality": "rare",
+     "ilvl": 65
+    },
+    {
+     "slot": "Legs",
+     "name": "Ghostloom Leggings",
+     "quality": "rare",
+     "ilvl": 62
+    },
+    {
+     "slot": "Feet",
+     "name": "Wildheart Boots",
+     "quality": "rare",
+     "ilvl": 59
+    },
+    {
+     "slot": "Finger",
+     "name": "The Postmaster's Seal",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Finger",
+     "name": "Songstone of Ironforge",
+     "quality": "rare",
+     "ilvl": 60
+    },
+    {
+     "slot": "Trinket",
+     "name": "Argent Dawn Commission",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Trinket",
+     "name": "Ward of the Elements",
+     "quality": "uncommon",
+     "ilvl": 60
+    },
+    {
+     "slot": "Main Hand",
+     "name": "Lorespinner",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Held In Off-hand",
+     "name": "Milli's Lexicon",
+     "quality": "rare",
+     "ilvl": 59
+    },
+    {
+     "slot": "Relic",
+     "name": "Idol of Ferocity",
+     "quality": "rare",
+     "ilvl": 57
+    }
+   ],
+   "img": "renders/20261211-2017-l60.webp",
+   "w": 306,
+   "h": 678,
+   "hash": "a3a228f7edcfbfc04511ce69088b64cc3abb40c3203a04bbfdb53384da0a2e26",
+   "picAt": 1797020275000,
+   "stalePic": true
   }
  ],
  "character": {
@@ -3735,10 +3866,10 @@
   "ruleset": "Normal",
   "race": "Night Elf",
   "className": "Druid",
-  "spec": "Feral Combat",
+  "spec": "Restoration",
   "faction": "Alliance",
-  "itemLevel": 59,
-  "lastLoginTs": 1797060496000,
+  "itemLevel": 56,
+  "lastLoginTs": 1797141060000,
   "xp": 0,
   "professions": [
    {
@@ -3774,5 +3905,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-13T05:08:08Z"
+ "checkedAt": "2026-12-13T06:08:06Z"
 }
