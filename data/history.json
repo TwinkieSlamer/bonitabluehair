@@ -345,6 +345,10 @@
   {
    "t": 1797310660000,
    "level": 60
+  },
+  {
+   "t": 1797358194000,
+   "level": 60
   }
  ],
  "looks": [
@@ -4118,6 +4122,133 @@
    "h": 680,
    "hash": "d6954519e4cd3415363a710ad9a93647f1f3185d628ba44a0ec60e8a542a0083",
    "picAt": 1797310681000
+  },
+  {
+   "t": 1797358194000,
+   "level": 60,
+   "itemLevel": 60,
+   "gear": [
+    {
+     "slot": "Head",
+     "name": "Ragefury Eyepatch",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Neck",
+     "name": "Heart of the Fiend",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Shoulder",
+     "name": "Wyrmtongue Shoulders",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Back",
+     "name": "Cape of the Black Baron",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Chest",
+     "name": "Tombstone Breastplate",
+     "quality": "rare",
+     "ilvl": 62
+    },
+    {
+     "slot": "Shirt",
+     "name": "Sweat-Stained Shirt",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Tabard",
+     "name": "Farholde Keep Tabard",
+     "quality": "common",
+     "ilvl": 20
+    },
+    {
+     "slot": "Wrist",
+     "name": "Shadowcraft Bracers",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Hands",
+     "name": "Gargoyle Slashers",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Waist",
+     "name": "Cadaverous Belt",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Legs",
+     "name": "Cadaverous Leggings",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Feet",
+     "name": "Ash Covered Boots",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Finger",
+     "name": "The Postmaster's Seal",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Finger",
+     "name": "Band of the Penitent",
+     "quality": "uncommon",
+     "ilvl": 61
+    },
+    {
+     "slot": "Trinket",
+     "name": "Ward of the Elements",
+     "quality": "uncommon",
+     "ilvl": 60
+    },
+    {
+     "slot": "Trinket",
+     "name": "Blackhand's Breadth",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Main Hand",
+     "name": "Lorespinner",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Held In Off-hand",
+     "name": "Milli's Lexicon",
+     "quality": "rare",
+     "ilvl": 59
+    },
+    {
+     "slot": "Relic",
+     "name": "Idol of Ferocity",
+     "quality": "rare",
+     "ilvl": 57
+    }
+   ],
+   "img": "renders/20261215-0457-l60.webp",
+   "w": 309,
+   "h": 680,
+   "hash": "d6954519e4cd3415363a710ad9a93647f1f3185d628ba44a0ec60e8a542a0083",
+   "picAt": 1797310681000,
+   "stalePic": true
   }
  ],
  "character": {
@@ -4126,15 +4257,15 @@
   "ruleset": "Normal",
   "race": "Night Elf",
   "className": "Druid",
-  "spec": "Restoration",
+  "spec": "Feral Combat",
   "faction": "Alliance",
   "itemLevel": 60,
-  "lastLoginTs": 1797310660000,
+  "lastLoginTs": 1797358194000,
   "xp": 0,
   "professions": [
    {
     "name": "Herbalism",
-    "skill": 283,
+    "skill": 296,
     "max": 300,
     "primary": true
    },
@@ -4165,5 +4296,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-15T18:08:17Z"
+ "checkedAt": "2026-12-15T19:08:12Z"
 }
