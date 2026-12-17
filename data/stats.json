@@ -8275,6 +8275,131 @@
     "The Watchers": 1338,
     "Barkskin Burrow": -3390
    }
+  },
+  {
+   "t": 1797532334000,
+   "level": 60,
+   "ilvl": 61,
+   "s": {
+    "932": 65,
+    "933": 10,
+    "63570": 1,
+    "63571": 1,
+    "63572": 3,
+    "63573": 3,
+    "15027": 3,
+    "15028": 1,
+    "15029": 2,
+    "6140": 1,
+    "1092": 1,
+    "6142": 3,
+    "1093": 1,
+    "6786": 1,
+    "1094": 3,
+    "6143": 2,
+    "63575": 1,
+    "6144": 2,
+    "1095": 3,
+    "6145": 3,
+    "15030": 5,
+    "6146": 1,
+    "1096": 2,
+    "15031": 9,
+    "1197": 19794,
+    "1198": 16221,
+    "107": 19419,
+    "1337": 9,
+    "1336": 8877,
+    "108": 366,
+    "588": 9,
+    "381": 9,
+    "1458": 7,
+    "1487": 4266,
+    "1488": 3188,
+    "1489": 1851,
+    "60": 115,
+    "796": 8,
+    "800": 8,
+    "799": 7,
+    "112": 1,
+    "114": 2,
+    "321": 55,
+    "918": 36,
+    "917": 19,
+    "98": 959,
+    "95": 25.2,
+    "94": 194,
+    "1199": 2,
+    "1201": 2,
+    "1200": 3,
+    "1202": 6,
+    "1524": 285,
+    "1745": 94,
+    "281": 569,
+    "1748": 32,
+    "1519": 1,
+    "1527": 296,
+    "1729": 120,
+    "1538": 300,
+    "349": 405,
+    "353": 127,
+    "350": 26,
+    "1339": 15,
+    "2277": 7,
+    "64222": 104,
+    "339": 3,
+    "1043": 245,
+    "1044": 33,
+    "927": 2,
+    "342": 2,
+    "341": 2,
+    "344": 40,
+    "1125": 40,
+    "345": 24,
+    "922": 71,
+    "923": 13,
+    "346": 502,
+    "347": 215,
+    "812": 1,
+    "529": 7,
+    "1466": 4,
+    "931": 25,
+    "378": 1,
+    "1501": 9,
+    "318": 6,
+    "1042": 2
+   },
+   "prof": {
+    "Herbalism": 300,
+    "Alchemy": 296,
+    "First Aid": 273,
+    "Cooking": 285,
+    "Fishing": 1
+   },
+   "rep": {
+    "Stormwind": 21370,
+    "Darnassus": 18267,
+    "Ironforge": 17891,
+    "Gnomeregan Exiles": 12336,
+    "Gelkis Clan Centaur": 6990,
+    "Cenarion Circle": 3545,
+    "Azeroth Commerce Authority": 11275,
+    "Kirin Tor": 4625,
+    "Booty Bay": 5205,
+    "Gadgetzan": 6351,
+    "Ratchet": 4873,
+    "Everlook": 5085,
+    "Powderfuse": 5748,
+    "Brotherhood of the Horse": 5406,
+    "Darkmoon Faire": 50,
+    "Bloodsail Buccaneers": -10500,
+    "Magram Clan Centaur": -23050,
+    "Thorium Brotherhood": 700,
+    "Argent Dawn": 20322,
+    "Timbermaw Hold": -2750,
+    "The Watchers": 1338,
+    "Barkskin Burrow": -3390
+   }
   }
  ],
  "record": {
@@ -8420,12 +8545,12 @@
      {
       "id": 1197,
       "name": "Total kills",
-      "value": 19762
+      "value": 19794
      },
      {
       "id": 1198,
       "name": "Total kills that grant experience or honor",
-      "value": 16200
+      "value": 16221
      }
     ],
     "sub": [
@@ -8436,7 +8561,7 @@
        {
         "id": 107,
         "name": "Creatures killed",
-        "value": 19387
+        "value": 19419
        },
        {
         "id": 1337,
@@ -8446,7 +8571,7 @@
        {
         "id": 1336,
         "name": "Creature type killed the most",
-        "value": 8863,
+        "value": 8877,
         "detail": "Humanoid"
        },
        {
@@ -8485,17 +8610,17 @@
        {
         "id": 1487,
         "name": "Total Killing Blows",
-        "value": 4237
+        "value": 4266
        },
        {
         "id": 1488,
         "name": "World Killing Blows",
-        "value": 3159
+        "value": 3188
        },
        {
         "id": 1489,
         "name": "Continent with the most Killing Blows",
-        "value": 1843,
+        "value": 1851,
         "detail": "Eastern Kingdoms"
        }
       ]
@@ -8580,12 +8705,12 @@
      {
       "id": 98,
       "name": "Quests completed",
-      "value": 952
+      "value": 959
      },
      {
       "id": 95,
       "name": "Average quests completed per day",
-      "value": 25.1
+      "value": 25.2
      },
      {
       "id": 94,
@@ -8682,12 +8807,12 @@
      {
       "id": 349,
       "name": "Flight paths taken",
-      "value": 402
+      "value": 405
      },
      {
       "id": 353,
       "name": "Number of times hearthed",
-      "value": 126
+      "value": 127
      },
      {
       "id": 350,
@@ -8778,7 +8903,7 @@
        {
         "id": 922,
         "name": "Mana potions consumed",
-        "value": 70
+        "value": 71
        },
        {
         "id": 923,
@@ -8793,7 +8918,7 @@
        {
         "id": 347,
         "name": "Food eaten",
-        "value": 213
+        "value": 215
        },
        {
         "id": 812,
@@ -8973,7 +9098,7 @@
    "name": "Booty Bay",
    "standing": "Friendly",
    "tier": 4,
-   "value": 2005,
+   "value": 2205,
    "max": 6000
   },
   {
@@ -8981,7 +9106,7 @@
    "name": "Gadgetzan",
    "standing": "Friendly",
    "tier": 4,
-   "value": 3151,
+   "value": 3351,
    "max": 6000
   },
   {
@@ -8989,7 +9114,7 @@
    "name": "Ratchet",
    "standing": "Friendly",
    "tier": 4,
-   "value": 1673,
+   "value": 1873,
    "max": 6000
   },
   {
@@ -8997,7 +9122,7 @@
    "name": "Everlook",
    "standing": "Friendly",
    "tier": 4,
-   "value": 1885,
+   "value": 2085,
    "max": 6000
   },
   {
@@ -9005,7 +9130,7 @@
    "name": "Powderfuse",
    "standing": "Friendly",
    "tier": 4,
-   "value": 2548,
+   "value": 2748,
    "max": 6000
   },
   {
@@ -9082,5 +9207,5 @@
   }
  ],
  "honorableKills": 9,
- "checkedAt": "2026-12-17T18:08:06Z"
+ "checkedAt": "2026-12-17T19:08:05Z"
 }
