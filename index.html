@@ -2076,16 +2076,24 @@ async function start() {
     if (!res.ok) throw new Error("HTTP " + res.status);
     manifest = await res.json();
   } catch (e) { return fail("manifest", e); }
-  if (params.get("model")) manifest.model = params.get("model");
   if (!manifest || !manifest.model) return;          // No model yet: the render stays, quietly.
   if (!hasWebGL()) return fail("no WebGL");
   const lookT = params.get("look") ? Date.parse(params.get("look") + "T23:00:00") : await latestLook();
+  let lookGear = [];
+  try { lookGear = JSON.parse(stage.dataset.latestLookGear || "[]"); } catch (e) {}
+  // One model per outfit. He swaps between sets (a healing set for raids, a feral set otherwise), so the manifest's
+  // own fields describe one model and "outfits" lists the others; an outfit only states what differs (model, bytes,
+  // dates, gear). The stage shows the one whose drawn gear is what his newest frame has him wearing, and falls
+  // back to the main entry, marked as older gear, when no model matches. ?model=<path> picks one by hand.
+  const outfits = [manifest].concat(Array.isArray(manifest.outfits) ? manifest.outfits.map((o) => Object.assign({}, manifest, o)) : []);
+  const asked = params.get("model");
+  const worn = asked ? outfits.find((o) => o.model === asked)
+    : lookGear.length ? outfits.find((o) => Array.isArray(o.gear) && o.gear.slice().sort().join("|") === lookGear.join("|")) : null;
+  if (worn) manifest = worn; else if (asked) manifest.model = asked;
   const exportT = manifest.exportedAt ? Date.parse(manifest.exportedAt) : manifest.gearAsOf ? Date.parse(manifest.gearAsOf + "T23:59:59") : 0;
   // Stale only when the gear reel has a newer frame than the export, and (when the manifest lists the model's
   // gear) that frame's drawn gear is actually different. The Armory render lags, so a newer frame can show the
   // same gear, and jewellery isn't drawn at all: the manifest's "gear" lists drawn items only.
-  let lookGear = [];
-  try { lookGear = JSON.parse(stage.dataset.latestLookGear || "[]"); } catch (e) {}
   const sameGear = Array.isArray(manifest.gear) && manifest.gear.length && lookGear.length
     ? manifest.gear.slice().sort().join("|") === lookGear.join("|") : false;
   if (lookT && exportT && lookT > exportT && !sameGear) {

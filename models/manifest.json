@@ -23,5 +23,30 @@
     "Ash Covered Boots",
     "Fist of Omokk"
   ],
-  "source": "wow.export 0.2.21 from the local WoW: Forever 1.60.1.70862 install. Night Elf female, appearance matched to the Armory render (Loose Tail hair, teal 863, Crane markings), with the default circlet, facial jewelry and necklace geosets (3701, 1601, 3601) switched off because the render doesn't show them. Gear from Blizzard's API item IDs at level 60 (his Dec 17 13:32 Eastern logout): the drawn items in the \"gear\" list. New since the Dec 12 model: eyepatch, breastplate, bracers, gloves, belt, leggings, cape, the Fist of Omokk two-handed mace (no off-hand book now) and his Guild Tabard. wow.export draws the Guild Tabard plain for this client, so the Borazzo Bay Pirates crest (background colour 1, border 4 in colour 14, emblem 142 in colour 14, from Blizzard's guild page) was painted onto the body texture with export-kit/step-tabard-textures.js and paint-tabard.py. The eyepatch shows his hair. Idle clip only; helm on its head bone, main-hand weapon on the right-hand bone, shoulder pads on the collarbone bones; cape texture (cape_mail_b_01black, file 137376) looked up with export-kit/step-cape-texture.js and added by fix-attach.mjs because wow.export doesn't load cape textures; meshopt + WebP 1024. Field of view stays 28.5deg (24deg before Dec 7): a held item that sits near the floor in the rest pose (the book then, the mace now) makes the model's box taller, and at 24deg the viewer cut his head off at the eyes. Extracted game art: see README."
+  "source": "wow.export 0.2.21 from the local WoW: Forever 1.60.1.70862 install. Night Elf female, appearance matched to the Armory render (Loose Tail hair, teal 863, Crane markings), with the default circlet, facial jewelry and necklace geosets (3701, 1601, 3601) switched off because the render doesn't show them. Gear from Blizzard's API item IDs at level 60 (his Dec 17 13:32 Eastern logout): the drawn items in the \"gear\" list. New since the Dec 12 model: eyepatch, breastplate, bracers, gloves, belt, leggings, cape, the Fist of Omokk two-handed mace (no off-hand book now) and his Guild Tabard. wow.export draws the Guild Tabard plain for this client, so the Borazzo Bay Pirates crest (background colour 1, border 4 in colour 14, emblem 142 in colour 14, from Blizzard's guild page) was painted onto the body texture with export-kit/step-tabard-textures.js and paint-tabard.py. The eyepatch shows his hair. Idle clip only; helm on its head bone, main-hand weapon on the right-hand bone, shoulder pads on the collarbone bones; cape texture (cape_mail_b_01black, file 137376) looked up with export-kit/step-cape-texture.js and added by fix-attach.mjs because wow.export doesn't load cape textures; meshopt + WebP 1024. Field of view stays 28.5deg (24deg before Dec 7): a held item that sits near the floor in the rest pose (the book then, the mace now) makes the model's box taller, and at 24deg the viewer cut his head off at the eyes. Extracted game art: see README.",
+  "outfits": [
+    {
+      "label": "Healing set",
+      "model": "models/bonita-2026-12-17-heal.glb",
+      "bytes": 506528,
+      "exportedAt": "2026-12-17T15:35:00-05:00",
+      "gearAsOf": "2026-12-17",
+      "gear": [
+        "Crimson Felt Hat",
+        "Wildheart Spaulders",
+        "Spritecaster Cape",
+        "Robes of the Exalted",
+        "Sweat-Stained Shirt",
+        "Guild Tabard",
+        "Feralheart Bindings",
+        "Feralheart Gauntlets",
+        "Feralheart Cord",
+        "Devout Skirt",
+        "Verdant Footpads",
+        "Lorespinner",
+        "Milli's Lexicon"
+      ],
+      "source": "Same export and appearance as the main entry, with the gear from his Dec 17 15:12 Eastern logout: the set he heals raids in (wide-brimmed Crimson Felt Hat, Wildheart Spaulders, Robes of the Exalted, the Lorespinner dagger and Milli's Lexicon in the off hand). Cape texture cape_cloth_b_01black (file 137275). The book's glow piece is dropped by fix-attach.mjs because wow.export doesn't export that effect. Guild crest painted on the same way."
+    }
+  ]
 }
