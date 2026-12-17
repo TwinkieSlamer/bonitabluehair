@@ -272,6 +272,13 @@ def main():
     else:
         base = href.split("?")[0]
         gns = (urllib.parse.parse_qs(urllib.parse.urlparse(href).query).get("namespace") or [profile_ns])[0]
+        # The guild's own page: its name and crest (emblem, border, colours), which a guild tabard is drawn from.
+        gstatus, gdoc = get(tok, base, gns, "guild")
+        if gstatus == 200 and isinstance(gdoc, dict):
+            save("guild", {k: gdoc.get(k) for k in ("name", "faction", "crest", "member_count", "created_timestamp")})
+            print(f"  guild {gdoc.get('name')!r}, crest: {json.dumps(gdoc.get('crest'))[:600]}")
+        else:
+            print(f"  guild page: HTTP {gstatus}{reason(gdoc)}")
         status, data = get(tok, base + "/roster", gns, "guild roster")
         print(f"  {base.split('.com', 1)[-1]}/roster in {gns}: HTTP {status}{reason(data) if status != 200 else ''}")
         members = ((data or {}).get("members") or []) if isinstance(data, dict) else []
