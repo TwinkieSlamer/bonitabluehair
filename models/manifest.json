@@ -1,8 +1,8 @@
 {
-  "model": "models/bonita-2026-12-12.glb",
-  "bytes": 437244,
-  "exportedAt": "2026-12-12T01:35:00-05:00",
-  "gearAsOf": "2026-12-12",
+  "model": "models/bonita-2026-12-17.glb",
+  "bytes": 458220,
+  "exportedAt": "2026-12-17T14:35:00-05:00",
+  "gearAsOf": "2026-12-17",
   "idleClip": "Idle",
   "orientation": "0deg 0deg 0deg",
   "cameraOrbit": "0deg 84deg 4.25m",
@@ -10,19 +10,18 @@
   "fieldOfView": "28.5deg",
   "autoload": true,
   "gear": [
-    "Ragefury Eyepatch",
+    "Eye of Rend",
     "Wyrmtongue Shoulders",
-    "The Emperor's New Cape",
-    "Mixologist's Tunic",
+    "Cape of the Black Baron",
+    "Tombstone Breastplate",
     "Sweat-Stained Shirt",
-    "Farholde Keep Tabard",
-    "Shadowcraft Bracers",
-    "Gargoyle Slashers",
-    "Wanderer's Belt of the Tiger",
-    "Praetorian Leggings of the Monkey",
+    "Guild Tabard",
+    "Feralheart Bands",
+    "Devilsaur Gauntlets",
+    "Cadaverous Belt",
+    "Devilsaur Leggings",
     "Ash Covered Boots",
-    "Lorespinner",
-    "Milli's Lexicon"
+    "Fist of Omokk"
   ],
-  "source": "wow.export 0.2.21 from the local WoW: Forever 1.60.1.70862 install. Night Elf female, appearance matched to the Armory render (Loose Tail hair, teal 863, Crane markings), with the default circlet, facial jewelry and necklace geosets (3701, 1601, 3601) switched off because the render doesn't show them. Gear from Blizzard's API item IDs at level 60 (his Dec 11 15:17 Eastern logout): the drawn items in the \"gear\" list. New since the Dec 7 model: eyepatch, shoulders, tunic, bracers, gloves, belt, leggings, boots and cape. The cape is The Emperor's New Cape, which the game draws as nothing, so the model has no cape. The eyepatch shows his hair. Idle clip only; helm on its head bone, main-hand weapon on the right-hand bone, off-hand book on the left-hand bone, shoulder pads on the collarbone bones; effect pieces wow.export can't export (here the book's glow) are dropped; no cape texture this time (no cape is drawn); meshopt + WebP 1024. Field of view is 28.5deg for this model (24deg before): the off-hand book sits near the floor in the rest pose, which makes the model's box taller, and the viewer then frames him closer and cut his head off at the eyes. Extracted game art: see README."
+  "source": "wow.export 0.2.21 from the local WoW: Forever 1.60.1.70862 install. Night Elf female, appearance matched to the Armory render (Loose Tail hair, teal 863, Crane markings), with the default circlet, facial jewelry and necklace geosets (3701, 1601, 3601) switched off because the render doesn't show them. Gear from Blizzard's API item IDs at level 60 (his Dec 17 13:32 Eastern logout): the drawn items in the \"gear\" list. New since the Dec 12 model: eyepatch, breastplate, bracers, gloves, belt, leggings, cape, the Fist of Omokk two-handed mace (no off-hand book now) and his Guild Tabard. wow.export draws the Guild Tabard plain for this client, so the Borazzo Bay Pirates crest (background colour 1, border 4 in colour 14, emblem 142 in colour 14, from Blizzard's guild page) was painted onto the body texture with export-kit/step-tabard-textures.js and paint-tabard.py. The eyepatch shows his hair. Idle clip only; helm on its head bone, main-hand weapon on the right-hand bone, shoulder pads on the collarbone bones; cape texture (cape_mail_b_01black, file 137376) looked up with export-kit/step-cape-texture.js and added by fix-attach.mjs because wow.export doesn't load cape textures; meshopt + WebP 1024. Field of view stays 28.5deg (24deg before Dec 7): a held item that sits near the floor in the rest pose (the book then, the mace now) makes the model's box taller, and at 24deg the viewer cut his head off at the eyes. Extracted game art: see README."
 }
