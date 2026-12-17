@@ -1,0 +1,703 @@
+{
+ "checkedAt": "2026-12-17T20:21:44Z",
+ "page": "https://forever.warcraftlogs.com/character/us/normal/bonita%20bluehair",
+ "logs": "https://forever.warcraftlogs.com/reports/",
+ "zones": [
+  {
+   "id": 3003,
+   "name": "Barrow Deeps",
+   "size": 10,
+   "encounters": [
+    {
+     "id": 3491,
+     "name": "Chillhowl"
+    },
+    {
+     "id": 3486,
+     "name": "Elder Tangleclaw"
+    },
+    {
+     "id": 3489,
+     "name": "Khalith the Dreadspinner"
+    },
+    {
+     "id": 3483,
+     "name": "Well of Sorrow"
+    },
+    {
+     "id": 3484,
+     "name": "Amethrax"
+    },
+    {
+     "id": 3487,
+     "name": "Del'lynar Songwood"
+    },
+    {
+     "id": 3485,
+     "name": "Ravus and Darlissa"
+    },
+    {
+     "id": 3490,
+     "name": "Sonya Darkhallow"
+    },
+    {
+     "id": 3488,
+     "name": "Umbrinoth"
+    }
+   ]
+  },
+  {
+   "id": 3002,
+   "name": "Hyjal Summit",
+   "size": 20,
+   "encounters": [
+    {
+     "id": 3337,
+     "name": "Bandalar, Summit Guardian"
+    },
+    {
+     "id": 3338,
+     "name": "Old Gloomlurker"
+    },
+    {
+     "id": 3345,
+     "name": "Gharalis the Abyssal"
+    },
+    {
+     "id": 3346,
+     "name": "Kathris the Haunted"
+    },
+    {
+     "id": 3344,
+     "name": "Ancient of Decay"
+    },
+    {
+     "id": 3339,
+     "name": "Time-Lost Battalion"
+    },
+    {
+     "id": 3340,
+     "name": "Sylvestris Dusksong"
+    },
+    {
+     "id": 3341,
+     "name": "Anara Chillwind"
+    },
+    {
+     "id": 3342,
+     "name": "Elder Minderel"
+    },
+    {
+     "id": 3343,
+     "name": "Tracker Stillwind"
+    },
+    {
+     "id": 3347,
+     "name": "Council of Thorns"
+    },
+    {
+     "id": 3348,
+     "name": "Nythus the Dreambound"
+    },
+    {
+     "id": 3349,
+     "name": "The Wild King"
+    }
+   ]
+  },
+  {
+   "id": 3001,
+   "name": "Onyxia",
+   "size": 40,
+   "encounters": [
+    {
+     "id": 251084,
+     "name": "Onyxia"
+    }
+   ]
+  }
+ ],
+ "rankings": {
+  "3003": {
+   "hps": [
+    {
+     "enc": 3491,
+     "kills": 1,
+     "best": 419.9,
+     "pct": 9.1,
+     "median": 9.1,
+     "fastest": 265,
+     "spec": "Restoration"
+    },
+    {
+     "enc": 3486,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3489,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3483,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3484,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3487,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3485,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3490,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3488,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    }
+   ],
+   "dps": [
+    {
+     "enc": 3491,
+     "kills": 1,
+     "best": 0,
+     "pct": 50,
+     "median": 50,
+     "fastest": 265,
+     "spec": "Restoration"
+    },
+    {
+     "enc": 3486,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3489,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3483,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3484,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3487,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3485,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3490,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3488,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    }
+   ]
+  },
+  "3002": {
+   "hps": [
+    {
+     "enc": 3337,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3338,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3345,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3346,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3344,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3339,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3340,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3341,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3342,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3343,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3347,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3348,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3349,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    }
+   ],
+   "dps": [
+    {
+     "enc": 3337,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3338,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3345,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3346,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3344,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3339,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3340,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3341,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3342,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3343,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3347,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3348,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    },
+    {
+     "enc": 3349,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    }
+   ]
+  },
+  "3001": {
+   "hps": [
+    {
+     "enc": 251084,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    }
+   ],
+   "dps": [
+    {
+     "enc": 251084,
+     "kills": 0,
+     "best": 0,
+     "pct": null,
+     "median": null,
+     "fastest": 0,
+     "spec": null
+    }
+   ]
+  }
+ },
+ "reports": [
+  {
+   "v": 1,
+   "code": "21FWdDz3kYwABqLr",
+   "title": "Onyxia",
+   "start": 1796920919822,
+   "end": 1796925914296,
+   "zone": {
+    "id": 3001,
+    "name": "Onyxia's Lair"
+   },
+   "pulls": [],
+   "final": true
+  },
+  {
+   "v": 1,
+   "code": "AkxXgyB6WLfH3vRK",
+   "title": "Dungeons",
+   "start": 1797297724649,
+   "end": 1797308792730,
+   "zone": {
+    "id": 3000,
+    "name": "Dungeons"
+   },
+   "pulls": [
+    {
+     "enc": 3491,
+     "name": "Chillhowl",
+     "t": 1797302641167,
+     "dur": 161,
+     "kill": false,
+     "pct": 48.07,
+     "size": 10
+    },
+    {
+     "enc": 3491,
+     "name": "Chillhowl",
+     "t": 1797303195277,
+     "dur": 282,
+     "kill": false,
+     "pct": 0.01,
+     "size": 10
+    },
+    {
+     "enc": 3491,
+     "name": "Chillhowl",
+     "t": 1797304023727,
+     "dur": 232,
+     "kill": false,
+     "pct": 20.12,
+     "size": 10
+    },
+    {
+     "enc": 3491,
+     "name": "Chillhowl",
+     "t": 1797305384665,
+     "dur": 265,
+     "kill": true,
+     "pct": null,
+     "size": 10
+    },
+    {
+     "enc": 3484,
+     "name": "Amethrax",
+     "t": 1797306746743,
+     "dur": 210,
+     "kill": false,
+     "pct": 39.89,
+     "size": 10
+    },
+    {
+     "enc": 3484,
+     "name": "Amethrax",
+     "t": 1797307442149,
+     "dur": 87,
+     "kill": false,
+     "pct": 78.62,
+     "size": 10
+    },
+    {
+     "enc": 3484,
+     "name": "Amethrax",
+     "t": 1797307785949,
+     "dur": 192,
+     "kill": false,
+     "pct": 52.73,
+     "size": 10
+    },
+    {
+     "enc": 3484,
+     "name": "Amethrax",
+     "t": 1797308541140,
+     "dur": 252,
+     "kill": false,
+     "pct": 34.4,
+     "size": 10
+    }
+   ],
+   "heal": {
+    "total": 701993,
+    "ms": 1681086,
+    "over": 206359
+   },
+   "spells": [
+    {
+     "name": "Rejuvenation",
+     "total": 280239
+    },
+    {
+     "name": "Regrowth",
+     "total": 151669
+    },
+    {
+     "name": "Wild Growth",
+     "total": 97123
+    }
+   ],
+   "spec": "Restoration",
+   "dmg": {
+    "total": 586,
+    "ms": 1681086
+   },
+   "deaths": 7,
+   "parses": [
+    {
+     "enc": 3491,
+     "metric": "hps",
+     "spec": "Restoration",
+     "amount": 419.9,
+     "pct": 9,
+     "fight": 14
+    }
+   ],
+   "final": true
+  },
+  {
+   "v": 1,
+   "code": "K4ZTnNf8QxvjJayD",
+   "title": "10 Man",
+   "start": 1797299711947,
+   "end": 1797312722140,
+   "zone": {
+    "id": 3003,
+    "name": "Barrow Deeps"
+   },
+   "pulls": [],
+   "final": true
+  }
+ ]
+}

@@ -42,6 +42,17 @@ jobs:
           pip install --quiet pillow==11.3.0
           python scripts/update.py ${{ github.event_name == 'schedule' && '--min-gap 40' || '' }}
 
+      # His raid logs, from Warcraft Logs' public API (data/raids.json, for the After 60 page). The client's ID and
+      # secret are repository Actions secrets. The script leaves the file alone and still succeeds when Warcraft Logs
+      # can't be read, and this step can't fail the run either.
+      - name: Check Warcraft Logs
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+        run: python scripts/update_raids.py ${{ github.event_name == 'schedule' && '--min-gap 40' || '' }}
+
       - name: Save new data
         id: save
         if: github.event_name != 'push'

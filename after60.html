@@ -310,6 +310,32 @@ footer { border-top: 1px solid var(--rule); }
 .kit .q-poor { color: var(--q-poor); } .kit .q-common { color: var(--q-common); } .kit .q-uncommon { color: var(--q-uncommon); }
 .kit .q-rare { color: var(--q-rare); } .kit .q-epic { color: var(--q-epic); } .kit .q-legendary { color: var(--q-legendary); }
 .list-panel { padding: 8px 20px 14px 34px; }
+/* Raid logs */
+.logs { display: grid; gap: 22px; }
+.logs h3 { font: 800 1.45rem/1.1 var(--font-display); margin: 0; }
+.zonecard { padding: 18px 20px 20px 34px; display: grid; gap: 16px; }
+.zonecard .zh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 14px; }
+.zonecard .zh b { font: 800 1.3rem/1.1 var(--font-display); }
+.zonecard .zh span { font: 500 var(--size-label)/1.4 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--mist); }
+.raidboss { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; align-items: baseline; }
+.raidboss .nm { color: var(--moon); min-width: 0; }
+.raidboss .st { font: 500 var(--size-label)/1.4 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; white-space: nowrap; color: var(--mist); }
+.raidboss .st.kill { color: var(--gold); }
+.raidboss .pb { grid-column: 1 / -1; height: 10px; border-radius: 3px; background: var(--seg); overflow: hidden; }
+.raidboss .pb span { display: block; height: 100%; border-radius: 3px 0 0 3px; background: #46557d; }
+.raidboss .pb span.kill { background: var(--gold); border-radius: 3px; }
+.raidboss .mine { grid-column: 1 / -1; font-size: .92rem; color: var(--mist); }
+.raidboss .mine b { color: var(--moon); font-weight: 600; }
+.untouched { margin: 0; font-size: .92rem; color: var(--mist); }
+@media (max-width: 560px) { .raidboss { grid-template-columns: minmax(0, 1fr); } .raidboss .st { white-space: normal; } }
+.nights { list-style: none; margin: 0; padding: 0; }
+.nights li { display: grid; gap: 4px; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+.nights .when { font: 500 var(--size-label)/1.4 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--mist); }
+.nights .what { color: var(--moon); }
+.nights .what b { font-weight: 600; }
+.nights .his { color: var(--mist); font-size: .95rem; }
+.nights .his b { color: var(--moon); font-weight: 600; }
+.nights a { font-size: .92rem; }
 @media (min-width: 760px) { .bosslist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
@@ -362,7 +388,16 @@ footer { border-top: 1px solid var(--rule); }
       <h2 id="h-raids">Into the raids</h2>
     </div>
     <div class="facts" id="raid-facts"></div>
-    <p class="aside">Blizzard counts raids entered and deaths inside them, but doesn't list raid boss kills for WoW: Forever. Boss-by-boss kills and his own damage and healing would come from raid logs (Warcraft Logs), which aren't connected to this page.</p>
+    <p class="aside" id="raid-aside">Blizzard counts raids entered and deaths inside them, but doesn't list raid boss kills for WoW: Forever. Boss-by-boss kills and his own numbers come from raid logs on Warcraft Logs, and none with him in a boss fight have been found yet.</p>
+    <div class="logs" id="raid-logs" hidden>
+      <div class="head">
+        <h3>From the raid logs</h3>
+        <p class="lede" id="logs-lede"></p>
+      </div>
+      <div class="logs" id="log-zones"></div>
+      <div class="paper ledger list-panel"><ul class="nights" id="log-nights"></ul></div>
+      <p class="aside" id="logs-note"></p>
+    </div>
   </section>
 
   <section class="wrap block" aria-labelledby="h-boss" id="sec-boss">
@@ -400,7 +435,7 @@ footer { border-top: 1px solid var(--rule); }
 <footer>
   <div class="wrap foot">
     <p id="source">Blizzard's official character data for WoW: Forever, checked about once an hour. Everything here refreshes when he logs out.</p>
-    <p>"At 60" counts from his first logout at level 60, which is when Blizzard first showed him there. Item level is the average across his equipped gear, worked out the way Blizzard did; item levels for single pieces come from Wowhead.</p>
+    <p>"At 60" counts from his first logout at level 60, which is when Blizzard first showed him there. Item level is the average across his equipped gear, worked out the way Blizzard did; item levels for single pieces come from Wowhead. Raid-boss pulls and his numbers in them come from Warcraft Logs.</p>
   </div>
 </footer>
 
@@ -575,8 +610,9 @@ footer { border-top: 1px solid var(--rule); }
   var pHist = getJSON("data/history.json").catch(function () { return {}; });
   pHist.then(function (H) { navH = H; setStatus(); });
 
-  Promise.all([getJSON("data/stats.json"), pHist]).then(function (res) {
-    var S = res[0], H = res[1], DAY = 864e5;
+  var pRaids = getJSON("data/raids.json").catch(function () { return null; });
+  Promise.all([getJSON("data/stats.json"), pHist, pRaids]).then(function (res) {
+    var S = res[0], H = res[1], R = res[2], DAY = 864e5;
     navS = S; setStatus();
     var C = H.character || {};
     var snaps = (S.snaps || []).slice().sort(function (a, b) { return a.t - b.t; });
@@ -685,6 +721,108 @@ footer { border-top: 1px solid var(--rule); }
       fact(["He has died ", [plural(rDeaths, "time", "times")], " inside them", rDeathsAt60 !== rDeaths ? ", " : ".", rDeathsAt60 !== rDeaths ? [nf.format(rDeathsAt60)] : "", rDeathsAt60 !== rDeaths ? " of those at 60." : ""]);
       fact(["That is ", [(rDeaths / raids).toFixed(1)], " deaths per raid."]);
     }
+
+    // Raid logs (Warcraft Logs): only raids somebody logged, and only the boss pulls he was in. Two logs of the same
+    // night can hold the same pull, so pulls are matched up by boss and start time (within two minutes).
+    (function raidLogs() {
+      if (!R || !R.reports) return;
+      var pulls = [];
+      R.reports.forEach(function (rep) {
+        (rep.pulls || []).forEach(function (p) {
+          var twin = pulls.some(function (q) { return q.enc === p.enc && Math.abs(q.t - p.t) < 120000; });
+          if (!twin) pulls.push(p);
+        });
+      });
+      if (!pulls.length) return;
+      pulls.sort(function (a, b) { return a.t - b.t; });
+      $("raid-aside").hidden = true; $("raid-logs").hidden = false;
+      var kills = pulls.filter(function (p) { return p.kill; }).length;
+      var nights = R.reports.filter(function (rep) { return (rep.pulls || []).length; });
+      $("logs-lede").textContent = "Warcraft Logs has " + plural(pulls.length, "raid-boss pull", "raid-boss pulls") + " with him in the fight, over " +
+        plural(nights.length, "logged night", "logged nights") + ": " + plural(kills, "kill", "kills") + " and " + plural(pulls.length - kills, "wipe", "wipes") + ".";
+      function rank(zoneId, encId) {   // his best ranked number on a boss: healing if he has one, else damage
+        var z = (R.rankings || {})[String(zoneId)] || {}, best = null;
+        ["hps", "dps"].forEach(function (m) {
+          (z[m] || []).forEach(function (x) { if (x.enc === encId && x.kills && x.best > 0 && (!best || x.best > best.best)) best = { best: x.best, pct: x.pct, metric: m }; });
+        });
+        return best;
+      }
+      (R.zones || []).forEach(function (z) {
+        var rows = (z.encounters || []).map(function (e) {
+          var ps = pulls.filter(function (p) { return p.enc === e.id; }), k = ps.filter(function (p) { return p.kill; }).length;
+          var bestPct = ps.filter(function (p) { return !p.kill && typeof p.pct === "number"; }).reduce(function (m, p) { return Math.min(m, p.pct); }, 100);
+          return { e: e, pulls: ps.length, kills: k, best: bestPct };
+        });
+        var tried = rows.filter(function (r) { return r.pulls; });
+        if (!tried.length) return;
+        tried.sort(function (a, b) { return (b.kills ? 1 : 0) - (a.kills ? 1 : 0) || a.best - b.best; });
+        var card = el("div", "zonecard paper ledger"), zh = el("div", "zh");
+        zh.appendChild(el("b", null, z.name));
+        var down = rows.filter(function (r) { return r.kills; }).length;
+        zh.appendChild(el("span", null, (z.size ? z.size + "-player · " : "") + down + " of " + rows.length + " bosses down in the logs"));
+        card.appendChild(zh);
+        tried.forEach(function (r) {
+          var row = el("div", "raidboss");
+          row.appendChild(el("span", "nm", r.e.name));
+          var wipes = r.pulls - r.kills;
+          row.appendChild(el("span", "st" + (r.kills ? " kill" : ""), r.kills
+            ? "Killed" + (r.kills > 1 ? " ×" + r.kills : "") + (wipes ? " · after " + plural(wipes, "wipe", "wipes") : " · first pull")
+            : "Best try: boss at " + Math.round(r.best) + "% · " + plural(r.pulls, "pull", "pulls")));
+          var pb = el("span", "pb"), fill = el("span", r.kills ? "kill" : "");
+          fill.style.width = (r.kills ? 100 : Math.max(2, 100 - r.best)).toFixed(1) + "%";
+          pb.setAttribute("aria-hidden", "true"); pb.appendChild(fill); row.appendChild(pb);
+          var rk = r.kills ? rank(z.id, r.e.id) : null;
+          if (rk) {
+            var mine = el("span", "mine");
+            mine.appendChild(document.createTextNode("His best on the kill: "));
+            mine.appendChild(el("b", null, nf.format(Math.round(rk.best)) + (rk.metric === "hps" ? " healing" : " damage") + " a second"));
+            if (typeof rk.pct === "number") mine.appendChild(document.createTextNode(", ahead of " + Math.round(rk.pct) + "% of logged " + (rk.metric === "hps" ? "healers" : "damage dealers") + " on this boss."));
+            row.appendChild(mine);
+          }
+          card.appendChild(row);
+        });
+        var rest = rows.filter(function (r) { return !r.pulls; }).map(function (r) { return r.e.name; });
+        if (rest.length) card.appendChild(el("p", "untouched", "No logged pulls yet: " + rest.join(", ") + "."));
+        $("log-zones").appendChild(card);
+      });
+      var zoneOf = {};
+      (R.zones || []).forEach(function (z) { (z.encounters || []).forEach(function (e) { zoneOf[e.id] = z.name; }); });
+      nights.slice().sort(function (a, b) { return b.start - a.start; }).forEach(function (rep) {
+        var ps = rep.pulls, k = ps.filter(function (p) { return p.kill; }).length, li = el("li");
+        var names = ps.map(function (p) { return zoneOf[p.enc]; }).filter(function (n, i, a) { return n && a.indexOf(n) === i; });
+        li.appendChild(el("span", "when", fmtWhen(ps[0].t)));
+        var what = el("span", "what");
+        what.appendChild(el("b", null, names.join(" and ") || "Raid"));
+        what.appendChild(document.createTextNode(": " + plural(ps.length, "pull", "pulls") + ", " + plural(k, "kill", "kills") + ", " + plural(ps.length - k, "wipe", "wipes") + "."));
+        li.appendChild(what);
+        var his = el("span", "his"), bits = [];
+        var hps = rep.heal && rep.heal.ms ? rep.heal.total / (rep.heal.ms / 1000) : 0, dps = rep.dmg && rep.dmg.ms ? rep.dmg.total / (rep.dmg.ms / 1000) : 0;
+        if (hps >= dps && hps > 0) {
+          his.appendChild(document.createTextNode("He healed "));
+          his.appendChild(el("b", null, nf.format(Math.round(hps)) + " a second"));
+          var all = rep.heal.total + (rep.heal.over || 0);
+          if (rep.heal.over && all) bits.push(Math.round(rep.heal.over / all * 100) + "% of his healing was overheal");
+        } else if (dps > 0) {
+          his.appendChild(document.createTextNode("He did "));
+          his.appendChild(el("b", null, nf.format(Math.round(dps)) + " damage a second"));
+        }
+        if (typeof rep.deaths === "number") bits.push("died " + plural(rep.deaths, "time", "times"));
+        if (rep.spells && rep.spells.length && hps >= dps) bits.push("top heals: " + rep.spells.map(function (s) { return s.name; }).join(", "));
+        if (his.childNodes.length || bits.length) {
+          his.appendChild(document.createTextNode((his.childNodes.length ? " across those pulls" : "He") + (bits.length ? (his.childNodes.length ? "; " : " ") + bits.join("; ") : "") + "."));
+          li.appendChild(his);
+        }
+        if (R.logs && /^[A-Za-z0-9]+$/.test(rep.code || "")) {
+          var a = el("a", null, "Open this log on Warcraft Logs"); a.href = R.logs + rep.code; a.rel = "noopener";
+          li.appendChild(a);
+        }
+        $("log-nights").appendChild(li);
+      });
+      var note = $("logs-note");
+      note.textContent = "Only raids that somebody logged and uploaded show up here, so this can be fewer than the raids Blizzard counts above. \"Ahead of N%\" compares his best logged kill of a boss with everyone else's in his role: 50% is the middle. Raid logs last read " +
+        (R.checkedAt ? fmtWhen(Date.parse(R.checkedAt)) : "unknown") + ". ";
+      if (R.page) { var pa = el("a", null, "His Warcraft Logs page"); pa.href = R.page; pa.rel = "noopener"; note.appendChild(pa); note.appendChild(document.createTextNode(".")); }
+    })();
 
     // Dungeon bosses: total kills per boss, split into before and at 60.
     var bosses = bossIds.map(function (id) {
