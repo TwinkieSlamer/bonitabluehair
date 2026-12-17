@@ -4,6 +4,11 @@ name: Warcraft Logs probe
 # what Warcraft Logs' public API has on the character and his guild, so the tracker can be taught to read raid logs.
 on:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Also run the long first-contact probe (wcl_probe.py)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,10 +25,18 @@ jobs:
           python-version: "3.12"
 
       - name: Ask Warcraft Logs about the character and his guild
+        if: inputs.full
         env:
           WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
           WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
         run: python scripts/wcl_probe.py --dump wcl-dump
+
+      # A dry run of the hourly raid-log reader: writes its result into the download, not into the site.
+      - name: Read his raid logs the way the hourly check does
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+        run: python scripts/update_raids.py --out wcl-dump/raids.json --dump wcl-dump/raw
 
       # The replies (public raid-log data about him and his guild's raids). Kept three days.
       - uses: actions/upload-artifact@v7
