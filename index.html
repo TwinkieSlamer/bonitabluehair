@@ -70,13 +70,15 @@ h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.05; }
 
 /* Nav: two ledger tabs and the deadline status */
 .topnav { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 12px; }
-.tabs { display: flex; gap: 2px; }
-.tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 9px; border: 1px solid transparent; border-radius: 6px 6px 0 0; color: var(--mist); text-decoration: none; font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.tabs { display: flex; gap: 2px; flex: none; }
+.tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 7px; border: 1px solid transparent; border-radius: 6px 6px 0 0; color: var(--mist); text-decoration: none; font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .tab:hover { color: var(--moon); }
 .tab[aria-current="page"] { border-color: var(--rule); border-bottom-color: transparent; background: rgba(16, 24, 44, .85); color: var(--moon); }
-.navstatus { --c: var(--holly); display: flex; align-items: center; gap: 7px; padding-bottom: 15px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); white-space: nowrap; }
+.navstatus { --c: var(--holly); display: flex; align-items: center; gap: 7px; padding-bottom: 15px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; }
 .navstatus::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .navstatus .long, .tab .long { display: none; }
+/* Small phones: four tabs and the status label share one row, so the gaps close up a little. */
+@media (max-width: 420px) { .topnav { gap: 6px; } .navstatus { gap: 5px; letter-spacing: .06em; } }
 
 /* Hero: moonlight, snow, the character stage, the level and the ledger card */
 /* The hero sky follows the viewer's local time of day (script: "Sky"). These defaults are the night sky. */
@@ -615,6 +617,7 @@ footer { border-top: 1px solid var(--rule); background: var(--surface); }
       <a class="tab" href="./" aria-current="page"><span class="long">The race</span><span class="short">Race</span></a>
       <a class="tab" href="stats.html"><span class="long">The record</span><span class="short">Record</span></a>
       <a class="tab" href="hourglass.html"><span class="long">The hourglass</span><span class="short">Hourglass</span></a>
+      <a class="tab" href="after60.html"><span class="long">After 60</span><span class="short">60+</span></a>
     </div>
     <span class="navstatus" id="navstatus"><span class="long">Deadline · Dec 25 · 12:00 AM ET</span><span class="short">Dec 25</span></span>
   </nav>
@@ -990,7 +993,7 @@ footer { border-top: 1px solid var(--rule); background: var(--surface); }
       var ns = $("navstatus");
       ns.style.setProperty("--c", state === "made-it" ? "var(--gold)" : "var(--holly)");
       ns.querySelector(".long").textContent = "Bet settled · " + fmtDay(settleT);
-      ns.querySelector(".short").textContent = "Bet settled";
+      ns.querySelector(".short").textContent = "Settled";
     }
 
     // Hero

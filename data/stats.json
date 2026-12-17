@@ -9207,5 +9207,95 @@
   }
  ],
  "honorableKills": 9,
- "checkedAt": "2026-12-17T19:08:05Z"
+ "checkedAt": "2026-12-17T19:08:05Z",
+ "achievements": {
+  "total": 17,
+  "list": [
+   {
+    "id": 855,
+    "name": "Explore Moonglade",
+    "t": 1793856750000
+   },
+   {
+    "id": 61502,
+    "name": "Novice Druid",
+    "t": 1794096780000
+   },
+   {
+    "id": 841,
+    "name": "Explore Wetlands",
+    "t": 1794273055000
+   },
+   {
+    "id": 778,
+    "name": "Explore Duskwood",
+    "t": 1794789121000
+   },
+   {
+    "id": 62031,
+    "name": "Novice Spelunker",
+    "t": 1794857460000
+   },
+   {
+    "id": 62012,
+    "name": "Journeyman Alchemist",
+    "t": 1794974760000
+   },
+   {
+    "id": 62354,
+    "name": "Explore Riverglades",
+    "t": 1795023185000
+   },
+   {
+    "id": 61503,
+    "name": "Experienced Druid",
+    "t": 1795152360000
+   },
+   {
+    "id": 854,
+    "name": "Explore Un'Goro Crater",
+    "t": 1795838826000
+   },
+   {
+    "id": 774,
+    "name": "Explore Searing Gorge",
+    "t": 1795929656000
+   },
+   {
+    "id": 62013,
+    "name": "Expert Alchemist",
+    "t": 1796310060000
+   },
+   {
+    "id": 61504,
+    "name": "Master Druid",
+    "t": 1796672340000
+   },
+   {
+    "id": 772,
+    "name": "Explore Hillsbrad Foothills",
+    "t": 1796717070000
+   },
+   {
+    "id": 761,
+    "name": "Explore Arathi Highlands",
+    "t": 1796750738000
+   },
+   {
+    "id": 857,
+    "name": "Explore Winterspring",
+    "t": 1796881286000
+   },
+   {
+    "id": 777,
+    "name": "Explore Deadwind Pass",
+    "t": 1797059466000
+   },
+   {
+    "id": 62356,
+    "name": "Explore Mount Hyjal",
+    "t": 1797529420000
+   }
+  ]
+ }
 }

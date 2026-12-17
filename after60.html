@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bonita After 60</title>
+<meta name="description" content="What Bonita Bluehair has done since hitting level 60 in WoW: Forever: gear, raids, dungeon bosses and achievements.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bonita Bluehair: after 60">
+<meta property="og:description" content="The bet is settled. This is what he has done with level 60.">
+<meta property="og:url" content="https://bonitabluehair.com/after60.html">
+<meta property="og:image" content="https://bonitabluehair.com/renders/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0f1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1e'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='30' text-anchor='middle' fill='%235ad6c6'%3E60%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@800&family=Grenze:wght@800&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* After 60: what he does once the bet is settled. Built on the record page's shell (same header, cards and
+   pencil trend charts), with its own sections below. Original note: the record: the ledger's back pages, kept by moonlight. A moonlit header with his portrait, then one small
+   tracker per stat (pencil trend lines), professions and reputation, dungeons, the odd stats and the full record. */
+:root {
+  color-scheme: dark;
+  /* Ground */
+  --night: #0a0f1e;
+  --night-hi: #17243f;
+  --surface: #10182c;
+  --seg: #1b2742;
+  --rule: #24314f;
+  /* Ink */
+  --moon: #eef1f8;
+  --mist: #97a3c2;
+  /* Subjects */
+  --tide: #5ad6c6;
+  --gold: #f2c96b;
+  --holly: #ec5f55;
+  /* Reputation standings (always paired with the standing name) */
+  --rep-hated: #ec5f55;
+  --rep-hostile: #f07f76;
+  --rep-unfriendly: #f2a59f;
+  --rep-neutral: #97a3c2;
+  --rep-friendly: #9fe6dc;
+  --rep-honored: #7ddfd2;
+  --rep-revered: #5ad6c6;
+  --rep-exalted: #f2c96b;
+  /* Gear quality (item names and swatches only) */
+  --q-poor: #9d9d9d;
+  --q-common: #eef1f8;
+  --q-uncommon: #3ee05a;
+  --q-rare: #3d8ff0;
+  --q-epic: #b45cf2;
+  --q-legendary: #ff8a1f;
+  /* Type */
+  --font-display: 'Grenze', Georgia, serif;
+  --font-numeral: 'Grenze Gotisch', 'Grenze', serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --size-name: clamp(2.8rem, 7.4vw, 5.4rem);
+  --size-numeral: clamp(5.5rem, 15vw, 9.5rem);
+  --size-section: clamp(1.7rem, 3.6vw, 2.4rem);
+  --size-body: 16px;
+  --size-label: 11px;
+  --tracking-label: 0.12em;
+  --line-body: 1.55;
+  /* Layout */
+  --gutter-phone: 16px;
+  --gutter-desktop: 40px;
+  --content-max: 1200px;
+  --touch-min: 44px;
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-stamp: 250ms;
+  --t-fade-3d: 400ms;
+  --t-chip: 350ms;
+  --t-bar: 600ms;
+  --t-halo: 4.8s;
+  /* Page */
+  --gutter: var(--gutter-phone);
+  --margin-rule: #2c3b5f;
+}
+@media (min-width: 768px) { :root { --gutter: var(--gutter-desktop); } }
+
+* { box-sizing: border-box; }
+html { background: var(--night); }
+html, body { margin: 0; }
+body { background: var(--night); color: var(--moon); font: 400 var(--size-body)/var(--line-body) var(--font-body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+a { color: var(--tide); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible, .chart:focus-visible { outline: 2px solid var(--tide); outline-offset: 3px; border-radius: 2px; }
+.wrap { width: 100%; max-width: calc(var(--content-max) + 2 * var(--gutter)); margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.num { font-variant-numeric: tabular-nums; }
+.lbl, .eyebrow { font: 500 var(--size-label)/1.4 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--mist); }
+.eyebrow { letter-spacing: .14em; margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; text-wrap: balance; margin: 0; }
+h2 { font-size: var(--size-section); line-height: 1.05; }
+.lede { color: var(--mist); max-width: 560px; margin: 0; }
+
+/* Paper: every surface carries the grain; ledger cards add the double margin rule. */
+.paper { position: relative; isolation: isolate; overflow: hidden; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }
+.paper::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("assets/grain.svg") 0 0 / 1600px 1600px repeat; opacity: .14; pointer-events: none; }
+.ledger { padding-left: 34px; }
+.ledger::after { content: ""; position: absolute; top: 0; bottom: 0; left: 18px; width: 3px; z-index: -1; border-left: 1px solid var(--margin-rule); border-right: 1px solid var(--margin-rule); pointer-events: none; }
+
+/* Header: moonlight, moon, snow, ledger tabs. Shared with the race page. */
+.top { --sky-top: #17243f; --sky-mid: #111b33; --sky-low: #0a0f1e; --sky-glow: rgba(240, 140, 90, 0); --hero-ink2: #97a3c2; --hero-holly: #ec5f55; --hero-shadow: 0; --rise-dist: 24px; --set-dist: 18px;
+  position: relative; overflow: hidden; padding-top: env(safe-area-inset-top, 0px);
+  background: radial-gradient(130% 55% at 50% 100%, var(--sky-glow) 0%, rgba(240, 140, 90, 0) 70%), linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 46%, var(--sky-low) 100%); }
+/* The header sky follows the viewer's local time of day (script: "Sky"); labels lighten as it brightens. */
+.top .eyebrow, .top .who, .top .lede, .top .meta, .top .tab:not([aria-current="page"]) { color: var(--hero-ink2); }
+.top h1, .top .eyebrow, .top .who, .top .lede, .top .meta, .top .tab, .top .navstatus { text-shadow: 0 1px 3px rgba(5, 10, 25, var(--hero-shadow)); }
+.top .navstatus:not(.is-gold) { color: var(--hero-holly); }
+.celestial { position: absolute; top: 58px; right: 12px; width: 40px; height: 40px; pointer-events: none; }
+.celestial .moon, .celestial .sun { position: absolute; inset: 0; border-radius: 50%; }
+.celestial .moon { background: radial-gradient(circle at 38% 36%, #fff 0%, #eef1f8 46%, #c6cfe3 100%); box-shadow: 0 0 60px 16px rgba(238, 241, 248, .16), 0 0 180px 70px rgba(238, 241, 248, .06);
+  opacity: var(--moon-o, 1); transform: translateY(calc(var(--moon-set, 0) * var(--set-dist, 50px))); }
+.celestial .sun { background: radial-gradient(circle at 50% 50%, #fffbef 0%, #fff0c2 42%, var(--sun-edge, #ffd27a) 100%);
+  box-shadow: 0 0 50px 18px color-mix(in srgb, var(--sun-edge, #ffd27a) 45%, transparent), 0 0 160px 80px color-mix(in srgb, var(--sun-edge, #ffd27a) 18%, transparent);
+  opacity: var(--sun-o, 0); transform: translateY(calc(var(--sun-rise, 1) * var(--rise-dist, 70px))); }
+#snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.topnav { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 12px 16px 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.tabs { display: flex; gap: 2px; flex: none; }
+.tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 7px; border: 1px solid transparent; border-radius: 6px 6px 0 0; color: #97a3c2; text-decoration: none; font: 500 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.tab:hover { color: #eef1f8; }
+.tab[aria-current="page"] { border-color: #24314f; border-bottom-color: transparent; background: rgba(16, 24, 44, .85); color: #eef1f8; }
+.tab:focus-visible { outline: 2px solid var(--tide); outline-offset: -2px; }
+.navstatus { display: flex; align-items: center; gap: 7px; padding-bottom: 15px; font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; color: #ec5f55; }
+.navstatus::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.navstatus.is-gold { color: #f2c96b; }
+.navstatus .long, .tab .long { display: none; }
+/* Small phones: four tabs and the status label share one row, so the gaps close up a little. */
+@media (max-width: 420px) { .topnav { gap: 6px; } .navstatus { gap: 5px; letter-spacing: .06em; } }
+
+.hero { position: relative; z-index: 1; display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-areas: "title title" "mini text"; gap: 18px 16px; align-items: end; padding-top: 18px; padding-bottom: 28px; }
+.hero-title { grid-area: title; display: grid; gap: 6px; min-width: 0; }
+.hero h1 { font-size: var(--size-name); line-height: .95; }
+.who { margin: 0; }
+.who b { color: var(--tide); font-weight: 500; }
+.mini { grid-area: mini; position: relative; display: flex; justify-content: center; align-self: end; }
+.mini::before { content: ""; position: absolute; left: -30%; right: -30%; top: -6px; height: 82%; border-radius: 50%; background: radial-gradient(ellipse at 50% 42%, rgba(238, 241, 248, .22) 0%, rgba(90, 214, 198, .09) 38%, rgba(10, 15, 30, 0) 70%); }
+.mini::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 120%; height: 24px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(238, 241, 248, .2) 0%, rgba(238, 241, 248, .05) 46%, rgba(238, 241, 248, 0) 70%); }
+.mini img { position: relative; z-index: 1; display: block; height: 168px; width: auto; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .55)); }
+.hero-text { grid-area: text; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px; }
+.hero-text .lede { flex: 1 1 320px; min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; }
+.load-error { margin: 0; color: var(--holly); flex-basis: 100%; }
+
+/* Sections */
+.block { display: grid; gap: 24px; padding-top: 32px; padding-bottom: 40px; }
+.block + .block { border-top: 1px solid var(--rule); }
+.head { display: grid; gap: 6px; }
+.head .lede { margin-top: 4px; }
+.key { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.key li { display: flex; align-items: center; gap: 6px; }
+
+/* Tracker cards */
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.card { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 20px 20px 18px 34px; }
+.card-head { display: flex; flex-direction: column; gap: 2px; }
+.card-head h3 { font: inherit; color: var(--moon); margin: 0; }
+.card-fig { display: flex; flex-direction: column; gap: 2px; }
+.card .v { font: 800 48px/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--moon); }
+.card .d { font-size: 14px; color: var(--mist); }
+.chart { position: relative; height: 120px; margin-top: 6px; touch-action: pan-y; cursor: crosshair; border-radius: 2px; }
+.chart svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+.t-base { stroke: var(--rule); stroke-width: 1; }
+.t-cross { stroke: var(--mist); stroke-width: 1; stroke-dasharray: 3 3; }
+.t-assume { fill: none; stroke: var(--mist); stroke-width: 1.6; stroke-dasharray: 1.5 4.5; stroke-linecap: round; }
+.t-ghost { fill: none; stroke: var(--moon); stroke-opacity: .3; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.t-line { fill: none; stroke: var(--moon); stroke-opacity: .9; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.t-dot { fill: var(--moon); }
+.t-ring { fill: var(--surface); stroke: var(--moon); stroke-width: 1; }
+.tip { position: absolute; top: 2%; left: 0; z-index: 2; display: flex; flex-direction: column; gap: 1px; padding: 6px 9px; border: 1px solid var(--rule); border-radius: 4px; background: var(--night); font: 500 11px/1.35 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.tip .tw { color: var(--mist); }
+.tip .tv { color: var(--moon); }
+.axis { display: flex; justify-content: space-between; gap: 8px; }
+.card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--rule); }
+
+/* Professions and reputation */
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.panel { display: flex; flex-direction: column; gap: 16px; padding: 20px 20px 22px; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; }
+.panel-head h3 { font-size: 24px; line-height: 1.1; }
+.grp { margin: 4px 0 -6px; color: var(--mist); }
+.prof, .rep { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.row-head .nm { font-size: 16px; color: var(--moon); min-width: 0; }
+.pv { font: 500 12px/1.3 var(--font-mono); letter-spacing: .06em; color: var(--tide); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: 14px; border-radius: 3px; background: var(--seg); }
+.bar .cap { position: absolute; inset: 0 auto 0 0; border-radius: 3px 0 0 3px; background: rgba(90, 214, 198, .16); }
+.bar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px 0 0 3px; background: var(--tide); }
+.bar .notch { position: absolute; z-index: 1; width: 0; height: 0; margin-left: -5px; border-left: 5px solid transparent; border-right: 5px solid transparent; }
+.bar .notch.up { top: -1px; border-top: 6px solid var(--surface); }
+.bar .notch.dn { bottom: -1px; border-bottom: 6px solid var(--surface); }
+.ticks { position: relative; height: 14px; font: 500 11px/14px var(--font-mono); letter-spacing: .04em; color: var(--mist); }
+.ticks span { position: absolute; top: 0; transform: translateX(-50%); }
+.ticks span.end { right: 0; transform: none; }
+.row-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.row-meta .up { color: var(--tide); }
+.rep-panel { container: rep / inline-size; }
+.st { font: 500 12px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; height: 14px; }
+.cells span { border-radius: 2px; background: var(--seg); }
+.cells span.past { background: var(--rule); }
+.cells span.now { background: var(--c); box-shadow: 0 0 0 1px var(--c); }
+.rep-scale { display: none; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; font: 500 10px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-align: center; }
+.rep-ends { position: relative; height: 16px; font: 500 11px/16px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.rep-ends span { position: absolute; top: 0; }
+.rep-ends .e0 { left: 0; }
+.rep-ends .e3 { left: 43.75%; transform: translateX(-50%); }
+.rep-ends .e7 { right: 0; }
+@container rep (min-width: 560px) {
+  .rep-scale { display: grid; }
+  .rep-ends { display: none; }
+}
+.c-hated { color: var(--rep-hated); } .c-hostile { color: var(--rep-hostile); } .c-unfriendly { color: var(--rep-unfriendly); } .c-neutral { color: var(--rep-neutral); }
+.c-friendly { color: var(--rep-friendly); } .c-honored { color: var(--rep-honored); } .c-revered { color: var(--rep-revered); } .c-exalted { color: var(--rep-exalted); }
+
+/* Dungeons */
+.dsum { margin: 4px 0 0; font-size: 1.05rem; }
+.bosses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.boss { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 16px 34px; }
+.boss .bc { color: var(--tide); }
+.boss .bn { font: 800 22px/1.1 var(--font-display); }
+.boss .bd { font-size: 14px; color: var(--mist); }
+
+/* The odd stuff */
+.odd-panel { padding: 8px 20px 12px 34px; }
+.odd { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 32px; margin: 0; }
+.odd div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.odd dt { color: var(--mist); font-size: .94rem; min-width: 0; }
+.odd dd { margin: 0; font: 500 .95rem var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; color: var(--moon); white-space: nowrap; }
+
+/* Full record */
+details.full.ledger { padding-left: 0; }
+details.full > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 20px 12px 34px; font: 500 12px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--moon); }
+details.full > summary::-webkit-details-marker { display: none; }
+details.full > summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--rule); border-radius: 3px; color: var(--tide); font-size: 15px; letter-spacing: 0; }
+details.full[open] > summary::after { content: "\2212"; }
+details.full > summary:focus-visible { outline-offset: -3px; }
+.full-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--rule); }
+.full-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px 32px; min-width: 300px; padding: 4px 20px 18px 34px; }
+.full-body table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.full-body caption { text-align: left; font: 500 11px/1.3 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--tide); padding: 16px 0 6px; }
+.full-body td { padding: 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.full-body td:last-child { text-align: right; font: 500 .9rem var(--font-mono); font-variant-numeric: tabular-nums; padding-left: 12px; }
+.full-body td .nv { white-space: nowrap; }
+.full-body td .dt { display: block; font: 400 .8rem/1.35 var(--font-body); color: var(--mist); }
+.full-body tr.subhead td { color: var(--mist); font: 500 11px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; padding-top: 14px; text-align: left; white-space: normal; }
+
+footer { border-top: 1px solid var(--rule); }
+.foot { padding-top: 26px; padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); color: var(--mist); font-size: .9rem; display: grid; gap: 8px; }
+.foot p { margin: 0; max-width: 70ch; }
+
+@media (min-width: 600px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .odd { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .topnav { padding: 16px 40px 0; }
+  .tab { padding: 0 14px; letter-spacing: .12em; }
+  .navstatus .long, .tab .long { display: inline; }
+  .navstatus .short, .tab .short { display: none; }
+  .hero { grid-template-columns: 168px minmax(0, 1fr); grid-template-areas: "mini title" "mini text"; column-gap: 40px; row-gap: 16px; padding-top: 28px; padding-bottom: 40px; }
+  .hero-title { align-self: end; }
+  .mini img { height: 272px; }
+  .block { padding-top: 56px; padding-bottom: 64px; }
+  .card .v { font-size: 60px; }
+  .chart { height: 150px; }
+  .full-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .celestial { top: 58px; right: 40px; width: 80px; height: 80px; }
+}
+@media (min-width: 1240px) {
+  .celestial { right: 70px; width: 104px; height: 104px; }
+}
+@media (min-width: 1000px) {
+  .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .odd { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+}
+/* After 60 */
+.card .v.gain { color: var(--gold); }
+.facts { margin: 0; display: grid; gap: 10px; font-size: 1.05rem; max-width: 62ch; }
+.facts p { margin: 0; }
+.facts .n { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+.aside { margin: 0; color: var(--mist); font-size: .92rem; max-width: 62ch; }
+.bosslist, .ach, .kit { list-style: none; margin: 0; padding: 0; }
+.bosslist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 32px; }
+.bossrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; align-items: baseline; min-width: 0; }
+.bossrow .nm { min-width: 0; color: var(--moon); }
+.bossrow .nm small { display: block; font: 500 var(--size-label)/1.4 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--mist); }
+.bossrow .ct { font: 500 .95rem var(--font-mono); font-variant-numeric: tabular-nums; color: var(--moon); white-space: nowrap; text-align: right; }
+.bossrow .ct em { font-style: normal; color: var(--gold); }
+.kb { grid-column: 1 / -1; display: flex; gap: 2px; height: 10px; }
+.kb span { height: 100%; border-radius: 2px; min-width: 3px; }
+.kb .old { background: #46557d; }
+.kb .new { background: var(--gold); }
+.swatch { display: inline-block; width: 14px; height: 8px; border-radius: 2px; }
+.ach li { display: grid; grid-template-columns: 86px minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.ach .when { font: 500 var(--size-label)/1.4 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--mist); }
+.ach .tag { font: 500 10px/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(242, 201, 107, .5); border-radius: 3px; padding: 1px 6px; white-space: nowrap; }
+.kit li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.kit .slot { font: 500 var(--size-label)/1.4 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--mist); }
+.kit .il { font: 500 .9rem var(--font-mono); font-variant-numeric: tabular-nums; color: var(--mist); white-space: nowrap; }
+.kit .q-poor { color: var(--q-poor); } .kit .q-common { color: var(--q-common); } .kit .q-uncommon { color: var(--q-uncommon); }
+.kit .q-rare { color: var(--q-rare); } .kit .q-epic { color: var(--q-epic); } .kit .q-legendary { color: var(--q-legendary); }
+.list-panel { padding: 8px 20px 14px 34px; }
+@media (min-width: 760px) { .bosslist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+
+<header class="top" data-sky-host>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="celestial" aria-hidden="true"><div class="sun"></div><div class="moon"></div></div>
+  <nav class="topnav" aria-label="Pages">
+    <div class="tabs">
+      <a class="tab" href="./"><span class="long">The race</span><span class="short">Race</span></a>
+      <a class="tab" href="stats.html"><span class="long">The record</span><span class="short">Record</span></a>
+      <a class="tab" href="hourglass.html"><span class="long">The hourglass</span><span class="short">Hourglass</span></a>
+      <a class="tab" href="after60.html" aria-current="page"><span class="long">After 60</span><span class="short">60+</span></a>
+    </div>
+    <span class="navstatus" id="navstatus"><span class="long">Deadline · Dec 25 · 12:00 AM ET</span><span class="short">Dec 25</span></span>
+  </nav>
+  <div class="wrap hero">
+    <div class="hero-title">
+      <p class="eyebrow">The ledger keeps going</p>
+      <h1>After 60</h1>
+      <p class="who lbl" id="who"><span id="name">Bonita Bluehair</span> · Night Elf Druid · WoW: Forever</p>
+    </div>
+    <div class="mini"><img id="mini" src="renders/latest.png" alt="Bonita Bluehair, his latest Armory render" width="421" height="680"></div>
+    <div class="hero-text">
+      <p class="lede">The bet is settled. This page follows what he does with level 60: his gear, his raids and dungeons, and what he has earned.</p>
+      <p class="meta lbl" id="asof"><span>Loading…</span></p>
+      <p class="load-error" id="load-error" hidden>The numbers didn't load. Refresh in a minute.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap block" id="not-yet" hidden>
+    <div class="head"><h2>Not 60 yet</h2><p class="lede">This page fills in once he reaches level 60.</p></div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="h-since" id="sec-since">
+    <div class="head">
+      <p class="eyebrow">Since the ding</p>
+      <h2 id="h-since">What he has done at 60</h2>
+      <p class="lede" id="since-lede">Every number counts from his first logout at level 60. Each chart adds a point when he logs out.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="h-raids" id="sec-raids">
+    <div class="head">
+      <p class="eyebrow">Raids</p>
+      <h2 id="h-raids">Into the raids</h2>
+    </div>
+    <div class="facts" id="raid-facts"></div>
+    <p class="aside">Blizzard counts raids entered and deaths inside them, but doesn't list raid boss kills for WoW: Forever. Boss-by-boss kills and his own damage and healing would come from raid logs (Warcraft Logs), which aren't connected to this page.</p>
+  </section>
+
+  <section class="wrap block" aria-labelledby="h-boss" id="sec-boss">
+    <div class="head">
+      <p class="eyebrow">Dungeons</p>
+      <h2 id="h-boss">Bosses down</h2>
+      <p class="lede" id="boss-lede"></p>
+      <ul class="key lbl" aria-label="Bar key">
+        <li><span class="swatch" style="background:#f2c96b" aria-hidden="true"></span>Kills at 60</li>
+        <li><span class="swatch" style="background:#46557d" aria-hidden="true"></span>Kills before 60</li>
+      </ul>
+    </div>
+    <ul class="bosslist" id="bosses"></ul>
+  </section>
+
+  <section class="wrap block" aria-labelledby="h-ach" id="sec-ach">
+    <div class="head">
+      <p class="eyebrow">Earned</p>
+      <h2 id="h-ach">Achievements</h2>
+      <p class="lede" id="ach-lede"></p>
+    </div>
+    <div class="paper ledger list-panel"><ul class="ach" id="ach"></ul></div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="h-kit" id="sec-kit">
+    <div class="head">
+      <p class="eyebrow">The kit</p>
+      <h2 id="h-kit">What he is wearing</h2>
+      <p class="lede" id="kit-lede"></p>
+    </div>
+    <div class="paper ledger list-panel"><ul class="kit" id="kit"></ul></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p id="source">Blizzard's official character data for WoW: Forever, checked about once an hour. Everything here refreshes when he logs out.</p>
+    <p>"At 60" counts from his first logout at level 60, which is when Blizzard first showed him there. Item level is the average across his equipped gear, worked out the way Blizzard did; item levels for single pieces come from Wowhead.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var nf = new Intl.NumberFormat("en-US");
+  var DEADLINE = Date.parse("2026-12-25T05:00:00Z");
+  var STANDINGS = ["Hated", "Hostile", "Unfriendly", "Neutral", "Friendly", "Honored", "Revered", "Exalted"];
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function fmtDay(t) { return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+  function fmtWhen(t) { return new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+  function signed(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + nf.format(Math.abs(n)); }
+  function getJSON(path) { return fetch(path + "?ts=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  var reduceMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function reduced() { return !!(reduceMQ && reduceMQ.matches); }
+  function onChange(mq, fn) { if (!mq) return; if (mq.addEventListener) mq.addEventListener("change", fn); else if (mq.addListener) mq.addListener(fn); }
+
+  // Nav status: the deadline, or the settled bet (gold if he hit 60, holly if Christmas came first).
+  var navH = null, navS = null;
+  function etDate(t) { try { return new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" }); } catch (e) { return "Dec 25"; } }
+  function etTime(t) { try { return new Date(t).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }); } catch (e) { return "12:00 AM"; } }
+  function setStatus() {
+    var ns = $("navstatus"), longEl = ns.querySelector(".long"), shortEl = ns.querySelector(".short");
+    var deadline = (navH && Date.parse(navH.deadline)) || DEADLINE;
+    var at60 = [].concat((navH && navH.snapshots) || [], (navS && navS.snaps) || [])
+      .filter(function (s) { return s && typeof s.t === "number" && s.level >= 60; })
+      .sort(function (a, b) { return a.t - b.t; });
+    ns.classList.toggle("is-gold", at60.length > 0);
+    if (at60.length) { longEl.textContent = "Bet settled · " + fmtDay(at60[0].t); shortEl.textContent = "Settled"; }
+    else if (Date.now() >= deadline) { longEl.textContent = "Bet settled · " + etDate(deadline); shortEl.textContent = "Settled"; }
+    else { longEl.textContent = "Deadline · " + etDate(deadline) + " · " + etTime(deadline) + " ET"; shortEl.textContent = etDate(deadline); }
+  }
+  setStatus();
+  setInterval(setStatus, 60 * 1000);
+
+  // Snow: a canvas behind the header only, at most 110 flakes, stopped under reduced motion.
+  (function snow() {
+    var cv = $("snow"), ctx = cv && cv.getContext && cv.getContext("2d");
+    if (!ctx) return;
+    var color = "#eef1f8", SW = 0, SH = 0, flakes = [], raf = 0, lastT = 0, onScreen = true;
+    var seed = 20261107;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function size() {
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      SW = cv.clientWidth; SH = cv.clientHeight;
+      if (!SW || !SH) return;
+      cv.width = Math.round(SW * dpr); cv.height = Math.round(SH * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.min(110, Math.round(SW * SH / 5000));
+      flakes = [];
+      for (var i = 0; i < n; i++) {
+        var z = rnd(), dur = 9 + (1 - z) * 9;
+        flakes.push({ x: rnd() * SW, y: rnd() * SH, r: (1 + z * 2.4) / 2, o: .25 + z * .55, v: SH * 1.06 / dur, dx: (rnd() - .5) * 60 / dur });
+      }
+    }
+    function paint() {
+      ctx.clearRect(0, 0, SW, SH); ctx.fillStyle = color;
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i]; ctx.globalAlpha = f.o;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    function step(ts) {
+      var dt = Math.min(.05, (ts - (lastT || ts)) / 1000); lastT = ts;
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i]; f.y += f.v * dt; f.x += f.dx * dt;
+        if (f.y > SH + 4) { f.y = -4; f.x = rnd() * SW; }
+        if (f.x < -4) f.x += SW + 8; else if (f.x > SW + 4) f.x -= SW + 8;
+      }
+      paint(); raf = requestAnimationFrame(step);
+    }
+    function start() { if (!raf && onScreen && !reduced()) { lastT = 0; raf = requestAnimationFrame(step); } }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+    size(); paint(); start();
+    onChange(reduceMQ, function () { if (reduced()) stop(); else start(); });
+    var top = cv.parentNode;
+    if (window.ResizeObserver) new ResizeObserver(function () { size(); paint(); }).observe(top);
+    else window.addEventListener("resize", function () { size(); paint(); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) start(); else stop(); }).observe(top);
+  })();
+
+  // A tracker chart: dotted "assumed from zero" stretch, pencil line (solid stroke + faint offset copy),
+  // a dot per reading, and a crosshair + ringed dot + tooltip on hover, tap or arrow keys.
+  var charts = [];
+  function trend(host, pts, opts) {
+    var plot = el("div"); host.appendChild(plot);
+    var tip = el("div", "tip"), tipWhen = el("span", "tw"), tipVal = el("span", "tv");
+    tip.setAttribute("aria-hidden", "true"); tip.hidden = true; tip.appendChild(tipWhen); tip.appendChild(tipVal); host.appendChild(tip);
+    var maxV = Math.max.apply(null, pts.map(function (p) { return p.v; }).concat([0]));
+    var yMax = maxV > 0 ? maxV * 1.12 : 1, y0 = opts.y0 || 0;   // y0: where the chart's floor sits (0 unless given)
+    var idx = -1, geo = null, cross = null, hot = null;
+    function jit(i, k) { var s = Math.sin((i + 1) * 12.9898 + (opts.seed + k) * 78.233) * 43758.5453; return s - Math.floor(s); }
+    function f(n) { return n.toFixed(1); }
+    function draw() {
+      var W = Math.max(120, host.clientWidth), H = host.clientHeight || 120;
+      var top = 10, bot = 1, ih = H - top - bot, span = Math.max(1, opts.x1 - opts.x0);
+      function x(t) { return Math.max(0, Math.min(1, (t - opts.x0) / span)) * W; }
+      function y(v) { return top + (1 - (v - y0) / Math.max(1e-9, yMax - y0)) * ih; }
+      geo = { W: W, H: H, x: x, y: y };
+      var s = ['<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true" focusable="false">'];
+      s.push('<line class="t-base" x1="0" x2="' + W + '" y1="' + f(H - .5) + '" y2="' + f(H - .5) + '"></line>');
+      s.push('<line class="t-cross" x1="0" x2="0" y1="0" y2="' + H + '" visibility="hidden"></line>');
+      if (opts.fromZero && pts.length) s.push('<path class="t-assume" d="M' + f(x(opts.x0)) + "," + f(y(0)) + " L" + f(x(pts[0].t)) + "," + f(y(pts[0].v)) + '"></path>');
+      if (pts.length > 1) {
+        var ghost = pts.map(function (p, i) { return (i ? "L" : "M") + f(x(p.t) + .5 + jit(i, 1) * .7) + "," + f(y(p.v) + 1 + jit(i, 2) * .6); }).join(" ");
+        var line = pts.map(function (p, i) { return (i ? "L" : "M") + f(x(p.t)) + "," + f(y(p.v)); }).join(" ");
+        s.push('<path class="t-ghost" d="' + ghost + '"></path>');
+        s.push('<path class="t-line" d="' + line + '"></path>');
+      }
+      var dense = pts.length > 1 && W / pts.length < 6;
+      pts.forEach(function (p, i) {
+        if (dense && i !== pts.length - 1) return;
+        s.push('<circle class="t-dot" cx="' + f(x(p.t)) + '" cy="' + f(y(p.v)) + '" r="' + (i === pts.length - 1 ? 3 : 2.5) + '"></circle>');
+      });
+      s.push('<g class="t-hot" visibility="hidden"><circle class="t-ring" r="9"></circle><circle class="t-dot" r="5.5"></circle></g>');
+      s.push("</svg>");
+      plot.innerHTML = s.join("");
+      cross = plot.querySelector(".t-cross"); hot = plot.querySelector(".t-hot");
+      if (idx >= 0) show(idx);
+    }
+    function show(i) {
+      if (!pts.length || !geo) return;
+      idx = Math.max(0, Math.min(pts.length - 1, i));
+      var p = pts[idx], cx = geo.x(p.t), cy = geo.y(p.v);
+      cross.setAttribute("x1", f(cx)); cross.setAttribute("x2", f(cx)); cross.setAttribute("visibility", "visible");
+      hot.setAttribute("transform", "translate(" + f(cx) + "," + f(cy) + ")"); hot.setAttribute("visibility", "visible");
+      tipWhen.textContent = fmtWhen(p.t); tipVal.textContent = opts.fmt(p.v);
+      tip.hidden = false;
+      var tw = tip.offsetWidth, left;
+      if (cx - 12 - tw >= 0) left = cx - 12 - tw;
+      else if (cx + 12 + tw <= geo.W) left = cx + 12;
+      else left = Math.max(0, Math.min(geo.W - tw, cx - tw / 2));
+      tip.style.left = left + "px";
+    }
+    function hide() {
+      idx = -1; tip.hidden = true;
+      if (cross) cross.setAttribute("visibility", "hidden");
+      if (hot) hot.setAttribute("visibility", "hidden");
+    }
+    function nearest(clientX) {
+      var r = host.getBoundingClientRect(), px = (clientX - r.left) * (geo.W / r.width), best = 0, bd = Infinity;
+      pts.forEach(function (p, i) { var d = Math.abs(geo.x(p.t) - px); if (d <= bd) { bd = d; best = i; } });
+      return best;
+    }
+    host.addEventListener("pointermove", function (e) { if (geo && pts.length) show(nearest(e.clientX)); });
+    host.addEventListener("pointerdown", function (e) { if (geo && pts.length) show(nearest(e.clientX)); });
+    host.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && document.activeElement !== host) hide(); });
+    host.addEventListener("focus", function () { show(idx >= 0 ? idx : pts.length - 1); });
+    host.addEventListener("blur", hide);
+    host.addEventListener("keydown", function (e) {
+      var k = e.key, n = pts.length;
+      if (!n) return;
+      if (k === "ArrowLeft" || k === "ArrowDown") show((idx < 0 ? n : idx) - 1);
+      else if (k === "ArrowRight" || k === "ArrowUp") show((idx < 0 ? n - 2 : idx) + 1);
+      else if (k === "Home") show(0);
+      else if (k === "End") show(n - 1);
+      else if (k === "Escape") hide();
+      else return;
+      e.preventDefault();
+    });
+    draw();
+    var api = { host: host, draw: draw, hide: hide };
+    charts.push(api);
+    return api;
+  }
+  document.addEventListener("pointerdown", function (e) { charts.forEach(function (c) { if (!c.host.contains(e.target)) c.hide(); }); });
+  var rz = 0;
+  window.addEventListener("resize", function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(function () { charts.forEach(function (c) { c.draw(); }); }); });
+
+  var pHist = getJSON("data/history.json").catch(function () { return {}; });
+  pHist.then(function (H) { navH = H; setStatus(); });
+
+  Promise.all([getJSON("data/stats.json"), pHist]).then(function (res) {
+    var S = res[0], H = res[1], DAY = 864e5;
+    navS = S; setStatus();
+    var C = H.character || {};
+    var snaps = (S.snaps || []).slice().sort(function (a, b) { return a.t - b.t; });
+    var at60 = snaps.filter(function (s) { return s.level >= 60; });
+    var looks = H.looks || [];
+    if (looks.length && looks[looks.length - 1].img) $("mini").src = looks[looks.length - 1].img;
+    var who = $("who"); who.textContent = "";
+    who.appendChild(document.createTextNode((C.name || "Bonita Bluehair") + " · "));
+    var cls = [C.spec, C.className].filter(Boolean).join(" ");
+    if (!at60.length) {
+      who.appendChild(document.createTextNode([C.race, cls].filter(Boolean).join(" · ") + " · WoW: Forever"));
+      $("asof").textContent = "";
+      $("not-yet").hidden = false;
+      ["sec-since", "sec-raids", "sec-boss", "sec-ach", "sec-kit"].forEach(function (id) { $(id).hidden = true; });
+      return;
+    }
+    var ding = at60[0], last = at60[at60.length - 1], now = Date.now();
+    var days = Math.max(1, (last.t - ding.t) / DAY), xEnd = Math.max(now, last.t);
+    function plural(n, one, many) { return nf.format(n) + " " + (n === 1 ? one : many); }
+    who.appendChild(el("b", null, "Level 60"));
+    who.appendChild(document.createTextNode(" · " + [C.race, cls].filter(Boolean).join(" · ") + " · WoW: Forever"));
+    var asof = $("asof"); asof.textContent = "";
+    asof.appendChild(el("span", null, "Hit 60 " + fmtDay(ding.t)));
+    asof.appendChild(el("span", null, plural(Math.floor((now - ding.t) / DAY), "day", "days") + " at 60"));
+    asof.appendChild(el("span", null, "Last seen " + fmtWhen(last.t)));
+    asof.appendChild(el("span", null, "Armory read " + (S.checkedAt ? fmtWhen(Date.parse(S.checkedAt)) : "unknown") + (H.paused ? " · paused" : "")));
+
+    // The latest record by stat id, and the dungeon bosses.
+    var rec = {}, bossIds = [];
+    (S.record && S.record.categories || []).forEach(function walk(c) {
+      (c.stats || []).forEach(function (s) { rec[s.id] = s; });
+      (c.sub || []).forEach(function (sub) {
+        if (/boss kills/i.test(sub.name)) (sub.stats || []).forEach(function (s) { bossIds.push(String(s.id)); });
+        walk(sub);
+      });
+    });
+    function val(snap, id) { var v = snap.s && snap.s[String(id)]; return typeof v === "number" ? v : 0; }
+    function bossSum(snap) { return bossIds.reduce(function (a, id) { return a + val(snap, id); }, 0); }
+    function stat(id) { return function (s) { return val(s, id); }; }
+
+    // Cards: item level as it stands, everything else as what he has added since his first logout at 60.
+    var CARDS = [
+      { k: "Item level", level: true },
+      { k: "Raids entered", get: stat(933), one: "raid", many: "raids" },
+      { k: "Deaths in raids", get: stat(917), one: "death", many: "deaths" },
+      { k: "Dungeons entered", get: stat(932), one: "dungeon", many: "dungeons" },
+      { k: "Dungeon boss kills", get: bossSum, one: "boss kill", many: "boss kills" },
+      { k: "Kills", get: stat(1197), one: "kill", many: "kills" },
+      { k: "Quests completed", get: stat(98), one: "quest", many: "quests" },
+      { k: "Deaths", get: stat(60), one: "death", many: "deaths" }
+    ];
+    var armoryAt = "Armory · " + fmtWhen(last.t);
+    CARDS.forEach(function (cd, ci) {
+      var pts, big, sub, foot, fmt, y0 = 0, aria;
+      if (cd.level) {
+        var withLevel = at60.filter(function (s) { return typeof s.ilvl === "number"; });
+        if (!withLevel.length) return;
+        pts = withLevel.map(function (s) { return { t: s.t, v: s.ilvl }; });
+        var lo = Math.min.apply(null, pts.map(function (p) { return p.v; })), hi = Math.max.apply(null, pts.map(function (p) { return p.v; }));
+        var cur = pts[pts.length - 1].v, start = pts[0].v;
+        big = nf.format(cur); sub = (cur === start ? "The same as" : signed(cur - start) + " since") + " the day he hit 60 (" + start + ")";
+        foot = lo === hi ? "Steady at " + lo + " so far" : "Between " + lo + " and " + hi + " at 60. It moves both ways as he swaps gear.";
+        fmt = function (v) { return "Item level " + nf.format(v); };
+        y0 = Math.max(0, lo - Math.max(3, (hi - lo)));
+        aria = "Item level at each logout since he hit 60: " + cur + " now, between " + lo + " and " + hi + ".";
+      } else {
+        var base = cd.get(ding), total = cd.get(last), gain = total - base;
+        pts = at60.map(function (s) { return { t: s.t, v: Math.max(0, cd.get(s) - base) }; });
+        big = "+" + nf.format(gain); sub = nf.format(total) + " in total";
+        var rate = gain / days;
+        foot = gain ? (rate >= 10 ? nf.format(Math.round(rate)) : rate.toFixed(1)) + " a day at 60" : "None yet at 60";
+        fmt = function (v) { return "+" + plural(v, cd.one, cd.many); };
+        aria = cd.k + " since he hit 60: " + plural(gain, cd.one, cd.many) + " added, " + nf.format(total) + " in total.";
+      }
+      var card = el("article", "card paper ledger"), hid = "a60-" + ci;
+      card.setAttribute("aria-labelledby", hid);
+      var head = el("div", "card-head lbl"), h3 = el("h3", null, cd.k); h3.id = hid;
+      head.appendChild(h3); head.appendChild(el("span", null, armoryAt));
+      card.appendChild(head);
+      var fig = el("div", "card-fig");
+      fig.appendChild(el("span", "v" + (cd.level ? "" : " gain"), big));
+      fig.appendChild(el("span", "d", sub));
+      card.appendChild(fig);
+      var ch = el("div", "chart"); ch.tabIndex = 0; ch.setAttribute("role", "img");
+      ch.setAttribute("aria-label", aria + " Arrow keys step through readings.");
+      card.appendChild(ch);
+      var ax = el("div", "axis lbl"); ax.setAttribute("aria-hidden", "true");
+      ax.appendChild(el("span", null, fmtDay(ding.t) + " · hit 60")); ax.appendChild(el("span", null, "Now"));
+      card.appendChild(ax);
+      card.appendChild(el("div", "card-foot lbl", foot));
+      $("cards").appendChild(card);
+      trend(ch, pts, { x0: ding.t, x1: xEnd, fromZero: false, fmt: fmt, seed: ci, y0: y0 });
+    });
+
+    // Raids: what Blizzard counts.
+    var raids = val(last, 933), raidsAt60 = raids - val(ding, 933), rDeaths = val(last, 917), rDeathsAt60 = rDeaths - val(ding, 917);
+    var facts = $("raid-facts");
+    function fact(parts) {
+      var p = el("p");
+      parts.forEach(function (x) { p.appendChild(typeof x === "string" ? document.createTextNode(x) : el("span", "n", x[0])); });
+      facts.appendChild(p);
+    }
+    if (!raids) fact(["He hasn't set foot in a raid yet."]);
+    else {
+      fact(["He has entered ", [plural(raids, "raid", "raids")], raidsAt60 !== raids ? ", " : ".", raidsAt60 !== raids ? [nf.format(raidsAt60)] : "", raidsAt60 !== raids ? " of them since he hit 60." : ""]);
+      fact(["He has died ", [plural(rDeaths, "time", "times")], " inside them", rDeathsAt60 !== rDeaths ? ", " : ".", rDeathsAt60 !== rDeaths ? [nf.format(rDeathsAt60)] : "", rDeathsAt60 !== rDeaths ? " of those at 60." : ""]);
+      fact(["That is ", [(rDeaths / raids).toFixed(1)], " deaths per raid."]);
+    }
+
+    // Dungeon bosses: total kills per boss, split into before and at 60.
+    var bosses = bossIds.map(function (id) {
+      var s = rec[id] || {}, m = /^(.*?)\s+kills?\s*(?:\((.*)\))?$/i.exec(s.name || "");
+      var total = val(last, id) || (typeof s.value === "number" ? s.value : 0);
+      return { name: m ? m[1] : (s.name || "Unknown"), where: m && m[2] ? m[2] : "", total: total, at60: Math.max(0, total - val(ding, id)) };
+    }).filter(function (b) { return b.total > 0; }).sort(function (a, b) { return b.at60 - a.at60 || b.total - a.total || a.name.localeCompare(b.name); });
+    var maxKills = Math.max.apply(null, bosses.map(function (b) { return b.total; }).concat([1]));
+    var killsAt60 = bosses.reduce(function (a, b) { return a + b.at60; }, 0), bossesAt60 = bosses.filter(function (b) { return b.at60 > 0; }).length;
+    $("boss-lede").textContent = bosses.length
+      ? plural(bosses.length, "final boss", "final bosses") + " on record, " + plural(bossesAt60, "of them", "of them") + " killed at 60 (" + plural(killsAt60, "kill", "kills") + "). Most killed at 60 first."
+      : "No dungeon boss kills on record yet.";
+    bosses.forEach(function (b) {
+      var li = el("li", "bossrow"), nm = el("span", "nm", b.name);
+      if (b.where) nm.appendChild(el("small", null, b.where));
+      li.appendChild(nm);
+      var ct = el("span", "ct");
+      ct.appendChild(document.createTextNode(nf.format(b.total)));
+      if (b.at60) { ct.appendChild(document.createTextNode(" · ")); ct.appendChild(el("em", null, "+" + nf.format(b.at60) + " at 60")); }
+      li.appendChild(ct);
+      var bar = el("span", "kb"); bar.setAttribute("aria-hidden", "true");
+      var before = b.total - b.at60;
+      if (before) { var o = el("span", "old"); o.style.width = (before / maxKills * 100).toFixed(2) + "%"; bar.appendChild(o); }
+      if (b.at60) { var n = el("span", "new"); n.style.width = (b.at60 / maxKills * 100).toFixed(2) + "%"; bar.appendChild(n); }
+      li.appendChild(bar);
+      $("bosses").appendChild(li);
+    });
+    if (!bosses.length) $("sec-boss").querySelector(".key").hidden = true;
+
+    // Achievements, newest first, with the ones earned at 60 flagged.
+    var ach = (S.achievements && S.achievements.list || []).slice().sort(function (a, b) { return b.t - a.t; });
+    if (!ach.length) $("sec-ach").hidden = true;
+    else {
+      var achAt60 = ach.filter(function (a) { return a.t >= ding.t; }).length;
+      $("ach-lede").textContent = plural(ach.length, "achievement", "achievements") + " earned, " + nf.format(achAt60) + " since he hit 60. Newest first.";
+      ach.forEach(function (a) {
+        var li = el("li");
+        li.appendChild(el("span", "when", fmtDay(a.t)));
+        li.appendChild(el("span", null, a.name));
+        if (a.t >= ding.t) li.appendChild(el("span", "tag", "At 60")); else li.appendChild(el("span"));
+        $("ach").appendChild(li);
+      });
+    }
+
+    // The kit: what he logged out in, best pieces first.
+    var look = looks.length ? looks[looks.length - 1] : null, gear = look ? (look.gear || []).slice() : [];
+    if (!gear.length) $("sec-kit").hidden = true;
+    else {
+      gear.sort(function (a, b) { return (b.ilvl || 0) - (a.ilvl || 0); });
+      $("kit-lede").textContent = "His gear at his " + fmtWhen(look.t) + " logout" + (look.itemLevel != null ? ", item level " + look.itemLevel : "") + ". Best pieces first.";
+      gear.forEach(function (g) {
+        var li = el("li");
+        li.appendChild(el("span", "slot", g.slot || ""));
+        li.appendChild(el("span", "q-" + (g.quality || "common"), g.name || "Unknown"));
+        li.appendChild(el("span", "il", g.ilvl != null ? "ilvl " + g.ilvl : ""));
+        $("kit").appendChild(li);
+      });
+    }
+    var srcEl = $("source");
+    srcEl.textContent = "Blizzard's official character data for WoW: Forever, checked about once an hour. Everything here refreshes when he logs out. Last logout: " + fmtWhen(last.t) + ". Last checked: " + (S.checkedAt ? fmtWhen(Date.parse(S.checkedAt)) : "unknown") + ".";
+  }).catch(function (e) {
+    console.error(e);
+    $("load-error").hidden = false;
+    $("asof").textContent = "";
+  });
+})();
+</script>
+<script>
+// Sky: the header follows the viewer's local time of day. The sun's height comes from the date and the clock
+// (latitude 40°N, solar noon at 12:00 local), and the sky blends between night, blue hour, dawn/dusk,
+// golden hour and day. The moon sets and the sun rises in the same corner, so neither crosses the text;
+// how far they travel is set per page in CSS (--rise-dist, --set-dist). On localhost, ?sky=HH:MM previews a time.
+(function () {
+  "use strict";
+  var host = document.querySelector("[data-sky-host]");
+  if (!host) return;
+  var SKY = [ // [sun altitude in degrees, top, middle, horizon, horizon glow (r,g,b,a)]
+    [-18, "#17243f", "#111b33", "#0a0f1e", [240, 140, 90, 0]],
+    [-9, "#1a2550", "#262c5e", "#352f62", [170, 100, 150, .22]],
+    [-3, "#22306a", "#4a3f7c", "#a56a80", [240, 140, 100, .45]],
+    [3, "#2a4581", "#5f5f94", "#e09068", [255, 170, 100, .5]],
+    [14, "#163d6e", "#22508c", "#4f86bf", [255, 225, 180, .16]],
+    [40, "#13386a", "#1f4c87", "#4a80bb", [255, 225, 180, 0]]
+  ];
+  function rgb(hx) { return [parseInt(hx.slice(1, 3), 16), parseInt(hx.slice(3, 5), 16), parseInt(hx.slice(5, 7), 16)]; }
+  function mix(a, b, t) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }); }
+  function css(c) { return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")"; }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  var override = null;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    var m = /[?&]sky=(\d{1,2}):(\d{2})/.exec(location.search);
+    if (m) override = [+m[1], +m[2]];
+  }
+  function sunAltitude(d) {
+    var lat = 40 * Math.PI / 180, n = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+    var decl = -23.44 * Math.PI / 180 * Math.cos(2 * Math.PI / 365 * (n + 10));
+    var ha = (d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600 - 12) * 15 * Math.PI / 180;
+    return Math.asin(Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha)) * 180 / Math.PI;
+  }
+  function paint() {
+    var d = new Date();
+    if (override) d.setHours(override[0], override[1], 0, 0);
+    var alt = sunAltitude(d), i = 0;
+    while (i < SKY.length - 2 && alt > SKY[i + 1][0]) i++;
+    var a = SKY[i], b = SKY[i + 1], t = clamp((alt - a[0]) / (b[0] - a[0]), 0, 1), s = host.style;
+    s.setProperty("--sky-top", css(mix(rgb(a[1]), rgb(b[1]), t)));
+    s.setProperty("--sky-mid", css(mix(rgb(a[2]), rgb(b[2]), t)));
+    s.setProperty("--sky-low", css(mix(rgb(a[3]), rgb(b[3]), t)));
+    var g = a[4].map(function (v, k) { return v + (b[4][k] - v) * t; });
+    s.setProperty("--sky-glow", "rgba(" + Math.round(g[0]) + "," + Math.round(g[1]) + "," + Math.round(g[2]) + "," + g[3].toFixed(3) + ")");
+    // Lighter labels and a soft shadow once the sky brightens, so the text keeps its contrast.
+    var light = clamp((alt + 8) / 16, 0, 1);
+    s.setProperty("--hero-ink2", css(mix(rgb("#97a3c2"), rgb("#d6deef"), light)));
+    s.setProperty("--hero-holly", css(mix(rgb("#ec5f55"), rgb("#ff9a92"), light)));
+    s.setProperty("--hero-shadow", (0.55 * light).toFixed(2));
+    // The moon sinks and fades through the blue hour; the sun climbs out of the horizon, warm while it's low.
+    // They share one spot, so they hand off: the moon is gone (and fully sunk) once the sun is 4° below the
+    // horizon, and the sun only starts to show at 3° below. The two discs are never on screen together.
+    s.setProperty("--moon-o", clamp((-4 - alt) / 8, 0, 1).toFixed(3));
+    s.setProperty("--moon-set", clamp((alt + 12) / 8, 0, 1).toFixed(3));
+    s.setProperty("--sun-o", clamp((alt + 3) / 6, 0, 1).toFixed(3));
+    s.setProperty("--sun-rise", (1 - clamp((alt + 2) / 22, 0, 1)).toFixed(3));
+    s.setProperty("--sun-edge", css(mix(rgb("#ff9d5c"), rgb("#ffe7a6"), clamp(alt / 20, 0, 1))));
+    host.setAttribute("data-sky", alt < -9 ? "night" : alt < 3 ? "twilight" : "day");
+  }
+  paint();
+  setInterval(paint, 30000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+})();
+</script>
+</body>
+</html>

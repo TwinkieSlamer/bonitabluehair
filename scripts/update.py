@@ -17,7 +17,8 @@ What it does:
     later than it updates the gear, so a gear change is saved right away with
     its last picture, and the picture is swapped in when the render catches up.
     Its picture server sometimes hands back an older picture; that is ignored
-  * saves his professions, reputations and record (kills, quests, deaths...)
+  * saves his professions, reputations, record (kills, quests, deaths...) and
+    the achievements he has earned, with their dates
   * keeps the last known professions, reputations and record stats when a
     reply comes back without them
   * writes everything to data/history.json and data/stats.json, which the pages read
@@ -501,6 +502,20 @@ def to_record(reply):
     return {"categories": [cat(c, True) for c in cats]} if cats else None
 
 
+def to_achievements(reply):
+    """The achievements he has earned, oldest first: {"total": n, "list": [{"id", "name", "t"}]}. None if unreadable.
+    Blizzard's reply also lists ones in progress (no completed_timestamp); those are left out."""
+    if not isinstance(reply, dict) or not isinstance(reply.get("achievements"), list):
+        return None
+    done = []
+    for a in reply["achievements"]:
+        t, info = a.get("completed_timestamp"), a.get("achievement") or {}
+        if isinstance(t, (int, float)) and info.get("name"):
+            done.append({"id": info.get("id") or a.get("id"), "name": info["name"], "t": int(t)})
+    done.sort(key=lambda a: (a["t"], str(a["name"])))
+    return {"total": len(done), "list": done}
+
+
 def read_character():
     """Everything the tracker uses, read from Blizzard's API and laid out the way the rest of this script has always
     worked with it, so the saved data keeps its shape. Only the summary (level and last logout) is essential; a
@@ -533,6 +548,7 @@ def read_character():
     api["professions"] = to_professions(optional("his professions", CHARACTER + "/professions"))
     api["reputations"] = to_reputations(optional("his reputations", CHARACTER + "/reputations"))
     api["record"] = to_record(optional("his record", CHARACTER + "/achievements/statistics"))
+    api["achievements"] = to_achievements(optional("his achievements", CHARACTER + "/achievements"))
     return api
 
 
@@ -728,6 +744,13 @@ def update_stats(api, ts, level, checked_at, kept):
         else:
             stats[key] = []
     stats["honorableKills"] = api.get("honorableKills", stats.get("honorableKills"))
+    # Achievements (for the After 60 page). A reply without them, or with fewer than are saved, keeps the saved list:
+    # an earned achievement doesn't go away.
+    got, have = api.get("achievements"), stats.get("achievements")
+    if got and (not have or got["total"] >= have.get("total", 0)):
+        stats["achievements"] = got
+    elif have and "achievements" not in kept:
+        kept.append("achievements")
     stats["checkedAt"] = checked_at
     snaps = stats.setdefault("snaps", [])
     now = {

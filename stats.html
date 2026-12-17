@@ -119,15 +119,17 @@ h2 { font-size: var(--size-section); line-height: 1.05; }
   opacity: var(--sun-o, 0); transform: translateY(calc(var(--sun-rise, 1) * var(--rise-dist, 70px))); }
 #snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .topnav { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 12px 16px 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-.tabs { display: flex; gap: 2px; }
-.tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 9px; border: 1px solid transparent; border-radius: 6px 6px 0 0; color: #97a3c2; text-decoration: none; font: 500 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.tabs { display: flex; gap: 2px; flex: none; }
+.tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 7px; border: 1px solid transparent; border-radius: 6px 6px 0 0; color: #97a3c2; text-decoration: none; font: 500 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .tab:hover { color: #eef1f8; }
 .tab[aria-current="page"] { border-color: #24314f; border-bottom-color: transparent; background: rgba(16, 24, 44, .85); color: #eef1f8; }
 .tab:focus-visible { outline: 2px solid var(--tide); outline-offset: -2px; }
-.navstatus { display: flex; align-items: center; gap: 7px; padding-bottom: 15px; font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: #ec5f55; }
+.navstatus { display: flex; align-items: center; gap: 7px; padding-bottom: 15px; font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; color: #ec5f55; }
 .navstatus::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .navstatus.is-gold { color: #f2c96b; }
 .navstatus .long, .tab .long { display: none; }
+/* Small phones: four tabs and the status label share one row, so the gaps close up a little. */
+@media (max-width: 420px) { .topnav { gap: 6px; } .navstatus { gap: 5px; letter-spacing: .06em; } }
 
 .hero { position: relative; z-index: 1; display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-areas: "title title" "mini text"; gap: 18px 16px; align-items: end; padding-top: 18px; padding-bottom: 28px; }
 .hero-title { grid-area: title; display: grid; gap: 6px; min-width: 0; }
@@ -292,6 +294,7 @@ footer { border-top: 1px solid var(--rule); }
       <a class="tab" href="./"><span class="long">The race</span><span class="short">Race</span></a>
       <a class="tab" href="stats.html" aria-current="page"><span class="long">The record</span><span class="short">Record</span></a>
       <a class="tab" href="hourglass.html"><span class="long">The hourglass</span><span class="short">Hourglass</span></a>
+      <a class="tab" href="after60.html"><span class="long">After 60</span><span class="short">60+</span></a>
     </div>
     <span class="navstatus" id="navstatus"><span class="long">Deadline · Dec 25 · 12:00 AM ET</span><span class="short">Dec 25</span></span>
   </nav>
@@ -403,8 +406,8 @@ footer { border-top: 1px solid var(--rule); }
       .filter(function (s) { return s && typeof s.t === "number" && s.level >= 60; })
       .sort(function (a, b) { return a.t - b.t; });
     ns.classList.toggle("is-gold", at60.length > 0);
-    if (at60.length) { longEl.textContent = "Bet settled · " + fmtDay(at60[0].t); shortEl.textContent = "Bet settled"; }
-    else if (Date.now() >= deadline) { longEl.textContent = "Bet settled · " + etDate(deadline); shortEl.textContent = "Bet settled"; }
+    if (at60.length) { longEl.textContent = "Bet settled · " + fmtDay(at60[0].t); shortEl.textContent = "Settled"; }
+    else if (Date.now() >= deadline) { longEl.textContent = "Bet settled · " + etDate(deadline); shortEl.textContent = "Settled"; }
     else { longEl.textContent = "Deadline · " + etDate(deadline) + " · " + etTime(deadline) + " ET"; shortEl.textContent = etDate(deadline); }
   }
   setStatus();
