@@ -30,7 +30,9 @@ CHAR_ID = 1255157  # from his picture's address: render.worldofwarcraft.com/fore
 GUILD = "borazzo-bay-pirates"
 FOREVER, KNOWN, BOGUS = "forever", "classicann", "doesnotexist"
 SUB = ["status", "equipment", "character-media", "statistics", "achievements/statistics", "professions",
-       "reputations", "specializations", "pvp-summary"]
+       "reputations", "specializations", "pvp-summary",
+       # Raid and dungeon progress, to see what Blizzard records at level 60 (looked at Dec 17, 2026).
+       "encounters/raids", "encounters/dungeons", "achievements"]
 results = []
 DUMP = None  # with --dump DIR, the full replies about him are also written there as JSON (the workflow uploads them)
 
