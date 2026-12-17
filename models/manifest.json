@@ -31,6 +31,7 @@
       "bytes": 506528,
       "exportedAt": "2026-12-17T15:35:00-05:00",
       "gearAsOf": "2026-12-17",
+      "fieldOfView": "35deg",
       "gear": [
         "Crimson Felt Hat",
         "Wildheart Spaulders",
@@ -46,7 +47,7 @@
         "Lorespinner",
         "Milli's Lexicon"
       ],
-      "source": "Same export and appearance as the main entry, with the gear from his Dec 17 15:12 Eastern logout: the set he heals raids in (wide-brimmed Crimson Felt Hat, Wildheart Spaulders, Robes of the Exalted, the Lorespinner dagger and Milli's Lexicon in the off hand). Cape texture cape_cloth_b_01black (file 137275). The book's glow piece is dropped by fix-attach.mjs because wow.export doesn't export that effect. Guild crest painted on the same way."
+      "source": "Same export and appearance as the main entry, with the gear from his Dec 17 15:12 Eastern logout: the set he heals raids in (wide-brimmed Crimson Felt Hat, Wildheart Spaulders, Robes of the Exalted, the Lorespinner dagger and Milli's Lexicon in the off hand). Cape texture cape_cloth_b_01black (file 137275). The book's glow piece is dropped by fix-attach.mjs because wow.export doesn't export that effect. Guild crest painted on the same way. Field of view 35deg for this one: the wide hat and the Wildheart shoulder pads make its box 2.77 m tall, and at the main entry's 28.5deg the viewer cut his head off at the chin."
     }
   ]
 }
