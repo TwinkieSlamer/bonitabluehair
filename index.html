@@ -2135,6 +2135,8 @@ async function load3D() {
     "max-camera-orbit": "auto " + CONFIG.phi + " auto",
     "camera-target": manifest.cameraTarget || "auto auto auto",
     "field-of-view": manifest.fieldOfView || "auto",
+    // The viewer's own ceiling ("auto") came out near 30deg here, which silently capped a wider manifest value.
+    "max-field-of-view": manifest.fieldOfView || "auto",
     orientation: manifest.orientation || "0deg 0deg 0deg",
     "environment-image": "neutral",
     "tone-mapping": "neutral",
