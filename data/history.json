@@ -377,6 +377,10 @@
   {
    "t": 1797538342000,
    "level": 60
+  },
+  {
+   "t": 1797578673000,
+   "level": 60
   }
  ],
  "looks": [
@@ -5161,10 +5165,10 @@
   "ruleset": "Normal",
   "race": "Night Elf",
   "className": "Druid",
-  "spec": "Feral Combat",
+  "spec": "Restoration",
   "faction": "Alliance",
   "itemLevel": 60,
-  "lastLoginTs": 1797538342000,
+  "lastLoginTs": 1797578673000,
   "xp": 0,
   "professions": [
    {
@@ -5187,7 +5191,7 @@
    },
    {
     "name": "Cooking",
-    "skill": 285,
+    "skill": 290,
     "max": 300,
     "primary": false
    },
@@ -5200,5 +5204,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-18T07:08:59Z"
+ "checkedAt": "2026-12-18T08:08:11Z"
 }
