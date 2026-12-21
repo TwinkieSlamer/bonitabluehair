@@ -393,6 +393,10 @@
   {
    "t": 1797813493000,
    "level": 60
+  },
+  {
+   "t": 1797828331000,
+   "level": 60
   }
  ],
  "looks": [
@@ -5558,7 +5562,7 @@
   "spec": "Restoration",
   "faction": "Alliance",
   "itemLevel": 60,
-  "lastLoginTs": 1797813493000,
+  "lastLoginTs": 1797828331000,
   "xp": 0,
   "professions": [
    {
@@ -5569,7 +5573,7 @@
    },
    {
     "name": "Alchemy",
-    "skill": 296,
+    "skill": 300,
     "max": 300,
     "primary": true
    },
@@ -5594,5 +5598,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-21T04:08:27Z"
+ "checkedAt": "2026-12-21T05:08:07Z"
 }
