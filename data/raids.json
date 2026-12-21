@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T01:08:09Z",
+ "checkedAt": "2026-12-21T02:08:07Z",
  "page": "https://forever.warcraftlogs.com/character/us/normal/bonita%20bluehair",
  "logs": "https://forever.warcraftlogs.com/reports/",
  "zones": [
@@ -711,6 +711,16 @@
    },
    "pulls": [],
    "final": true
+  },
+  {
+   "v": 1,
+   "code": "KTPLgZDvMBbX7Cj3",
+   "title": "12-20-26 Barrow Deeps",
+   "start": 1797818035694,
+   "end": 1797818796841,
+   "zone": null,
+   "pulls": [],
+   "final": false
   }
  ]
 }
