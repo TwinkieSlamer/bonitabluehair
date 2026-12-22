@@ -16,8 +16,11 @@ What it saves:
   * his rankings on each boss, as healer and as damage dealer
   * every log he appears in: the raid-boss pulls he was part of (kill or wipe, how long, how far the boss got), and
     his own numbers across them (healing, damage, deaths, top heals, percentile on each kill)
+  * the dungeon runs in those logs: cleared or not, how long, his damage and healing with his share of the group's,
+    deaths and top abilities
 
-Only his own numbers are kept: other players in a log are not saved. A log that finished more than 12 hours ago is
+Only his own numbers are kept: other players in a log are not saved (his share of the group's damage or healing is
+worked out here and only the percentage is saved). A log that finished more than 12 hours ago is
 read once and kept. This script never fails the hourly run: on any problem it says so and leaves the file as it was.
 """
 import argparse
@@ -38,8 +41,10 @@ TOKEN_URL = "https://www.warcraftlogs.com/oauth/token"
 HOST = "https://forever.warcraftlogs.com"
 NAME, SERVER, REGION = "Bonita Bluehair", "normal", "us"
 PAGE = f"{HOST}/character/{REGION}/{SERVER}/{NAME.lower().replace(' ', '%20')}"
-VERSION = 1          # raise to re-read every saved log after a change to what is kept
+VERSION = 2          # raise to re-read every saved log after a change to what is kept
 SETTLED_AFTER = 12   # hours after a log's end before it is taken as final
+LOOSE_FIGHTS, LOOSE_MINUTES = 5, 10   # the least a dungeon visit without a timed run needs to count as one
+LOOSE_GAP = 30       # minutes without a fight that split two such visits
 DUMP = None
 
 
@@ -126,22 +131,95 @@ def his_parse(rank, metric):
     return None
 
 
-def read_report(tok, meta, raid_bosses):
-    """One log: the raid-boss pulls he was in and his numbers across them."""
+def find_runs(fights, me, dungeons):
+    """The dungeon runs he was in, as (dungeon id, name, fights, timed).
+
+    A full run is one entry covering the whole dungeon, with a cleared flag. When the log missed the start there is
+    no such entry, only separate fights, so those are gathered by the dungeon they happened in. A few stray fights
+    just before or after a timed run are not a run."""
+    ids = {name.lower(): i for i, name in dungeons.items()}
+    runs, loose = [], []
+
+    def close():
+        if len(loose) >= LOOSE_FIGHTS and loose[-1]["endTime"] - loose[0]["startTime"] >= LOOSE_MINUTES * 60000:
+            name = loose[0]["gameZone"]["name"]
+            runs.append((ids[name.lower()], name, list(loose), False))
+        loose.clear()
+
+    for f in sorted(fights, key=lambda f: f.get("startTime") or 0):
+        if me not in (f.get("friendlyPlayers") or []):
+            continue
+        if f.get("encounterID") in dungeons:
+            close()
+            runs.append((f["encounterID"], dungeons[f["encounterID"]], [f], True))
+            continue
+        where = ((f.get("gameZone") or {}).get("name") or "").lower()
+        if f.get("encounterID") or where not in ids:
+            close()
+            continue
+        if loose and (loose[0]["gameZone"]["name"].lower() != where or f["startTime"] - loose[-1]["endTime"] > LOOSE_GAP * 60000):
+            close()
+        loose.append(f)
+    close()
+    return runs
+
+
+def read_runs(tok, code, start, found):
+    """His numbers in each dungeon run of one log."""
+    parts = []
+    for i, (_, _, fights, _) in enumerate(found):
+        ids = "[" + ",".join(str(int(f["id"])) for f in fights) + "]"
+        parts += [f"r{i}_{key}: table(dataType: {kind}, fightIDs: {ids})"
+                  for key, kind in (("heal", "Healing"), ("dmg", "DamageDone"), ("deaths", "Deaths"))]
+    q = "query($code: String!) { reportData { report(code: $code) { %s } } }" % " ".join(parts)
+    d = ((gql(tok, q, {"code": code}, f"his dungeon runs in log {code}").get("reportData") or {}).get("report")) or {}
+    out, dump = [], []
+    for i, (enc, name, fights, timed) in enumerate(found):
+        first, last = fights[0], fights[-1]
+        run = {"enc": enc, "name": name, "t": start + first["startTime"], "dur": round((last["endTime"] - first["startTime"]) / 1000),
+               "timed": timed, "done": bool(first.get("kill")) if timed else None}
+        for key in ("heal", "dmg"):
+            table = d.get(f"r{i}_{key}")
+            entries = ((table or {}).get("data") or {}).get("entries") or [] if isinstance(table, dict) else []
+            row, everyone = his_row(table), sum(e.get("total") or 0 for e in entries)
+            if not row:
+                continue
+            total = row.get("total") or 0
+            run[key] = {"total": total, "share": round(total / everyone * 100, 1) if everyone else None,
+                        "top": [{"name": a.get("name"), "total": a.get("total") or 0}
+                                for a in sorted(row.get("abilities") or [], key=lambda a: -(a.get("total") or 0))[:3]]}
+            if key == "heal":
+                run[key]["over"] = row.get("overheal") or 0
+            if row.get("icon"):
+                run.setdefault("spec", str(row["icon"]).split("-")[-1])
+            dump.append({"run": i, "kind": key, "his": row, "everyone": everyone, "players": len(entries)})
+        deaths = ((d.get(f"r{i}_deaths") or {}).get("data") or {}).get("entries") if isinstance(d.get(f"r{i}_deaths"), dict) else None
+        if deaths is not None:
+            run["deaths"] = sum(1 for e in deaths if e.get("name") == NAME)
+        out.append(run)
+    save_dump(f"runs-{code}", dump)
+    return out
+
+
+def read_report(tok, meta, raid_bosses, dungeons):
+    """One log: the raid-boss pulls and dungeon runs he was in, and his numbers across them."""
     code = meta["code"]
     base = {"v": VERSION, "code": code, "title": meta.get("title"), "start": meta.get("startTime"), "end": meta.get("endTime"),
             "zone": meta.get("zone"), "pulls": []}
     q = """query($code: String!) { reportData { report(code: $code) {
-      fights { id name encounterID kill startTime endTime size bossPercentage friendlyPlayers }
+      fights { id name encounterID kill startTime endTime size bossPercentage friendlyPlayers gameZone { name } }
       masterData { actors(type: "Player") { id name } } } } }"""
     rep = ((gql(tok, q, {"code": code}, f"log {code}").get("reportData") or {}).get("report")) or {}
     save_dump(f"report-{code}", rep)
     me = next((a.get("id") for a in ((rep.get("masterData") or {}).get("actors")) or [] if a.get("name") == NAME), None)
     fights = [f for f in rep.get("fights") or [] if f.get("encounterID") in raid_bosses
               and (me is None or f.get("friendlyPlayers") is None or me in f["friendlyPlayers"])]
+    start = meta.get("startTime") or 0
+    found = find_runs(rep.get("fights") or [], me, dungeons) if me is not None else []
+    if found:
+        base["runs"] = read_runs(tok, code, start, found)
     if me is None or not fights:
         return base
-    start = meta.get("startTime") or 0
     base["pulls"] = [{"enc": f["encounterID"], "name": f.get("name"), "t": start + (f.get("startTime") or 0),
                       "dur": round(((f.get("endTime") or 0) - (f.get("startTime") or 0)) / 1000), "kill": bool(f.get("kill")),
                       "pct": None if f.get("kill") else f.get("bossPercentage"), "size": f.get("size")} for f in fights]
@@ -207,8 +285,11 @@ def main(argv=None):
             pass
     try:
         tok = token()
-        zones = [z for z in (gql(tok, "{ worldData { zones { id name encounters { id name } } } }", what="the raid list").get("worldData") or {}).get("zones") or []
-                 if z.get("encounters") and "dungeon" not in str(z.get("name")).lower()]
+        listed = [z for z in (gql(tok, "{ worldData { zones { id name encounters { id name } } } }", what="the raid list").get("worldData") or {}).get("zones") or []
+                  if z.get("encounters")]
+        zones = [z for z in listed if "dungeon" not in str(z.get("name")).lower()]
+        dungeons = {e["id"]: e["name"] for z in listed if z not in zones for e in z["encounters"]}
+        save_dump("dungeons", dungeons)
         if not zones:
             raise Skip("Warcraft Logs listed no raids.")
         raid_bosses = {e["id"] for z in zones for e in z["encounters"]}
@@ -229,7 +310,7 @@ def main(argv=None):
             if have and have.get("final") and have.get("end") == meta.get("endTime"):
                 reports.append(have)
                 continue
-            rep = read_report(tok, meta, raid_bosses)
+            rep = read_report(tok, meta, raid_bosses, dungeons)
             rep["final"] = settled
             reports.append(rep)
             read += 1
@@ -250,7 +331,8 @@ def main(argv=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     pulls = sum(len(r["pulls"]) for r in reports)
-    print(f"Raid logs: {len(reports)} logs with him in them, {pulls} raid-boss pulls, {read} read just now."
+    runs = sum(len(r.get("runs") or []) for r in reports)
+    print(f"Raid logs: {len(reports)} logs with him in them, {pulls} raid-boss pulls, {runs} dungeon runs, {read} read just now."
           + ("" if not same else " Nothing new."))
     return 0
 
