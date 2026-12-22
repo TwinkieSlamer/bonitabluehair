@@ -224,6 +224,20 @@ h2 { font-size: var(--size-section); line-height: 1.05; }
 .boss .bn { font: 800 22px/1.1 var(--font-display); }
 .boss .bd { font-size: 14px; color: var(--mist); }
 
+/* The diary: one entry per night he played, newest first, the older ones folded. */
+.diary-panel { padding: 4px 20px 6px 34px; }
+.diary { list-style: none; margin: 0; padding: 0; }
+.diary li { display: grid; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.diary-panel > .diary:last-of-type li:last-child { border-bottom: 0; }
+.diary h3 { font-size: 24px; line-height: 1.15; }
+.diary p { margin: 0; max-width: 68ch; }
+.diary .nums { color: var(--moon); }
+.diary .body { color: var(--mist); }
+.diary .is-60 h3 { color: var(--gold); }
+#diary-more summary { cursor: pointer; padding: 14px 0; color: var(--tide); border-top: 1px solid var(--rule); }
+#diary-more summary:hover { color: var(--moon); }
+#diary-more[open] summary { border-bottom: 1px solid var(--rule); }
+
 /* The death board: three figures, a column per night split by where he died, then causes and revivers as bars.
    The three colors mean the same thing in the columns and in the cause bars. */
 .dboard { --d-dungeon: var(--tide); --d-raid: var(--holly); --d-world: #7180ad; display: grid; gap: 24px; }
@@ -283,6 +297,9 @@ footer { border-top: 1px solid var(--rule); }
 @media (min-width: 600px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .dfigs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .diary li { grid-template-columns: 128px minmax(0, 1fr); column-gap: 24px; }
+  .diary li > .lbl { grid-row: 1 / span 3; padding-top: 7px; }
+  .diary li > :not(.lbl:first-child) { grid-column: 2; }
   .odd { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {
@@ -343,6 +360,18 @@ footer { border-top: 1px solid var(--rule); }
 </header>
 
 <main>
+  <section class="wrap block" id="diary" aria-labelledby="h-diary">
+    <div class="head">
+      <p class="eyebrow">Night by night</p>
+      <h2 id="h-diary">The diary</h2>
+      <p class="lede" id="diary-lede"></p>
+    </div>
+    <div class="paper ledger diary-panel">
+      <ol class="diary" id="diary-new"></ol>
+      <details id="diary-more" hidden><summary></summary><ol class="diary" id="diary-old"></ol></details>
+    </div>
+  </section>
+
   <section class="wrap block" aria-labelledby="h-track">
     <div class="head">
       <p class="eyebrow">Tracker</p>
@@ -615,8 +644,11 @@ footer { border-top: 1px solid var(--rule); }
   var pHist = getJSON("data/history.json").catch(function () { return {}; });
   pHist.then(function (H) { navH = H; setStatus(); });
 
-  Promise.all([getJSON("data/stats.json"), pHist]).then(function (res) {
-    var S = res[0], H = res[1];
+  // The raid logs only add detail to the diary, so the page does without them if they don't load.
+  var pRaids = getJSON("data/raids.json").catch(function () { return {}; });
+
+  Promise.all([getJSON("data/stats.json"), pHist, pRaids]).then(function (res) {
+    var S = res[0], H = res[1], R = res[2] || {};
     navS = S; setStatus();
     var C = H.character || {}, launch = Date.parse(H.launch || "2026-11-04T23:00:00Z");
     var snaps = (S.snaps || []).slice().sort(function (a, b) { return a.t - b.t; });
@@ -653,7 +685,144 @@ footer { border-top: 1px solid var(--rule); }
     function val(snap, id) { var v = snap.s && snap.s[String(id)]; return typeof v === "number" ? v : 0; }
     function bossSum(snap) { return bossIds.reduce(function (a, id) { return a + val(snap, id); }, 0); }
     var gained = Math.max(1, lvl - 1);
+    // A night runs to 6 AM Eastern, so a logout after midnight counts for the evening before.
+    function night(t) { return Date.parse(new Date(t - 6 * 36e5).toLocaleDateString("en-CA", { timeZone: "America/New_York" })); }
+    function nightName(d) { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }); }
+    function gain(a, b, id) { return Math.max(0, val(b, id) - val(a, id)); }
     function units(one, many) { return function (v) { return nf.format(v) + " " + (v === 1 ? one : many); }; }
+
+    // The diary: each night's gains between Armory readings, put into words. Newest first.
+    (function diary() {
+      var SHOWN = 6, WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+      function word(n) { return WORDS[n] || nf.format(n); }
+      function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+      function times(n) { return n === 1 ? "once" : n === 2 ? "twice" : word(n) + " times"; }
+      function count(n, one, many) { return nf.format(n) + "\u00a0" + (n === 1 ? one : many).replace(" ", "\u00a0"); }
+      function join(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+      function some(a, max) { return a.length > max + 1 ? join(a.slice(0, max).concat(word(a.length - max) + " more")) : join(a); }
+
+      // One entry per night: from the reading before its first one to its last one.
+      var list = [], byNight = {};
+      snaps.forEach(function (s, i) {
+        if (!i) return;
+        var k = night(s.t), e = byNight[k];
+        if (!e) list.push(e = byNight[k] = { d: k, a: snaps[i - 1], b: s, prof: {}, gear: [], ach: [], pulls: [] });
+        e.b = s;
+      });
+      // Things with their own time go to the first logout after them.
+      function entryAt(t) {
+        for (var i = 0; i < snaps.length; i++) if (snaps[i].t >= t) return i ? byNight[night(snaps[i].t)] : null;
+        return null;
+      }
+      var worn = {};
+      looks.slice().sort(function (a, b) { return a.t - b.t; }).forEach(function (l, i) {
+        var e = i ? entryAt(l.t) : null;
+        (l.gear || []).forEach(function (g) {
+          if (!g.name || worn[g.name] || g.slot === "Shirt" || g.slot === "Tabard") return;
+          worn[g.name] = true; if (e) e.gear.push(g.name);
+        });
+      });
+      ((S.achievements || {}).list || []).forEach(function (a) { var e = entryAt(a.t); if (e) e.ach.push(a.name); });
+      // Two people can log the same night, so a pull of the same boss within two minutes is the same pull.
+      (R.reports || []).forEach(function (rep) {
+        (rep.pulls || []).forEach(function (q) {
+          var e = entryAt(q.t);
+          if (e && !e.pulls.some(function (o) { return o.enc === q.enc && Math.abs(o.t - q.t) < 12e4; })) e.pulls.push(q);
+        });
+      });
+      function zoneOf(enc) {
+        var z = (R.zones || []).filter(function (z) { return (z.encounters || []).some(function (x) { return x.id === enc; }); })[0];
+        return z ? z.name : "a raid";
+      }
+      function bossName(id) { var m = /^(.*?)\s+kills?\s*\((.*)\)\s*$/i.exec(rec[id].name); return m ? [m[1], m[2]] : [rec[id].name, ""]; }
+
+      function write(e) {
+        var a = e.a, b = e.b, g = function (id) { return gain(a, b, id); }, out = [], title = "", up = b.level - a.level;
+        var kills = g(1197), quests = g(98), died = g(60), dng = g(932), ten = g(933);
+        var bosses = bossIds.filter(function (id) { return g(id) > 0; }).map(function (id) {
+          var n = bossName(id); return { n: g(id), name: n[0], at: n[1], isNew: !val(a, id) };
+        }).sort(function (x, y) { return y.n - x.n; });
+        var bossTotal = bosses.reduce(function (t, x) { return t + x.n; }, 0), fresh = bosses.filter(function (x) { return x.isNew; });
+
+        // Raid bosses, from the logs.
+        var order = [], raid = {};
+        e.pulls.slice().sort(function (x, y) { return x.t - y.t; }).forEach(function (q) {
+          var r = raid[q.enc]; if (!r) { r = raid[q.enc] = { name: q.name, enc: q.enc, wipes: 0, kill: false, best: 100 }; order.push(r); }
+          if (q.kill) r.kill = true; else { r.wipes++; if (q.pct != null) r.best = Math.min(r.best, q.pct); }
+        });
+        var downed = order.filter(function (r) { return r.kill; });
+        if (order.length) out.push("In " + zoneOf(order[0].enc) + ", " + join(order.map(function (r) {
+          if (r.kill) return r.name + " went down" + (r.wipes ? " after " + count(r.wipes, "wipe", "wipes") : " on the first pull");
+          return r.name + " held out for " + count(r.wipes, "pull", "pulls") + (r.best < 100 ? ", with " + Math.max(1, Math.round(r.best)) + "% health left at best" : "");
+        })) + ".");
+
+        if (bosses.length) out.push("Beat " + some(bosses.map(function (x) { return x.name + (x.at ? " in " + x.at : "") + (x.n > 1 ? " " + times(x.n) : ""); }), 3) + ".");
+
+        if (died) {
+          var dg = Math.min(died, g(918)), rd = Math.min(died - dg, g(917));
+          var where = [[dg, "in a dungeon", "in dungeons"], [rd, "in a ten-player run", "in ten-player runs"]].filter(function (x) { return x[0]; });
+          var how = [[g(1501), "to another player", "to other players"], [g(114), "from falling", "from falling"], [g(112), "from drowning", "from drowning"]].filter(function (x) { return x[0]; });
+          var say = function (x) { return word(x[0]) + " " + (x[0] === 1 ? x[1] : x[2]); }, sum = function (l) { return l.reduce(function (t, x) { return t + x[0]; }, 0); };
+          // A fall or a player kill inside a dungeon is in both counts, so when they add up to too many the causes are named on the side.
+          var also = sum(where) + sum(how) > died, parts = also ? where : where.concat(how), other = died - sum(parts), tail = "";
+          if (!parts.length) tail = "";
+          else if (parts.length === 1 && !other) tail = (died === 1 ? ", " : died === 2 ? ", both " : ", all ") + (died === 1 ? parts[0][1] : parts[0][2]);
+          else tail = ": " + join(parts.map(say).concat(other > 0 ? [word(other) + " elsewhere"] : []));
+          out.push("Died " + times(died) + tail + (also ? ", including " + join(how.map(say)) : "") + ".");
+        } else if (kills >= 200) out.push("Didn't die once.");
+
+        if (e.gear.length) out.push("New on him: " + some(e.gear, 3) + ".");
+        if (e.ach.length) out.push((e.ach.length === 1 ? "Achievement: " : "Achievements: ") + join(e.ach) + ".");
+        var epics = g(342); if (epics) out.push("Picked up " + word(epics) + (epics === 1 ? " epic." : " epics."));
+        var skills = Object.keys(b.prof || {}).map(function (n) { var was = (a.prof || {})[n]; return [n, was == null ? 0 : b.prof[n] - was]; })
+          .filter(function (x) { return x[1] >= 5; }).sort(function (x, y) { return y[1] - x[1]; });
+        if (skills.length) out.push("Practiced " + join(skills.map(function (x) { return x[0] + " (+" + x[1] + ")"; })) + ".");
+        // At most one oddity a night.
+        var odd = g(1042) ? "Hugs given: " + word(g(1042)) + "." : g(346) >= 40 ? "Got through " + nf.format(g(346)) + " drinks." : g(94) >= 8 ? "Gave up on " + word(g(94)) + " quests." :
+          g(108) >= 40 ? "Also killed " + nf.format(g(108)) + " critters." : g(1043) >= 30 ? "Rolled greed " + word(g(1043)) + " times." : "";
+        if (odd) out.push(odd);
+
+        var hit60 = a.level < 60 && b.level >= 60;
+        if (hit60) title = "He hit 60";
+        else if (downed.length) title = join(downed.map(function (r) { return r.name; })) + (downed.length === 1 ? " goes down" : " go down");
+        else if (order.length) title = "Wiping in " + zoneOf(order[0].enc);
+        else if (up > 1) title = cap(word(up)) + " levels in one go";
+        else if (up === 1) title = "Level " + b.level;
+        else if (died >= 5) title = "A rough night";
+        else if (fresh.length) title = "First win over " + fresh[0].name;
+        else if (!died && kills >= 300) title = "A clean night";
+        else if (bossTotal >= 2 || dng >= 3) title = "Dungeon night";
+        else if (ten) title = "A ten-player run";
+        else if (quests >= 8) title = "Quest night";
+        else if (bossTotal || dng) title = "One dungeon";
+        else if (skills.length && kills < 60) title = "Practice night";
+        else if (kills < 60) title = "A quick visit";
+        else title = "A quiet night";
+
+        var nums = [];
+        if (up > 0) nums.push("Level " + a.level + " to " + b.level);
+        nums.push(count(kills, "kill", "kills"));
+        if (quests) nums.push(count(quests, "quest", "quests"));
+        if (dng) nums.push(count(dng, "dungeon", "dungeons"));
+        if (ten) nums.push(count(ten, "ten-player run", "ten-player runs"));
+        nums.push(count(died, "death", "deaths"));
+        return entry(new Date(e.d).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }), title, nums, out.join(" "), hit60);
+      }
+      function entry(when, title, nums, body, gold) {
+        var li = el("li", gold ? "is-60" : null);
+        li.appendChild(el("span", "lbl", when)); li.appendChild(el("h3", null, title)); li.appendChild(el("p", "nums", nums.join("\u2002·\u2002")));
+        if (body) li.appendChild(el("p", "body", body));
+        return li;
+      }
+
+      var items = list.slice().reverse().map(write);
+      // The bottom of the pile: everything up to the first reading, which can't be split into nights.
+      items.push(entry(nightName(night(launch)) + " to " + new Date(night(first.t)).getUTCDate(), "Before the diary", ["Level 1 to " + first.level, count(val(first, 1197), "kill", "kills"), count(val(first, 98), "quest", "quests"),
+        count(val(first, 932), "dungeon", "dungeons"), count(val(first, 60), "death", "deaths")], "Launch, up to the first time we looked him up."));
+      items.forEach(function (li, i) { $(i < SHOWN ? "diary-new" : "diary-old").appendChild(li); });
+      if (items.length > SHOWN) { $("diary-more").hidden = false; $("diary-more").querySelector("summary").textContent = "Show " + (items.length - SHOWN) + " earlier entries"; }
+      $("diary-lede").textContent = "One entry for each night he logged out, written from what the Armory and the raid logs counted. A night runs to 6 AM Eastern.";
+    })();
 
     // Tracker cards
     var CARDS = [
@@ -799,10 +968,6 @@ footer { border-top: 1px solid var(--rule); }
     (function deathBoard() {
       var total = val(last, 60), DAY = 864e5, deathsOf = units("death", "deaths");
       if (!total) { $("deaths").hidden = true; return; }
-      // A night runs to 6 AM Eastern, so a logout after midnight counts for the evening before.
-      function night(t) { return Date.parse(new Date(t - 6 * 36e5).toLocaleDateString("en-CA", { timeZone: "America/New_York" })); }
-      function nightName(d) { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }); }
-      function gain(a, b, id) { return Math.max(0, val(b, id) - val(a, id)); }
       var nights = {}, clean = { kills: 0, a: first, b: first }, from = first, lastDied = null;
       snaps.forEach(function (s, i) {
         if (!i) return;
@@ -909,7 +1074,7 @@ footer { border-top: 1px solid var(--rule); }
       var rest = total - causes.reduce(function (a, r) { return a + r[1]; }, 0);
       if (rest > 0) causes.push(["Everything else", rest, world]);
       bars("death-causes", causes, Math.max.apply(null, causes.map(function (r) { return r[1]; })));
-      $("death-cause-note").textContent = "The Armory doesn't say what killed him the other " + nf.format(Math.max(0, rest)) + " times. Mostly monsters out in the world, we assume.";
+      $("death-cause-note").textContent = "The Armory doesn't say what killed him the other " + nf.format(Math.max(0, rest)) + " or so times. Mostly monsters out in the world, we assume. It also counts Blackrock Spire as a raid.";
       if (rest <= 0) $("death-cause-note").hidden = true;
 
       var rez = [["Paladins", val(last, 800)], ["Priests", val(last, 796)], ["Shamans", val(last, 799)], ["Druids", val(last, 1229)]].filter(some).sort(desc);

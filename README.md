@@ -16,6 +16,8 @@ Dungeon runs (since Dec 22, 2026): the same script saves the dungeon runs in tho
 
 Death board (since Dec 22, 2026): a section on the record page, worked out in the page from the readings in `data/stats.json`, so it needs no data of its own. Stat ids: 60 all deaths, 918 dungeons, 917 raids, 1501 other players (318 of them Horde), 114 falling, 112 drowning, and 800, 796, 799 and 1229 for revives by paladins, priests, shamans and druids. A night runs to 6 AM Eastern, and deaths land on the night of the next logout. Deaths before the first reading (15) are left out of the chart. The "+" on the clean runs is there because kills are only counted between readings with no new deaths.
 
+Diary (since Dec 22, 2026): the first section on the record page, one entry per night with a logout, newest six shown and the rest folded. The page writes it itself, so it needs no data of its own: each entry is the difference between the reading before that night and the last one in it (`data/stats.json`), plus gear he has not been seen in before (`looks` in `data/history.json`), achievements, and raid-boss pulls from `data/raids.json` (left out if that file does not load). Things with their own time go to the first logout after them. The heading comes from the most notable thing that night, in the order of the `title` list in `write()`. It says "ten-player runs" because the Armory's raid count also goes up for Lower and Upper Blackrock Spire; only the raid logs name a raid. The Armory can count one death twice (a fall inside a dungeon), so on such nights the cause is named on the side. Every entry together adds up to his total kills and deaths, which is the quick check after changing it.
+
 ## Open items (as of Nov 15, 2026)
 
 Delete each one once it's done.
