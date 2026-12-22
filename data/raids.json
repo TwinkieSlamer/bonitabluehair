@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-22T06:48:11Z",
+ "checkedAt": "2026-12-22T06:58:03Z",
  "page": "https://forever.warcraftlogs.com/character/us/normal/bonita%20bluehair",
  "logs": "https://forever.warcraftlogs.com/reports/",
  "zones": [
@@ -553,7 +553,7 @@
  },
  "reports": [
   {
-   "v": 1,
+   "v": 2,
    "code": "21FWdDz3kYwABqLr",
    "title": "Onyxia",
    "start": 1796920919822,
@@ -566,7 +566,7 @@
    "final": true
   },
   {
-   "v": 1,
+   "v": 2,
    "code": "AkxXgyB6WLfH3vRK",
    "title": "Dungeons",
    "start": 1797297724649,
@@ -687,7 +687,7 @@
    "final": true
   },
   {
-   "v": 1,
+   "v": 2,
    "code": "K4ZTnNf8QxvjJayD",
    "title": "10 Man",
    "start": 1797299711947,
@@ -700,7 +700,7 @@
    "final": true
   },
   {
-   "v": 1,
+   "v": 2,
    "code": "wCPgYKpjGDWQ6dZb",
    "title": "Dungeons",
    "start": 1797716660681,
@@ -710,10 +710,105 @@
     "name": "Dungeons"
    },
    "pulls": [],
+   "runs": [
+    {
+     "enc": 10329,
+     "name": "Stratholme",
+     "t": 1797716702453,
+     "dur": 2835,
+     "timed": true,
+     "done": true,
+     "heal": {
+      "total": 698787,
+      "share": 87.8,
+      "top": [
+       {
+        "name": "Rejuvenation",
+        "total": 251708
+       },
+       {
+        "name": "Regrowth",
+        "total": 231798
+       },
+       {
+        "name": "Wild Growth",
+        "total": 94687
+       }
+      ],
+      "over": 407375
+     },
+     "spec": "Restoration",
+     "dmg": {
+      "total": 46160,
+      "share": 1.9,
+      "top": [
+       {
+        "name": "Hurricane",
+        "total": 41540
+       },
+       {
+        "name": "Moonfire",
+        "total": 4610
+       },
+       {
+        "name": "Melee",
+        "total": 10
+       }
+      ]
+     },
+     "deaths": 1
+    },
+    {
+     "enc": 10329,
+     "name": "Stratholme",
+     "t": 1797719537143,
+     "dur": 3575,
+     "timed": false,
+     "done": null,
+     "heal": {
+      "total": 596942,
+      "share": 91.8,
+      "top": [
+       {
+        "name": "Rejuvenation",
+        "total": 231302
+       },
+       {
+        "name": "Regrowth",
+        "total": 201330
+       },
+       {
+        "name": "Wild Growth",
+        "total": 86576
+       }
+      ],
+      "over": 366348
+     },
+     "dmg": {
+      "total": 44794,
+      "share": 1.8,
+      "top": [
+       {
+        "name": "Hurricane",
+        "total": 37209
+       },
+       {
+        "name": "Moonfire",
+        "total": 7578
+       },
+       {
+        "name": "Melee",
+        "total": 7
+       }
+      ]
+     },
+     "deaths": 0
+    }
+   ],
    "final": true
   },
   {
-   "v": 1,
+   "v": 2,
    "code": "KTPLgZDvMBbX7Cj3",
    "title": "12-20-26 Barrow Deeps",
    "start": 1797818035694,
@@ -726,7 +821,7 @@
    "final": true
   },
   {
-   "v": 1,
+   "v": 2,
    "code": "B9xjGhm1zL8PwZVy",
    "title": "Dungeons",
    "start": 1797911605547,
@@ -736,6 +831,102 @@
     "name": "Dungeons"
    },
    "pulls": [],
+   "runs": [
+    {
+     "enc": 10250,
+     "name": "Lower Blackrock Spire",
+     "t": 1797911745752,
+     "dur": 2631,
+     "timed": true,
+     "done": true,
+     "heal": {
+      "total": 332755,
+      "share": 75.0,
+      "top": [
+       {
+        "name": "Rejuvenation",
+        "total": 155620
+       },
+       {
+        "name": "Wild Growth",
+        "total": 65603
+       },
+       {
+        "name": "Regrowth",
+        "total": 63085
+       }
+      ],
+      "over": 490791
+     },
+     "spec": "Restoration",
+     "dmg": {
+      "total": 123138,
+      "share": 4.3,
+      "top": [
+       {
+        "name": "Hurricane",
+        "total": 115428
+       },
+       {
+        "name": "Moonfire",
+        "total": 7702
+       },
+       {
+        "name": "Melee",
+        "total": 8
+       }
+      ]
+     },
+     "deaths": 0
+    },
+    {
+     "enc": 10250,
+     "name": "Lower Blackrock Spire",
+     "t": 1797915181650,
+     "dur": 5234,
+     "timed": true,
+     "done": false,
+     "heal": {
+      "total": 200777,
+      "share": 35.4,
+      "top": [
+       {
+        "name": "Rejuvenation",
+        "total": 79466
+       },
+       {
+        "name": "Regrowth",
+        "total": 47416
+       },
+       {
+        "name": "Wild Growth",
+        "total": 44272
+       }
+      ],
+      "over": 268581
+     },
+     "spec": "Restoration",
+     "dmg": {
+      "total": 275992,
+      "share": 8.6,
+      "top": [
+       {
+        "name": "Melee",
+        "total": 61100
+       },
+       {
+        "name": "Hurricane",
+        "total": 56727
+       },
+       {
+        "name": "Rake",
+        "total": 48742
+       }
+      ]
+     },
+     "deaths": 0
+    }
+   ],
    "final": false
   }
  ]
