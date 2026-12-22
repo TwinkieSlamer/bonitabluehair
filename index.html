@@ -96,7 +96,7 @@ h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.05; }
 .celestial .sun { background: radial-gradient(circle at 50% 50%, #fffbef 0%, #fff0c2 42%, var(--sun-edge, #ffd27a) 100%);
   box-shadow: 0 0 50px 18px color-mix(in srgb, var(--sun-edge, #ffd27a) 45%, transparent), 0 0 160px 80px color-mix(in srgb, var(--sun-edge, #ffd27a) 18%, transparent);
   opacity: var(--sun-o, 0); transform: translateY(calc(var(--sun-rise, 1) * var(--rise-dist, 70px))); }
-.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 48% minmax(0, 1fr); grid-template-areas: "id id" "stage level" "card card"; column-gap: 8px; row-gap: 18px; align-items: end; padding-block: 18px 28px; }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 48% minmax(0, 1fr); grid-template-areas: "id id" "stage level" "tools tools" "card card"; column-gap: 8px; row-gap: 18px; align-items: end; padding-block: 18px 28px; }
 .hero-info { display: contents; }
 .id { grid-area: id; display: flex; flex-direction: column; gap: 6px; }
 .id .eyebrow { font-size: 11px; }
@@ -135,6 +135,17 @@ h1 { font-size: clamp(2.8rem, 7.4vw, 5.4rem); line-height: .95; }
 .stage-offer.quiet button { min-height: 32px; padding: 0 4px; border: 0; border-radius: 4px; background: none; color: var(--mist); font: inherit; letter-spacing: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .stage-offer.quiet button:hover { background: none; color: var(--moon); }
 .stage .chip3d { position: absolute; top: 6px; left: 0; z-index: 2; padding: 3px 6px; border: 1px solid rgba(151, 163, 194, .45); border-radius: 4px; background: rgba(10, 15, 30, .6); font: 500 10px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mist); white-space: nowrap; }
+
+/* Outfits and emotes for the 3D model. Its room is kept while the model loads, so nothing jumps, and given back when
+   there is no model to use it on. Phones: two rows under him. Wide screens: a column down the right of the stage. */
+.stage-tools { grid-area: tools; position: relative; z-index: 3; display: grid; gap: 6px; }
+.stage-tools[data-show="wait"] { visibility: hidden; }
+.stage-tools[data-show="no"] { display: none; }
+.stage-tools .set { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.stage-tools button { min-height: 44px; min-width: 0; padding: 0 2px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10, 15, 30, .72); color: var(--mist); cursor: pointer; font: 500 11px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.stage-tools button:hover { border-color: var(--mist); color: var(--moon); }
+.stage-tools button[aria-pressed="true"] { border-color: var(--tide); color: var(--tide); background: rgba(14, 42, 52, .85); }
+.stage-tools button[aria-busy="true"] { color: var(--moon); border-style: dashed; }
 
 .level-row { grid-area: level; display: flex; flex-direction: column; gap: 12px; padding-bottom: 8px; min-width: 0; }
 .level-k { display: block; font: 500 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mist); }
@@ -505,6 +516,9 @@ footer { border-top: 1px solid var(--rule); background: var(--surface); }
   .stage-offer { left: 10px; right: 10px; bottom: 10px; }
   .stage-offer p { font-size: 14px; }
   .stage-offer.quiet { bottom: 8px; font-size: 11px; }
+  .stage-tools { grid-area: stage; align-self: start; justify-self: end; width: 74px; margin-top: 64px; gap: 14px; }
+  .stage-tools .set { grid-auto-flow: row; grid-auto-columns: auto; gap: 5px; }
+  .stage-tools button { min-height: 34px; }
   .level-row { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 20px 36px; padding-bottom: 0; }
   .level-k { font-size: 12px; }
   .level-n { gap: 10px; }
@@ -642,6 +656,10 @@ footer { border-top: 1px solid var(--rule); background: var(--surface); }
       <div class="stage-offer" id="stage-offer" hidden><p id="stage-notice" hidden></p><button type="button" id="stage-offer-btn">Load 3D</button></div>
       <p class="sr" id="stage-status" role="status" aria-live="polite"></p>
     </figure>
+    <div class="stage-tools" id="stage-tools" data-show="wait">
+      <div class="set" id="stage-outfits" role="group" aria-label="Outfit"></div>
+      <div class="set" id="stage-emotes" role="group" aria-label="Emotes"></div>
+    </div>
     <div class="hero-info">
       <div class="id">
         <p class="eyebrow">We bet against</p>
@@ -1993,13 +2011,24 @@ const CONFIG = {
   phi: "84deg",
   turnedThresholdDeg: 4
 };
+// The emote buttons: a label, the clips played one after another (tools/model/keep-clips.mjs puts them in the .glb)
+// and how many times each plays. The cheer is under a second long, so it repeats.
+const EMOTES = [
+  { label: "Dance", clips: ["Dance1", "Dance2", "Dance3"], times: 1 },
+  { label: "Cheer", clips: ["Cheer"], times: 3 },
+  { label: "Flex", clips: ["Flex"], times: 1 },
+  { label: "Wave", clips: ["Wave"], times: 1 },
+  { label: "Laugh", clips: ["Laugh"], times: 1 },
+  { label: "Roar", clips: ["Roar"], times: 1 }
+];
 const $ = (id) => document.getElementById(id);
 const stage = $("stage"), slot = $("mv-slot"), chip = $("chip3d"), front = $("stage-front");
 const progress = $("stage-progress"), fill = $("stage-fill"), pct = $("stage-pct");
 const hint = $("stage-hint"), hintText = $("stage-hint-t"), offer = $("stage-offer"), notice = $("stage-notice"), offerBtn = $("stage-offer-btn");
-const status = $("stage-status");
+const status = $("stage-status"), tools = $("stage-tools"), outfitRow = $("stage-outfits"), emoteRow = $("stage-emotes");
 const reducedMQ = matchMedia("(prefers-reduced-motion: reduce)"), wideMQ = matchMedia("(min-width: 960px)");
 const ui = { state: "render", progress: 0, turned: false, focused: false, offer: null };
+let emote = null, step = 0, wornModel = null, wearing = null, choices = [];   // the emote playing, the outfits on offer
 let manifest = null, mv = null, loading = false, timer = 0, onScreen = true, keyboardMode = false;
 
 const fmtDay = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -2012,7 +2041,10 @@ function paint() {
   const is3d = ui.state === "idle", g = gearDay();
   stage.dataset.state = ui.state;
   stage.dataset.focus = String(is3d && ui.focused);
-  if (is3d) setChip("3D · gear as of " + g, "3D · " + g + " gear");
+  const other = is3d && wornModel && manifest.model !== wornModel;
+  if (is3d && wearing) setChip("3D · changing outfit…", "3D · changing…");
+  else if (other) setChip("3D · his " + manifest.outfit.toLowerCase() + " set", "3D · " + manifest.outfit);
+  else if (is3d) setChip("3D · gear as of " + g, "3D · " + g + " gear");
   else if (ui.state === "stale" && !stage.dataset.renderBehind) setChip("Armory render · current", "Render · current");
   else setChip("Armory render");
   chip.classList.toggle("is-3d", is3d);
@@ -2024,6 +2056,12 @@ function paint() {
   front.hidden = !(is3d && ui.turned);
   offer.hidden = !ui.offer;
   offer.classList.toggle("quiet", !!(ui.offer && ui.offer.quiet));
+  tools.dataset.show = is3d ? "yes" : ui.state === "failed" || ui.state === "stale" || ui.offer ? "no" : "wait";
+  for (const b of outfitRow.children) {
+    const mine = b.dataset.model === (wearing || manifest).model;
+    b.setAttribute("aria-pressed", String(mine)); b.setAttribute("aria-busy", String(!!wearing && mine));
+  }
+  for (const b of emoteRow.children) b.setAttribute("aria-pressed", String(!!emote && b.textContent === emote.label));
   if (ui.offer) {
     notice.hidden = !ui.offer.notice;
     notice.textContent = ui.offer.notice || "";
@@ -2076,7 +2114,7 @@ async function start() {
     if (!res.ok) throw new Error("HTTP " + res.status);
     manifest = await res.json();
   } catch (e) { return fail("manifest", e); }
-  if (!manifest || !manifest.model) return;          // No model yet: the render stays, quietly.
+  if (!manifest || !manifest.model) { tools.dataset.show = "no"; return; }   // No model yet: the render stays, quietly.
   if (!hasWebGL()) return fail("no WebGL");
   const lookT = params.get("look") ? Date.parse(params.get("look") + "T23:00:00") : await latestLook();
   let lookGear = [];
@@ -2090,6 +2128,13 @@ async function start() {
   const worn = asked ? outfits.find((o) => o.model === asked)
     : lookGear.length ? outfits.find((o) => Array.isArray(o.gear) && o.gear.slice().sort().join("|") === lookGear.join("|")) : null;
   if (worn) manifest = worn; else if (asked) manifest.model = asked;
+  if (worn && !asked) wornModel = worn.model;
+  // One button per kind of set. A set can have several models (the same one with other leggings, say): the button
+  // stands for the one he has on, or else the first in the list, which is the newest.
+  for (const o of worn ? [worn].concat(outfits) : outfits) if (o.outfit && !choices.some((c) => c.outfit === o.outfit)) choices.push(o);
+  choices.sort((a, b) => a.outfit.localeCompare(b.outfit));
+  if (choices.length > 1) for (const o of choices) addButton(outfitRow, o.outfit, () => wear(o)).dataset.model = o.model;
+  for (const e of EMOTES) addButton(emoteRow, e.label, () => (emote === e ? rest() : perform(e)));
   const exportT = manifest.exportedAt ? Date.parse(manifest.exportedAt) : manifest.gearAsOf ? Date.parse(manifest.gearAsOf + "T23:59:59") : 0;
   // Stale only when the gear reel has a newer frame than the export, and (when the manifest lists the model's
   // gear) that frame's drawn gear is actually different. The Armory render lags, so a newer frame can show the
@@ -2108,6 +2153,13 @@ async function start() {
     return paint();
   }
   whenIdleAfterLoad(load3D);
+}
+
+function addButton(row, label, run) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", run); row.append(b);
+  return b;
 }
 
 async function load3D() {
@@ -2147,8 +2199,13 @@ async function load3D() {
   attrs.autoplay = "";
   for (const [k, v] of Object.entries(attrs)) mv.setAttribute(k, v);
   mv.addEventListener("progress", (e) => { ui.progress = Math.round((e.detail.totalProgress || 0) * 100); paint(); });
-  mv.addEventListener("load", onLoad, { once: true });
-  mv.addEventListener("error", (e) => fail("model file", e.detail), { once: true });
+  mv.addEventListener("load", () => (wearing ? onOutfit() : onLoad()));
+  mv.addEventListener("error", (e) => {
+    if (!wearing) return fail("model file", e.detail);
+    wearing = null; mv.src = manifest.model;       // That outfit didn't load: stay in the one he has on.
+    paint(); say("That outfit couldn't be loaded.");
+  });
+  mv.addEventListener("finished", () => { if (emote) nextStep(); });
   mv.addEventListener("camera-change", onCamera);
   mv.addEventListener("focus", () => { ui.focused = keyboardMode; paint(); });
   mv.addEventListener("blur", () => { ui.focused = false; paint(); });
@@ -2169,10 +2226,53 @@ function onLoad() {
   paint();
   say("3D model ready. Use the left and right arrow keys to turn him.");
 }
+// Emotes: play the emote's clips in turn, then go back to standing. Pressing the button again stops it.
+async function playClip(name, times) {
+  mv.animationName = name;
+  await mv.updateComplete;
+  if (!mv) return;
+  mv.play({ repetitions: times });
+  if (document.hidden || !onScreen) mv.pause();
+}
+function perform(e) {
+  if (!mv || ui.state !== "idle" || wearing) return;
+  const has = mv.availableAnimations || [];
+  if (!e.clips.every((c) => has.includes(c))) return;
+  emote = e; step = 0;
+  playClip(e.clips[0], e.times);
+  paint(); say(e.label + ".");
+}
+function nextStep() {
+  step += 1;
+  if (step < emote.clips.length) playClip(emote.clips[step], emote.times); else rest();
+}
+function rest() {
+  if (!emote) return;
+  emote = null;
+  playClip(manifest.idleClip || "Idle", Infinity);
+  paint();
+}
+// Change outfit: the old model stays up until the new one is ready, then the camera takes the new one's framing.
+function wear(o) {
+  if (!mv || ui.state !== "idle" || o.model === (wearing || manifest).model) return;
+  rest();
+  wearing = o;
+  mv.src = o.model;
+  paint();
+}
+function onOutfit() {
+  manifest = wearing; wearing = null;
+  mv.setAttribute("max-field-of-view", manifest.fieldOfView || "auto");
+  mv.setAttribute("field-of-view", manifest.fieldOfView || "auto");
+  mv.updateComplete.then(() => { if (mv) mv.jumpCameraToGoal(); });
+  playClip(manifest.idleClip || "Idle", Infinity).then(applyMotion);
+  paint(); say("Now showing his " + manifest.outfit.toLowerCase() + " set.");
+}
 // The idle loop always plays, like the race chart (the owner's call), and only pauses off screen or in a hidden tab.
 function applyMotion() {
   if (mv && ui.state === "idle") {
-    if (document.hidden || !onScreen) mv.pause(); else mv.play();
+    if (emote) rest();                             // Scrolled away mid-emote: he is standing again on the way back.
+    else if (document.hidden || !onScreen) mv.pause(); else mv.play();
   }
   paint();
 }

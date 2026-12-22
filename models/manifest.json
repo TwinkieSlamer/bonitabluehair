@@ -1,6 +1,8 @@
 {
-  "model": "models/bonita-2026-12-17.glb",
-  "bytes": 458220,
+  "label": "Feral set",
+  "outfit": "Feral",
+  "model": "models/bonita-feral-2026-12-22.glb",
+  "bytes": 627823,
   "exportedAt": "2026-12-17T14:35:00-05:00",
   "gearAsOf": "2026-12-17",
   "idleClip": "Idle",
@@ -23,12 +25,13 @@
     "Ash Covered Boots",
     "Fist of Omokk"
   ],
-  "source": "wow.export 0.2.21 from the local WoW: Forever 1.60.1.70862 install. Night Elf female, appearance matched to the Armory render (Loose Tail hair, teal 863, Crane markings), with the default circlet, facial jewelry and necklace geosets (3701, 1601, 3601) switched off because the render doesn't show them. Gear from Blizzard's API item IDs at level 60 (his Dec 17 13:32 Eastern logout): the drawn items in the \"gear\" list. New since the Dec 12 model: eyepatch, breastplate, bracers, gloves, belt, leggings, cape, the Fist of Omokk two-handed mace (no off-hand book now) and his Guild Tabard. wow.export draws the Guild Tabard plain for this client, so the Borazzo Bay Pirates crest (background colour 1, border 4 in colour 14, emblem 142 in colour 14, from Blizzard's guild page) was painted onto the body texture with export-kit/step-tabard-textures.js and paint-tabard.py. The eyepatch shows his hair. Idle clip only; helm on its head bone, main-hand weapon on the right-hand bone, shoulder pads on the collarbone bones; cape texture (cape_mail_b_01black, file 137376) looked up with export-kit/step-cape-texture.js and added by fix-attach.mjs because wow.export doesn't load cape textures; meshopt + WebP 1024. Field of view stays 28.5deg (24deg before Dec 7): a held item that sits near the floor in the rest pose (the book then, the mace now) makes the model's box taller, and at 24deg the viewer cut his head off at the eyes. Extracted game art: see README.",
+  "source": "wow.export 0.2.21 from the local WoW: Forever 1.60.1.70862 install. Night Elf female, appearance matched to the Armory render (Loose Tail hair, teal 863, Crane markings), with the default circlet, facial jewelry and necklace geosets (3701, 1601, 3601) switched off because the render doesn't show them. Gear from Blizzard's API item IDs at level 60 (his Dec 17 13:32 Eastern logout): the drawn items in the \"gear\" list. New since the Dec 12 model: eyepatch, breastplate, bracers, gloves, belt, leggings, cape, the Fist of Omokk two-handed mace (no off-hand book now) and his Guild Tabard. wow.export draws the Guild Tabard plain for this client, so the Borazzo Bay Pirates crest (background colour 1, border 4 in colour 14, emblem 142 in colour 14, from Blizzard's guild page) was painted onto the body texture with export-kit/step-tabard-textures.js and paint-tabard.py. The eyepatch shows his hair. Idle clip only; helm on its head bone, main-hand weapon on the right-hand bone, shoulder pads on the collarbone bones; cape texture (cape_mail_b_01black, file 137376) looked up with export-kit/step-cape-texture.js and added by fix-attach.mjs because wow.export doesn't load cape textures; meshopt + WebP 1024. Field of view stays 28.5deg (24deg before Dec 7): a held item that sits near the floor in the rest pose (the book then, the mace now) makes the model's box taller, and at 24deg the viewer cut his head off at the eyes. Extracted game art: see README. Rebuilt Dec 22 from the same export with the emotes in it (tools/model/keep-clips.mjs). \"bytes\" is what a visitor downloads: the server gzips .glb files.",
   "outfits": [
     {
       "label": "Healing set (Ghoul Skin Leggings)",
-      "model": "models/bonita-2026-12-22-heal.glb",
-      "bytes": 506536,
+      "outfit": "Healing",
+      "model": "models/bonita-heal-ghoulskin-2026-12-22.glb",
+      "bytes": 680974,
       "exportedAt": "2026-12-22T02:10:00-05:00",
       "gearAsOf": "2026-12-20",
       "fieldOfView": "35deg",
@@ -51,8 +54,9 @@
     },
     {
       "label": "Healing set",
-      "model": "models/bonita-2026-12-17-heal.glb",
-      "bytes": 506528,
+      "outfit": "Healing",
+      "model": "models/bonita-heal-2026-12-22.glb",
+      "bytes": 680969,
       "exportedAt": "2026-12-17T15:35:00-05:00",
       "gearAsOf": "2026-12-17",
       "fieldOfView": "35deg",
