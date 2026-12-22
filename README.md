@@ -14,6 +14,8 @@ Raid logs (since Dec 17, 2026): `scripts/update_raids.py` runs in the hourly wor
 
 Dungeon runs (since Dec 22, 2026): the same script saves the dungeon runs in those logs as each report's `runs`, and the page lists them under "Bosses down" as "Logged runs" (newest six, older ones folded). Warcraft Logs treats a whole dungeon as one timed entry with a cleared flag; its dungeon zone (3000) is missing from its list of zones, so the script asks for it by number. Some runs are logged only as separate fights: at least 5 of them over at least 10 minutes in one dungeon count as a run with `timed: false`, and the page says the log can't tell whether it was cleared. For each run it saves his damage and healing, his share of the group's (worked out in the script; other players are not saved), deaths and top three abilities. Raise `VERSION` in the script to make it read every saved log again after changing what it keeps.
 
+Death board (since Dec 22, 2026): a section on the record page, worked out in the page from the readings in `data/stats.json`, so it needs no data of its own. Stat ids: 60 all deaths, 918 dungeons, 917 raids, 1501 other players (318 of them Horde), 114 falling, 112 drowning, and 800, 796, 799 and 1229 for revives by paladins, priests, shamans and druids. A night runs to 6 AM Eastern, and deaths land on the night of the next logout. Deaths before the first reading (15) are left out of the chart. The "+" on the clean runs is there because kills are only counted between readings with no new deaths.
+
 ## Open items (as of Nov 15, 2026)
 
 Delete each one once it's done.

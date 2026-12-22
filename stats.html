@@ -224,6 +224,34 @@ h2 { font-size: var(--size-section); line-height: 1.05; }
 .boss .bn { font: 800 22px/1.1 var(--font-display); }
 .boss .bd { font-size: 14px; color: var(--mist); }
 
+/* The death board: three figures, a column per night split by where he died, then causes and revivers as bars.
+   The three colors mean the same thing in the columns and in the cause bars. */
+.dboard { --d-dungeon: var(--tide); --d-raid: var(--holly); --d-world: #7180ad; display: grid; gap: 24px; }
+.dpanel { display: flex; flex-direction: column; gap: 22px; padding: 20px 20px 18px 34px; min-width: 0; }
+.dfigs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 24px; margin: 0; }
+.dfigs div { display: flex; flex-direction: column; min-width: 0; }
+.dfigs dt { color: var(--mist); }
+.dfigs dd { margin: 0; }
+.dfigs .v { font: 800 36px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.dfigs .d { margin-left: 4px; font-size: 14px; color: var(--mist); }
+.dnights { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dnights h3 { font-size: 24px; line-height: 1.1; }
+.dkey { margin: 2px 0 6px; }
+.dkey i, .dbar .fill { background: var(--c); }
+.dkey i { width: 10px; height: 10px; border-radius: 2px; }
+.dcols { display: flex; align-items: stretch; border-bottom: 1px solid var(--rule); }
+.dcols .col { position: relative; flex: 1 1 0; min-width: 0; padding: 18px 1px 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; }
+.dcols .col.on { background: rgba(151, 163, 194, .14); }
+.dcols .col i { display: block; flex: none; width: 100%; max-width: 18px; margin: 0 auto; background: var(--c); }
+.dcols .col i:first-of-type { border-radius: 2px 2px 0 0; }
+.dcols .col b { font: 500 11px/14px var(--font-mono); text-align: center; color: var(--moon); }
+.dnote { margin: 0; font-size: 14px; color: var(--mist); }
+.dbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.dbar { display: grid; gap: 5px; }
+.dbar .track { height: 10px; border-radius: 3px; background: var(--seg); overflow: hidden; }
+.dbar .fill { display: block; height: 100%; min-width: 2px; border-radius: 3px; }
+.dbar .pv { color: var(--moon); }
+
 /* The odd stuff */
 .odd-panel { padding: 8px 20px 12px 34px; }
 .odd { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 32px; margin: 0; }
@@ -254,6 +282,7 @@ footer { border-top: 1px solid var(--rule); }
 
 @media (min-width: 600px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .dfigs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .odd { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {
@@ -352,10 +381,46 @@ footer { border-top: 1px solid var(--rule); }
     <ul class="bosses" id="bosses"></ul>
   </section>
 
+  <section class="wrap block" id="deaths" aria-labelledby="h-death">
+    <div class="head">
+      <p class="eyebrow">Deaths</p>
+      <h2 id="h-death">The death board</h2>
+      <p class="lede" id="death-lede"></p>
+    </div>
+    <div class="dboard">
+      <div class="paper ledger dpanel">
+        <dl class="dfigs" id="death-figs"></dl>
+        <div class="dnights">
+          <h3>Deaths per night</h3>
+          <ul class="key lbl dkey" aria-label="Chart key">
+            <li><i style="--c: var(--d-dungeon)" aria-hidden="true"></i>Dungeons</li>
+            <li><i style="--c: var(--d-raid)" aria-hidden="true"></i>Raids</li>
+            <li><i style="--c: var(--d-world)" aria-hidden="true"></i>Everywhere else</li>
+          </ul>
+          <div class="chart dcols" id="death-nights" role="img" tabindex="0"></div>
+          <div class="axis lbl" id="death-axis" aria-hidden="true"></div>
+        </div>
+        <p class="dnote" id="death-note"></p>
+      </div>
+      <div class="two">
+        <section class="paper panel" aria-labelledby="h-cause">
+          <div class="panel-head"><h3 id="h-cause">How he died</h3></div>
+          <ul class="dbars" id="death-causes"></ul>
+          <p class="dnote" id="death-cause-note"></p>
+        </section>
+        <section class="paper panel" aria-labelledby="h-rez">
+          <div class="panel-head"><h3 id="h-rez">Who brought him back</h3></div>
+          <ul class="dbars" id="death-rez"></ul>
+          <p class="dnote" id="death-rez-note"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap block" aria-labelledby="h-odd">
     <div class="head">
       <p class="eyebrow">The odd stuff</p>
-      <h2 id="h-odd">Deaths, rolls and snacks</h2>
+      <h2 id="h-odd">Rolls, elixirs and snacks</h2>
     </div>
     <div class="paper ledger odd-panel"><dl class="odd" id="odd"></dl></div>
   </section>
@@ -730,6 +795,129 @@ footer { border-top: 1px solid var(--rule); }
     });
     if (!bossIds.length) $("bosses").appendChild(el("li", "boss paper ledger", "No dungeon bosses yet."));
 
+    // The death board
+    (function deathBoard() {
+      var total = val(last, 60), DAY = 864e5, deathsOf = units("death", "deaths");
+      if (!total) { $("deaths").hidden = true; return; }
+      // A night runs to 6 AM Eastern, so a logout after midnight counts for the evening before.
+      function night(t) { return Date.parse(new Date(t - 6 * 36e5).toLocaleDateString("en-CA", { timeZone: "America/New_York" })); }
+      function nightName(d) { return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }); }
+      function gain(a, b, id) { return Math.max(0, val(b, id) - val(a, id)); }
+      var nights = {}, clean = { kills: 0, a: first, b: first }, from = first, lastDied = null;
+      snaps.forEach(function (s, i) {
+        if (!i) return;
+        var p = snaps[i - 1], k = night(s.t), n = nights[k] || (nights[k] = { all: 0, dungeon: 0, raid: 0, world: 0 }), d = gain(p, s, 60);
+        if (d) {
+          var dg = Math.min(d, gain(p, s, 918)), rd = Math.min(d - dg, gain(p, s, 917));
+          n.all += d; n.dungeon += dg; n.raid += rd; n.world += d - dg - rd;
+          from = s; lastDied = k;
+        }
+        if (val(s, 1197) - val(from, 1197) > clean.kills) clean = { kills: val(s, 1197) - val(from, 1197), a: from, b: s };
+      });
+      var list = [], end = night(last.t);
+      for (var d = night(first.t); d <= end; d += DAY) list.push({ d: d, n: nights[d] || null });
+      var worst = list.reduce(function (m, x) { return x.n && x.n.all > (m ? m.n.all : 0) ? x : m; }, null);
+
+      var at60 = snaps.filter(function (s) { return s.level >= 60; })[0], since60 = at60 ? total - val(at60, 60) : 0;
+      $("death-lede").textContent = deathsOf(total) + " since launch, about one for every " + nf.format(Math.round(val(last, 1197) / total)) + " kills." +
+        (since60 ? " " + nf.format(since60) + " of them came after he hit 60." : "");
+
+      function figure(label, v, d) {
+        var box = el("div"); box.appendChild(el("dt", "lbl", label));
+        var dd = el("dd"); dd.appendChild(el("span", "v", v)); dd.appendChild(document.createTextNode(" ")); dd.appendChild(el("span", "d", d)); box.appendChild(dd);
+        $("death-figs").appendChild(box);
+      }
+      function span(a, b) { var x = nightName(night(a.t)), y = nightName(night(b.t)); return x === y ? x : x + " to " + y; }
+      if (worst) figure("Worst night", nightName(worst.d), deathsOf(worst.n.all));
+      if (clean.kills) figure("Longest run without dying", nf.format(clean.kills) + "+", "kills, " + span(clean.a, clean.b));
+      if (lastDied != null) figure("Since his last death", nf.format(val(last, 1197) - val(from, 1197)) + "+", "kills, last died " + nightName(lastDied));
+
+      // The columns: one per night, stacked raid, dungeon, elsewhere from the top down.
+      var host = $("death-nights"), axis = $("death-axis"), most = worst ? worst.n.all : 1, idx = -1, cols = [];
+      list.forEach(function (x) {
+        var c = el("span", "col");
+        if (x.n && x.n.all) {
+          if (x === worst) c.appendChild(el("b", null, String(x.n.all)));
+          ["raid", "dungeon", "world"].forEach(function (k) {
+            if (!x.n[k]) return;
+            var seg = el("i"); seg.style.setProperty("--c", "var(--d-" + k + ")"); seg.style.height = (x.n[k] / most * 78) + "%"; c.appendChild(seg);
+          });
+        }
+        host.appendChild(c); cols.push(c);
+      });
+      var tip = el("div", "tip"), tw = el("span", "tw"), tv = el("span", "tv"), ts = el("span", "tw");
+      tip.setAttribute("aria-hidden", "true"); tip.hidden = true; tip.appendChild(tw); tip.appendChild(tv); tip.appendChild(ts); host.appendChild(tip);
+      function split(n) {
+        return [n.dungeon ? n.dungeon + " in dungeons" : "", n.raid ? n.raid + " in raids" : "", n.world ? n.world + " elsewhere" : ""].filter(Boolean).join(", ");
+      }
+      function hide() { if (idx >= 0) cols[idx].classList.remove("on"); idx = -1; tip.hidden = true; }
+      function show(i) {
+        if (idx >= 0) cols[idx].classList.remove("on");
+        idx = Math.max(0, Math.min(list.length - 1, i));
+        var x = list[idx], c = cols[idx]; c.classList.add("on");
+        tw.textContent = nightName(x.d);
+        tv.textContent = !x.n ? "No logout seen" : x.n.all ? deathsOf(x.n.all) : "No deaths";
+        ts.textContent = x.n && x.n.all ? split(x.n) : ""; ts.hidden = !ts.textContent;
+        tip.hidden = false;
+        var W = host.clientWidth, w = tip.offsetWidth, l = c.offsetLeft, r = l + c.offsetWidth;
+        tip.style.left = (l - 8 - w >= 0 ? l - 8 - w : r + 8 + w <= W ? r + 8 : Math.max(0, Math.min(W - w, l - w / 2))) + "px";
+      }
+      function at(e) { var r = host.getBoundingClientRect(); show(Math.floor((e.clientX - r.left) / r.width * list.length)); }
+      host.addEventListener("pointermove", at);
+      host.addEventListener("pointerdown", at);
+      host.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && document.activeElement !== host) hide(); });
+      host.addEventListener("focus", function () { if (idx < 0) show(list.length - 1); });
+      host.addEventListener("blur", hide);
+      host.addEventListener("keydown", function (e) {
+        var k = e.key;
+        if (k === "ArrowLeft" || k === "ArrowDown") show(idx < 0 ? list.length - 1 : idx - 1);
+        else if (k === "ArrowRight" || k === "ArrowUp") show(idx < 0 ? list.length - 1 : idx + 1);
+        else if (k === "Home") show(0);
+        else if (k === "End") show(list.length - 1);
+        else if (k === "Escape") hide();
+        else return;
+        e.preventDefault();
+      });
+      charts.push({ host: host, draw: function () { if (idx >= 0) show(idx); }, hide: hide });
+      host.setAttribute("aria-label", "Deaths per night, " + nightName(list[0].d) + " to " + nightName(end) + ". " +
+        list.filter(function (x) { return x.n && x.n.all; }).map(function (x) { return nightName(x.d) + ": " + x.n.all + " (" + split(x.n) + ")"; }).join("; ") + ". Arrow keys step through nights.");
+      axis.appendChild(el("span", null, nightName(list[0].d))); axis.appendChild(el("span", null, nightName(end)));
+      var early = val(first, 60);
+      $("death-note").textContent = (early ? "His first " + deathsOf(early) + " came before the first Armory reading on " + nightName(night(first.t)) + ", so they aren't in the chart. " : "") +
+        "A night runs to 6 AM Eastern. Deaths land on the night he next logged out.";
+
+      function bars(id, rows, top) {
+        rows.forEach(function (r) {
+          var li = el("li", "dbar"), rh = el("div", "row-head"), tr = el("div", "track"), f = el("span", "fill");
+          rh.appendChild(el("span", "nm", r[0])); rh.appendChild(el("span", "pv", nf.format(r[1])));
+          li.appendChild(rh);
+          f.style.width = (r[1] / top * 100) + "%"; f.style.setProperty("--c", r[2]); tr.setAttribute("aria-hidden", "true"); tr.appendChild(f); li.appendChild(tr);
+          if (r[3]) li.appendChild(el("div", "row-meta lbl", r[3]));
+          $(id).appendChild(li);
+        });
+      }
+      function desc(a, b) { return b[1] - a[1]; }
+      function some(r) { return r[1] > 0; }
+      var world = "var(--d-world)", horde = val(last, 318);
+      var causes = [
+        ["Five-player dungeons", val(last, 918), "var(--d-dungeon)"],
+        ["Raids", val(last, 917), "var(--d-raid)"],
+        ["Killed by other players", val(last, 1501), world, horde ? nf.format(horde) + " of them Horde" : ""],
+        ["Falling", val(last, 114), world],
+        ["Drowning", val(last, 112), world]
+      ].filter(some).sort(desc);
+      var rest = total - causes.reduce(function (a, r) { return a + r[1]; }, 0);
+      if (rest > 0) causes.push(["Everything else", rest, world]);
+      bars("death-causes", causes, Math.max.apply(null, causes.map(function (r) { return r[1]; })));
+      $("death-cause-note").textContent = "The Armory doesn't say what killed him the other " + nf.format(Math.max(0, rest)) + " times. Mostly monsters out in the world, we assume.";
+      if (rest <= 0) $("death-cause-note").hidden = true;
+
+      var rez = [["Paladins", val(last, 800)], ["Priests", val(last, 796)], ["Shamans", val(last, 799)], ["Druids", val(last, 1229)]].filter(some).sort(desc);
+      var saved = rez.reduce(function (a, r) { return a + r[1]; }, 0);
+      bars("death-rez", rez.map(function (r) { return [r[0], r[1], "var(--mist)"]; }), rez.length ? rez[0][1] : 1);
+      $("death-rez-note").textContent = saved ? "Other players have revived him " + nf.format(saved) + (saved === 1 ? " time" : " times") + ". The Armory has no reviver on record for the rest." : "Nobody has revived him yet, by the Armory's count.";
+    })();
+
     // Odd stats
     function stat(id) { return rec[id] ? rec[id].value : null; }
     var most = rec[1336];
@@ -737,9 +925,6 @@ footer { border-top: 1px solid var(--rule); }
       ["Most-killed creature type", most ? (most.detail || "") + " · " + nf.format(most.value) : null],
       ["Different creature types killed", stat(1337)],
       ["Critters killed", stat(108)],
-      ["Deaths from drowning", stat(112)],
-      ["Deaths from falling", stat(114)],
-      ["Killed by other players", stat(1501)],
       ["Need rolls", stat(1044)],
       ["Greed rolls", stat(1043)],
       ["Quests abandoned", stat(94)],
