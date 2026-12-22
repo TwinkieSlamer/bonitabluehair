@@ -336,6 +336,10 @@ footer { border-top: 1px solid var(--rule); }
 .nights .his { color: var(--mist); font-size: .95rem; }
 .nights .his b { color: var(--moon); font-weight: 600; }
 .nights a { font-size: .92rem; }
+.nights .ok { color: var(--gold); font-weight: 600; }
+#run-logs { margin-top: 34px; }
+#runs-more summary { cursor: pointer; padding: 13px 0; color: var(--mist); }
+#runs-more summary:hover { color: var(--moon); }
 @media (min-width: 760px) { .bosslist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
@@ -411,6 +415,17 @@ footer { border-top: 1px solid var(--rule); }
       </ul>
     </div>
     <ul class="bosslist" id="bosses"></ul>
+    <div class="logs" id="run-logs" hidden>
+      <div class="head">
+        <h3>Logged runs</h3>
+        <p class="lede" id="runs-lede"></p>
+      </div>
+      <div class="paper ledger list-panel">
+        <ul class="nights" id="runs"></ul>
+        <details id="runs-more" hidden><summary></summary><ul class="nights" id="runs-old"></ul></details>
+      </div>
+      <p class="aside">From Warcraft Logs, so only runs that somebody logged and uploaded. Shares are his part of everything the group healed or did in that run.</p>
+    </div>
   </section>
 
   <section class="wrap block" aria-labelledby="h-ach" id="sec-ach">
@@ -435,7 +450,7 @@ footer { border-top: 1px solid var(--rule); }
 <footer>
   <div class="wrap foot">
     <p id="source">Blizzard's official character data for WoW: Forever, checked about once an hour. Everything here refreshes when he logs out.</p>
-    <p>"At 60" counts from his first logout at level 60, which is when Blizzard first showed him there. Item level is the average across his equipped gear, worked out the way Blizzard did; item levels for single pieces come from Wowhead. Raid-boss pulls and his numbers in them come from Warcraft Logs.</p>
+    <p>"At 60" counts from his first logout at level 60, which is when Blizzard first showed him there. Item level is the average across his equipped gear, worked out the way Blizzard did; item levels for single pieces come from Wowhead. Raid-boss pulls, logged dungeon runs and his numbers in them come from Warcraft Logs.</p>
   </div>
 </footer>
 
@@ -851,6 +866,57 @@ footer { border-top: 1px solid var(--rule); }
       $("bosses").appendChild(li);
     });
     if (!bosses.length) $("sec-boss").querySelector(".key").hidden = true;
+
+    // Dungeon runs from the logs. A run is either timed start to finish with a cleared flag, or ("timed": false)
+    // pieced together from separate fights when the log has no such entry, and then it can't say if it was cleared.
+    (function dungeonRuns() {
+      var runs = [];
+      (R && R.reports || []).forEach(function (rep) {
+        (rep.runs || []).forEach(function (r) {
+          var twin = runs.some(function (q) { return q.r.name === r.name && Math.abs(q.r.t - r.t) < 120000; });
+          if (!twin) runs.push({ r: r, code: rep.code });
+        });
+      });
+      if (!runs.length) return;
+      runs.sort(function (a, b) { return b.r.t - a.r.t; });
+      $("run-logs").hidden = false;
+      function howLong(sec) {
+        var m = Math.max(1, Math.round(sec / 60)), h = Math.floor(m / 60); m -= h * 60;
+        return (h ? plural(h, "hour", "hours") : "") + (h && m ? " " : "") + (m ? plural(m, "minute", "minutes") : "");
+      }
+      function big(n) { return n >= 1e6 ? (n / 1e6).toFixed(1) + " million" : nf.format(Math.round(n / 1000) * 1000); }
+      function pc(n) { return n > 0 && n < 1 ? "under 1%" : Math.round(n) + "%"; }
+      var cleared = runs.filter(function (x) { return x.r.done; }).length;
+      $("runs-lede").textContent = plural(runs.length, "dungeon run", "dungeon runs") + " with him in the group, " + nf.format(cleared) + " seen cleared in the logs. Newest first.";
+      runs.forEach(function (x, i) {
+        var r = x.r, li = el("li"), what = el("span", "what");
+        li.appendChild(el("span", "when", fmtWhen(r.t)));
+        what.appendChild(el("b", null, r.name)); what.appendChild(document.createTextNode(": "));
+        if (r.done) { what.appendChild(el("span", "ok", "cleared")); what.appendChild(document.createTextNode(" in " + howLong(r.dur) + ".")); }
+        else what.appendChild(document.createTextNode(r.timed ? "not cleared in the log, " + howLong(r.dur) + " in." : howLong(r.dur) + " of separate fights, so the log doesn't say if they cleared it."));
+        li.appendChild(what);
+        var heal = r.heal && r.heal.total ? r.heal : null, dmg = r.dmg && r.dmg.total ? r.dmg : null;
+        var healer = heal && (!dmg || (heal.share || 0) >= (dmg.share || 0)), main = healer ? heal : dmg;
+        if (main) {
+          var his = el("span", "his"), bits = [];
+          his.appendChild(document.createTextNode("He did "));
+          his.appendChild(el("b", null, main.share != null ? pc(main.share) + " of the group's " + (healer ? "healing" : "damage") : big(main.total) + (healer ? " healing" : " damage")));
+          if (main.share != null) his.appendChild(document.createTextNode(" (" + big(main.total) + ")"));
+          var other = healer ? dmg : heal;
+          if (other && other.share >= 1) his.appendChild(document.createTextNode(" and " + pc(other.share) + " of its " + (healer ? "damage" : "healing")));
+          if (healer && heal.over) bits.push(Math.round(heal.over / (heal.total + heal.over) * 100) + "% of his healing was overheal");
+          if (typeof r.deaths === "number") bits.push(r.deaths ? "died " + (r.deaths === 1 ? "once" : r.deaths === 2 ? "twice" : nf.format(r.deaths) + " times") : "no deaths");
+          if (main.top && main.top.length) bits.push((healer ? "top heals: " : "top attacks: ") + main.top.map(function (a) { return a.name; }).join(", "));
+          his.appendChild(document.createTextNode((bits.length ? "; " + bits.join("; ") : "") + "."));
+          li.appendChild(his);
+        }
+        if (R.logs && /^[A-Za-z0-9]+$/.test(x.code || "")) {
+          var a = el("a", null, "Open this log on Warcraft Logs"); a.href = R.logs + x.code; a.rel = "noopener"; li.appendChild(a);
+        }
+        $(i < 6 ? "runs" : "runs-old").appendChild(li);
+      });
+      if (runs.length > 6) { $("runs-more").hidden = false; $("runs-more").querySelector("summary").textContent = plural(runs.length - 6, "earlier run", "earlier runs"); }
+    })();
 
     // Achievements, newest first, with the ones earned at 60 flagged.
     var ach = (S.achievements && S.achievements.list || []).slice().sort(function (a, b) { return b.t - a.t; });

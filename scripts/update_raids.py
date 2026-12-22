@@ -29,6 +29,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 import urllib.error
@@ -116,6 +117,15 @@ def to_rankings(z):
     return out
 
 
+def top_three(row):
+    """His three biggest abilities in a damage or healing row, without the "(Rank 10)" some names carry."""
+    sums = {}
+    for a in row.get("abilities") or []:
+        name = re.sub(r"\s*\(Rank \d+\)$", "", a.get("name") or "")
+        sums[name] = sums.get(name, 0) + (a.get("total") or 0)
+    return [{"name": n, "total": t} for n, t in sorted(sums.items(), key=lambda x: -x[1])[:3]]
+
+
 def his_row(table):
     """His entry in a damage or healing table, or None."""
     entries = ((table or {}).get("data") or {}).get("entries") if isinstance(table, dict) else None
@@ -135,16 +145,20 @@ def his_parse(rank, metric):
 def find_runs(fights, me, dungeons):
     """The dungeon runs he was in, as (dungeon id, name, fights, timed).
 
-    A full run is one entry covering the whole dungeon, with a cleared flag. When the log missed the start there is
-    no such entry, only separate fights, so those are gathered by the dungeon they happened in. A few stray fights
+    A full run is one entry covering the whole dungeon, with a cleared flag. Sometimes a log has no such entry for
+    a run, only separate fights, so those are gathered by the dungeon they happened in. A few stray fights
     just before or after a timed run are not a run."""
     ids = {name.lower(): i for i, name in dungeons.items()}
+
+    def is_dungeon(where):   # "Blackrock Spire" and "Dire Maul" are one place in the game but several dungeons here
+        return bool(where) and (where == "scarlet monastery" or any(where in name for name in ids))
+
     runs, loose = [], []
 
     def close():
         if len(loose) >= LOOSE_FIGHTS and loose[-1]["endTime"] - loose[0]["startTime"] >= LOOSE_MINUTES * 60000:
             name = loose[0]["gameZone"]["name"]
-            runs.append((ids[name.lower()], name, list(loose), False))
+            runs.append((ids.get(name.lower()), name, list(loose), False))
         loose.clear()
 
     for f in sorted(fights, key=lambda f: f.get("startTime") or 0):
@@ -155,7 +169,7 @@ def find_runs(fights, me, dungeons):
             runs.append((f["encounterID"], dungeons[f["encounterID"]], [f], True))
             continue
         where = ((f.get("gameZone") or {}).get("name") or "").lower()
-        if f.get("encounterID") or where not in ids:
+        if f.get("encounterID") or not is_dungeon(where):
             close()
             continue
         if loose and (loose[0]["gameZone"]["name"].lower() != where or f["startTime"] - loose[-1]["endTime"] > LOOSE_GAP * 60000):
@@ -187,11 +201,10 @@ def read_runs(tok, code, start, found):
                 continue
             total = row.get("total") or 0
             run[key] = {"total": total, "share": round(total / everyone * 100, 1) if everyone else None,
-                        "top": [{"name": a.get("name"), "total": a.get("total") or 0}
-                                for a in sorted(row.get("abilities") or [], key=lambda a: -(a.get("total") or 0))[:3]]}
+                        "top": top_three(row)}
             if key == "heal":
                 run[key]["over"] = row.get("overheal") or 0
-            if row.get("icon"):
+            if "-" in str(row.get("icon")):   # a plain "Druid" means the log couldn't tell his spec
                 run.setdefault("spec", str(row["icon"]).split("-")[-1])
             dump.append({"run": i, "kind": key, "his": row, "everyone": everyone, "players": len(entries)})
         deaths = ((d.get(f"r{i}_deaths") or {}).get("data") or {}).get("entries") if isinstance(d.get(f"r{i}_deaths"), dict) else None
@@ -243,8 +256,7 @@ def read_report(tok, meta, raid_bosses, dungeons):
             base[field] = {"total": row.get("total") or 0, "ms": total_ms}
             if key == "heal":
                 base[field]["over"] = row.get("overheal") or 0
-                base["spells"] = [{"name": a.get("name"), "total": a.get("total") or 0}
-                                  for a in sorted(row.get("abilities") or [], key=lambda a: -(a.get("total") or 0))[:3]]
+                base["spells"] = top_three(row)
             if row.get("icon"):
                 base.setdefault("spec", str(row["icon"]).split("-")[-1])
             if row.get("itemLevel"):
