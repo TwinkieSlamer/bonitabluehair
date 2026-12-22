@@ -9407,6 +9407,132 @@
     "The Watchers": 3456,
     "Barkskin Burrow": -3390
    }
+  },
+  {
+   "t": 1797921984000,
+   "level": 60,
+   "ilvl": 61,
+   "s": {
+    "932": 68,
+    "933": 15,
+    "63570": 1,
+    "63571": 1,
+    "63572": 3,
+    "63573": 3,
+    "15027": 3,
+    "15028": 1,
+    "15029": 2,
+    "6140": 1,
+    "1092": 1,
+    "6142": 3,
+    "1093": 1,
+    "6786": 1,
+    "1094": 3,
+    "6143": 2,
+    "63575": 1,
+    "6144": 2,
+    "1095": 3,
+    "6145": 4,
+    "15030": 6,
+    "6146": 1,
+    "1096": 2,
+    "15031": 11,
+    "1197": 21609,
+    "1198": 17713,
+    "107": 21189,
+    "1337": 9,
+    "1336": 9483,
+    "108": 411,
+    "588": 9,
+    "381": 9,
+    "1458": 7,
+    "1487": 4396,
+    "1488": 3229,
+    "1489": 1854,
+    "60": 128,
+    "796": 8,
+    "800": 9,
+    "799": 7,
+    "1229": 1,
+    "112": 1,
+    "114": 2,
+    "321": 66,
+    "918": 40,
+    "917": 26,
+    "98": 968,
+    "95": 23.0,
+    "94": 194,
+    "1199": 2,
+    "1201": 2,
+    "1200": 3,
+    "1202": 6,
+    "1524": 290,
+    "1745": 94,
+    "281": 573,
+    "1748": 32,
+    "1519": 1,
+    "1527": 300,
+    "1729": 128,
+    "1538": 300,
+    "349": 428,
+    "353": 136,
+    "350": 30,
+    "1339": 16,
+    "2277": 9,
+    "64222": 104,
+    "339": 3,
+    "1043": 245,
+    "1044": 33,
+    "927": 2,
+    "342": 4,
+    "341": 4,
+    "344": 40,
+    "1125": 40,
+    "345": 24,
+    "922": 82,
+    "923": 16,
+    "346": 565,
+    "347": 229,
+    "812": 2,
+    "529": 7,
+    "1466": 4,
+    "931": 25,
+    "378": 2,
+    "1501": 9,
+    "318": 6,
+    "1042": 2
+   },
+   "prof": {
+    "Herbalism": 300,
+    "Alchemy": 300,
+    "First Aid": 273,
+    "Cooking": 300,
+    "Fishing": 1
+   },
+   "rep": {
+    "Stormwind": 21420,
+    "Darnassus": 18317,
+    "Ironforge": 18091,
+    "Gnomeregan Exiles": 12386,
+    "Gelkis Clan Centaur": 6990,
+    "Cenarion Circle": 3545,
+    "Azeroth Commerce Authority": 11275,
+    "Kirin Tor": 4625,
+    "Booty Bay": 5205,
+    "Gadgetzan": 6351,
+    "Ratchet": 4873,
+    "Everlook": 5085,
+    "Powderfuse": 5748,
+    "Brotherhood of the Horse": 5406,
+    "Darkmoon Faire": 50,
+    "Bloodsail Buccaneers": -10500,
+    "Magram Clan Centaur": -23050,
+    "Thorium Brotherhood": 700,
+    "Argent Dawn": 21749,
+    "Timbermaw Hold": -2750,
+    "The Watchers": 3456,
+    "Barkskin Burrow": -3390
+   }
   }
  ],
  "record": {
@@ -9423,7 +9549,7 @@
      {
       "id": 933,
       "name": "Total 10-player raids entered",
-      "value": 11
+      "value": 15
      }
     ],
     "sub": [
@@ -9519,7 +9645,7 @@
        {
         "id": 6145,
         "name": "Overlord Wyrmthalak kills (Lower Blackrock Spire)",
-        "value": 3
+        "value": 4
        },
        {
         "id": 15030,
@@ -9552,12 +9678,12 @@
      {
       "id": 1197,
       "name": "Total kills",
-      "value": 21041
+      "value": 21609
      },
      {
       "id": 1198,
       "name": "Total kills that grant experience or honor",
-      "value": 17186
+      "value": 17713
      }
     ],
     "sub": [
@@ -9568,7 +9694,7 @@
        {
         "id": 107,
         "name": "Creatures killed",
-        "value": 20646
+        "value": 21189
        },
        {
         "id": 1337,
@@ -9578,13 +9704,13 @@
        {
         "id": 1336,
         "name": "Creature type killed the most",
-        "value": 9128,
+        "value": 9483,
         "detail": "Humanoid"
        },
        {
         "id": 108,
         "name": "Critters killed",
-        "value": 386
+        "value": 411
        }
       ]
      },
@@ -9617,12 +9743,12 @@
        {
         "id": 1487,
         "name": "Total Killing Blows",
-        "value": 4343
+        "value": 4396
        },
        {
         "id": 1488,
         "name": "World Killing Blows",
-        "value": 3223
+        "value": 3229
        },
        {
         "id": 1489,
@@ -9717,12 +9843,12 @@
      {
       "id": 98,
       "name": "Quests completed",
-      "value": 966
+      "value": 968
      },
      {
       "id": 95,
       "name": "Average quests completed per day",
-      "value": 23
+      "value": 23.0
      },
      {
       "id": 94,
@@ -9819,17 +9945,17 @@
      {
       "id": 349,
       "name": "Flight paths taken",
-      "value": 423
+      "value": 428
      },
      {
       "id": 353,
       "name": "Number of times hearthed",
-      "value": 134
+      "value": 136
      },
      {
       "id": 350,
       "name": "Mage Portals taken",
-      "value": 28
+      "value": 30
      },
      {
       "id": 1339,
@@ -9883,12 +10009,12 @@
        {
         "id": 342,
         "name": "Epic items acquired",
-        "value": 2
+        "value": 4
        },
        {
         "id": 341,
         "name": "Epic items looted",
-        "value": 2
+        "value": 4
        }
       ]
      },
@@ -9915,7 +10041,7 @@
        {
         "id": 922,
         "name": "Mana potions consumed",
-        "value": 81
+        "value": 82
        },
        {
         "id": 923,
@@ -9925,7 +10051,7 @@
        {
         "id": 346,
         "name": "Beverages consumed",
-        "value": 552
+        "value": 565
        },
        {
         "id": 347,
@@ -10027,7 +10153,7 @@
    "id": 185,
    "name": "Cooking",
    "primary": false,
-   "skill": 290,
+   "skill": 300,
    "max": 300,
    "recipes": 46
   },
@@ -10046,7 +10172,7 @@
    "name": "Stormwind",
    "standing": "Revered",
    "tier": 6,
-   "value": 370,
+   "value": 420,
    "max": 21000
   },
   {
@@ -10054,7 +10180,7 @@
    "name": "Darnassus",
    "standing": "Honored",
    "tier": 5,
-   "value": 9267,
+   "value": 9317,
    "max": 12000
   },
   {
@@ -10062,7 +10188,7 @@
    "name": "Ironforge",
    "standing": "Honored",
    "tier": 5,
-   "value": 8891,
+   "value": 9091,
    "max": 12000
   },
   {
@@ -10070,7 +10196,7 @@
    "name": "Gnomeregan Exiles",
    "standing": "Honored",
    "tier": 5,
-   "value": 3336,
+   "value": 3386,
    "max": 12000
   },
   {
@@ -10219,7 +10345,7 @@
   }
  ],
  "honorableKills": 9,
- "checkedAt": "2026-12-22T06:08:10Z",
+ "checkedAt": "2026-12-22T06:48:11Z",
  "achievements": {
   "total": 19,
   "list": [
