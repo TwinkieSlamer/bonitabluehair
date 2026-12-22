@@ -45,6 +45,7 @@ VERSION = 2          # raise to re-read every saved log after a change to what i
 SETTLED_AFTER = 12   # hours after a log's end before it is taken as final
 LOOSE_FIGHTS, LOOSE_MINUTES = 5, 10   # the least a dungeon visit without a timed run needs to count as one
 LOOSE_GAP = 30       # minutes without a fight that split two such visits
+DUNGEON_ZONE = 3000  # Warcraft Logs' "Dungeons" zone; its list of zones leaves it out, so it is asked for by number
 DUMP = None
 
 
@@ -285,10 +286,10 @@ def main(argv=None):
             pass
     try:
         tok = token()
-        listed = [z for z in (gql(tok, "{ worldData { zones { id name encounters { id name } } } }", what="the raid list").get("worldData") or {}).get("zones") or []
-                  if z.get("encounters")]
-        zones = [z for z in listed if "dungeon" not in str(z.get("name")).lower()]
-        dungeons = {e["id"]: e["name"] for z in listed if z not in zones for e in z["encounters"]}
+        world = gql(tok, "{ worldData { zones { id name encounters { id name } } dungeons: zone(id: %d) { id name encounters { id name } } } }"
+                    % DUNGEON_ZONE, what="the raid list").get("worldData") or {}
+        zones = [z for z in world.get("zones") or [] if z.get("encounters") and "dungeon" not in str(z.get("name")).lower()]
+        dungeons = {e["id"]: e["name"] for e in (world.get("dungeons") or {}).get("encounters") or []}
         save_dump("dungeons", dungeons)
         if not zones:
             raise Skip("Warcraft Logs listed no raids.")
