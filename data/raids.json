@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23T12:08:09Z",
+ "checkedAt": "2026-12-23T13:08:15Z",
  "page": "https://forever.warcraftlogs.com/character/us/normal/bonita%20bluehair",
  "logs": "https://forever.warcraftlogs.com/reports/",
  "zones": [
@@ -1035,7 +1035,7 @@
      "deaths": 0
     }
    ],
-   "final": false
+   "final": true
   }
  ]
 }
