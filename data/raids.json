@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23T01:08:14Z",
+ "checkedAt": "2026-12-23T02:08:11Z",
  "page": "https://forever.warcraftlogs.com/character/us/normal/bonita%20bluehair",
  "logs": "https://forever.warcraftlogs.com/reports/",
  "zones": [
@@ -934,7 +934,7 @@
    "code": "tDpVjn7bxRXyPJkZ",
    "title": "Dungeons",
    "start": 1797982381831,
-   "end": 1797985383260,
+   "end": 1797988005497,
    "zone": {
     "id": 3000,
     "name": "Dungeons"
@@ -983,6 +983,52 @@
        {
         "name": "Melee",
         "total": 58
+       }
+      ]
+     },
+     "deaths": 0
+    },
+    {
+     "enc": 10329,
+     "name": "Stratholme",
+     "t": 1797985383256,
+     "dur": 2573,
+     "timed": false,
+     "done": null,
+     "heal": {
+      "total": 265566,
+      "share": 77.1,
+      "top": [
+       {
+        "name": "Rejuvenation",
+        "total": 124168
+       },
+       {
+        "name": "Regrowth",
+        "total": 54354
+       },
+       {
+        "name": "Wild Growth",
+        "total": 47753
+       }
+      ],
+      "over": 277580
+     },
+     "dmg": {
+      "total": 71846,
+      "share": 3.3,
+      "top": [
+       {
+        "name": "Hurricane",
+        "total": 60360
+       },
+       {
+        "name": "Moonfire",
+        "total": 11286
+       },
+       {
+        "name": "Windfury Totem",
+        "total": 130
        }
       ]
      },
