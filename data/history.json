@@ -6442,12 +6442,11 @@
      "ilvl": 65
     }
    ],
-   "img": "renders/20261226-0330-l60.webp",
-   "w": 361,
-   "h": 678,
-   "hash": "9ef42d920bd72e7e500d2dde28b11b691812233f708fcc058cbc5f696f444dc0",
-   "picAt": 1798255926000,
-   "stalePic": true
+   "img": "renders/20261226-2132-l60.webp",
+   "w": 299,
+   "h": 707,
+   "hash": "451ea35de7c4db04411f9c62bf6ca6ac7c0531f88920c2408598a377fca082f2",
+   "picAt": 1798341671000
   }
  ],
  "character": {
@@ -6495,5 +6494,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-27T03:08:11Z"
+ "checkedAt": "2026-12-27T04:08:07Z"
 }
