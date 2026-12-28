@@ -6952,10 +6952,10 @@
     }
    ],
    "img": "renders/20261228-0632-l60.webp",
-   "w": 361,
-   "h": 678,
-   "hash": "3f3d1f8d7e77e3d7424a3b50cfb7ec039e494c51ba9a16ed617a7d56f2987cff",
-   "picAt": 1798441816000
+   "w": 299,
+   "h": 707,
+   "hash": "6d98e0a39b86eb60e225c23eca0462a391669468eeffbf87cb2fd127bff0b4c6",
+   "picAt": 1798456313000
   }
  ],
  "character": {
@@ -7003,5 +7003,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-28T15:08:25Z"
+ "checkedAt": "2026-12-28T16:08:15Z"
 }
