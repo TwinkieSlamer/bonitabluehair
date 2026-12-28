@@ -445,6 +445,10 @@
   {
    "t": 1798345078000,
    "level": 60
+  },
+  {
+   "t": 1798414454000,
+   "level": 60
   }
  ],
  "looks": [
@@ -6571,6 +6575,133 @@
    "h": 678,
    "hash": "eb72945db869b8fef3e4b3ef24b2db534576ce673aa50a2c822774df67a7dfbc",
    "picAt": 1798347287000
+  },
+  {
+   "t": 1798414454000,
+   "level": 60,
+   "itemLevel": 61,
+   "gear": [
+    {
+     "slot": "Head",
+     "name": "Bad Hat",
+     "quality": "rare",
+     "ilvl": 56
+    },
+    {
+     "slot": "Neck",
+     "name": "Heart of the Fiend",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Shoulder",
+     "name": "Wildheart Spaulders",
+     "quality": "rare",
+     "ilvl": 60
+    },
+    {
+     "slot": "Back",
+     "name": "Drape of Recovery",
+     "quality": "rare",
+     "ilvl": 65
+    },
+    {
+     "slot": "Chest",
+     "name": "Robes of the Exalted",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Shirt",
+     "name": "Sweat-Stained Shirt",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Tabard",
+     "name": "Guild Tabard",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Wrist",
+     "name": "Feralheart Bindings",
+     "quality": "rare",
+     "ilvl": 65
+    },
+    {
+     "slot": "Hands",
+     "name": "Feralheart Gauntlets",
+     "quality": "epic",
+     "ilvl": 55
+    },
+    {
+     "slot": "Waist",
+     "name": "Feralheart Cord",
+     "quality": "rare",
+     "ilvl": 65
+    },
+    {
+     "slot": "Legs",
+     "name": "Ghoul Skin Leggings",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Feet",
+     "name": "Verdant Footpads",
+     "quality": "rare",
+     "ilvl": 62
+    },
+    {
+     "slot": "Finger",
+     "name": "Songstone of Ironforge",
+     "quality": "rare",
+     "ilvl": 60
+    },
+    {
+     "slot": "Finger",
+     "name": "The Postmaster's Seal",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Trinket",
+     "name": "Seal of the Dawn",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Trinket",
+     "name": "Serenity Field",
+     "quality": "rare",
+     "ilvl": 65
+    },
+    {
+     "slot": "Main Hand",
+     "name": "Lorespinner",
+     "quality": "rare",
+     "ilvl": 57
+    },
+    {
+     "slot": "Held In Off-hand",
+     "name": "Penelope's Rose",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Relic",
+     "name": "Idol of Synthesis",
+     "quality": "rare",
+     "ilvl": 65
+    }
+   ],
+   "img": "renders/20261227-0417-l60.webp",
+   "w": 350,
+   "h": 678,
+   "hash": "eb72945db869b8fef3e4b3ef24b2db534576ce673aa50a2c822774df67a7dfbc",
+   "picAt": 1798347287000,
+   "stalePic": true
   }
  ],
  "character": {
@@ -6579,10 +6710,10 @@
   "ruleset": "Normal",
   "race": "Night Elf",
   "className": "Druid",
-  "spec": "Feral Combat",
+  "spec": "Restoration",
   "faction": "Alliance",
   "itemLevel": 61,
-  "lastLoginTs": 1798345078000,
+  "lastLoginTs": 1798414454000,
   "xp": 0,
   "professions": [
    {
@@ -6618,5 +6749,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-27T23:08:10Z"
+ "checkedAt": "2026-12-28T00:08:11Z"
 }
