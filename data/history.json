@@ -465,6 +465,10 @@
   {
    "t": 1798519781000,
    "level": 60
+  },
+  {
+   "t": 1798566010000,
+   "level": 60
   }
  ],
  "looks": [
@@ -7095,7 +7099,7 @@
   "spec": "Feral Combat",
   "faction": "Alliance",
   "itemLevel": 57,
-  "lastLoginTs": 1798519781000,
+  "lastLoginTs": 1798566010000,
   "xp": 0,
   "professions": [
    {
@@ -7131,5 +7135,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-29T17:08:08Z"
+ "checkedAt": "2026-12-29T18:08:07Z"
 }
