@@ -461,6 +461,10 @@
   {
    "t": 1798491524000,
    "level": 60
+  },
+  {
+   "t": 1798519781000,
+   "level": 60
   }
  ],
  "looks": [
@@ -6960,6 +6964,127 @@
    "h": 707,
    "hash": "6d98e0a39b86eb60e225c23eca0462a391669468eeffbf87cb2fd127bff0b4c6",
    "picAt": 1798456313000
+  },
+  {
+   "t": 1798519781000,
+   "level": 60,
+   "itemLevel": 57,
+   "gear": [
+    {
+     "slot": "Head",
+     "name": "Eye of Rend",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Neck",
+     "name": "Beads of Ogre Might",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Shoulder",
+     "name": "Wyrmtongue Shoulders",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Back",
+     "name": "Cape of the Black Baron",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Chest",
+     "name": "Tombstone Breastplate",
+     "quality": "rare",
+     "ilvl": 62
+    },
+    {
+     "slot": "Shirt",
+     "name": "Sweat-Stained Shirt",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Tabard",
+     "name": "Guild Tabard",
+     "quality": "common",
+     "ilvl": 1
+    },
+    {
+     "slot": "Wrist",
+     "name": "Feralheart Bands",
+     "quality": "rare",
+     "ilvl": 65
+    },
+    {
+     "slot": "Hands",
+     "name": "Devilsaur Gauntlets",
+     "quality": "rare",
+     "ilvl": 58
+    },
+    {
+     "slot": "Waist",
+     "name": "Cadaverous Belt",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Legs",
+     "name": "Devilsaur Leggings",
+     "quality": "rare",
+     "ilvl": 60
+    },
+    {
+     "slot": "Feet",
+     "name": "Ash Covered Boots",
+     "quality": "rare",
+     "ilvl": 61
+    },
+    {
+     "slot": "Finger",
+     "name": "Band of the Penitent",
+     "quality": "uncommon",
+     "ilvl": 61
+    },
+    {
+     "slot": "Finger",
+     "name": "Ezra's Seal of Authenticity",
+     "quality": "rare",
+     "ilvl": 59
+    },
+    {
+     "slot": "Trinket",
+     "name": "Blackhand's Breadth",
+     "quality": "rare",
+     "ilvl": 63
+    },
+    {
+     "slot": "Trinket",
+     "name": "Smolderweb's Eye",
+     "quality": "rare",
+     "ilvl": 60
+    },
+    {
+     "slot": "One-Hand",
+     "name": "Specter's Blade",
+     "quality": "rare",
+     "ilvl": 62
+    },
+    {
+     "slot": "Relic",
+     "name": "Idol of Ferocity",
+     "quality": "rare",
+     "ilvl": 57
+    }
+   ],
+   "img": "renders/20261228-0632-l60.webp",
+   "w": 299,
+   "h": 707,
+   "hash": "6d98e0a39b86eb60e225c23eca0462a391669468eeffbf87cb2fd127bff0b4c6",
+   "picAt": 1798456313000,
+   "stalePic": true
   }
  ],
  "character": {
@@ -6968,10 +7093,10 @@
   "ruleset": "Normal",
   "race": "Night Elf",
   "className": "Druid",
-  "spec": "Restoration",
+  "spec": "Feral Combat",
   "faction": "Alliance",
-  "itemLevel": 61,
-  "lastLoginTs": 1798491524000,
+  "itemLevel": 57,
+  "lastLoginTs": 1798519781000,
   "xp": 0,
   "professions": [
    {
@@ -7007,5 +7132,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-29T04:43:59Z"
+ "checkedAt": "2026-12-29T05:08:09Z"
 }
