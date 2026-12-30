@@ -473,6 +473,10 @@
   {
    "t": 1798587703000,
    "level": 60
+  },
+  {
+   "t": 1798612418000,
+   "level": 60
   }
  ],
  "looks": [
@@ -7213,12 +7217,11 @@
      "ilvl": 65
     }
    ],
-   "img": "renders/20261229-0449-l60.webp",
-   "w": 324,
-   "h": 680,
-   "hash": "c60632ce515642d6e9eeeece83dcee55a8b46b6e0f7ae2d40629556921a823ed",
-   "picAt": 1798532873000,
-   "stalePic": true
+   "img": "renders/20261229-2341-l60.webp",
+   "w": 297,
+   "h": 705,
+   "hash": "699bdf204fed2e68d7ad5998a13225572e06fb5a5b773c27c660b63a290c1601",
+   "picAt": 1798598686000
   }
  ],
  "character": {
@@ -7230,7 +7233,7 @@
   "spec": "Restoration",
   "faction": "Alliance",
   "itemLevel": 61,
-  "lastLoginTs": 1798587703000,
+  "lastLoginTs": 1798612418000,
   "xp": 0,
   "professions": [
    {
@@ -7266,5 +7269,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-30T06:08:28Z"
+ "checkedAt": "2026-12-30T07:08:10Z"
 }
