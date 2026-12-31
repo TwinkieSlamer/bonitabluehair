@@ -481,6 +481,10 @@
   {
    "t": 1798660679000,
    "level": 60
+  },
+  {
+   "t": 1798702548000,
+   "level": 60
   }
  ],
  "looks": [
@@ -7237,7 +7241,7 @@
   "spec": "Restoration",
   "faction": "Alliance",
   "itemLevel": 61,
-  "lastLoginTs": 1798660679000,
+  "lastLoginTs": 1798702548000,
   "xp": 0,
   "professions": [
    {
@@ -7273,5 +7277,5 @@
   ]
  },
  "armoryUrl": "https://classicarmory.gg/character/us/forever/bonita-bluehair",
- "checkedAt": "2026-12-31T07:08:09Z"
+ "checkedAt": "2026-12-31T08:08:05Z"
 }
