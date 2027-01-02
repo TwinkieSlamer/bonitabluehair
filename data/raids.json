@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-02T08:08:06Z",
+ "checkedAt": "2027-01-02T09:08:04Z",
  "page": "https://forever.warcraftlogs.com/character/us/normal/bonita%20bluehair",
  "logs": "https://forever.warcraftlogs.com/reports/",
  "zones": [
@@ -1042,7 +1042,7 @@
    "code": "714yPhDcnKarwNbz",
    "title": "Dungeons",
    "start": 1798863681649,
-   "end": 1798876945813,
+   "end": 1798877032709,
    "zone": {
     "id": 3000,
     "name": "Dungeons"
